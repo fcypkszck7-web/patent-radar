@@ -416,7 +416,7 @@
     }
     var fn = ANSICHTEN[r.name] || nichtGefunden;
     setzeNav(r.name);
-    main.innerHTML = '<div class="seite' + (fokus === false ? "" : " einblenden") + '" data-seite="' + esc(RUBRIK[r.name] ? "schutzrechte" : r.name) + '">' + fn(r) + "</div>";
+    main.innerHTML = '<div class="seite' + (fokus === false || zeichnen.imUebergang ? "" : " einblenden") + '" data-seite="' + esc(RUBRIK[r.name] ? "schutzrechte" : r.name) + '">' + fn(r) + "</div>";
     document.title = (fn.titel ? fn.titel(r) + " – " : "") + "Patent-Radar Bau & Dach";
     if (fn.danach) fn.danach(r);
     binden();
@@ -436,7 +436,7 @@
       var zEl = main.querySelector(".ergebnis-zahl .ez-n");
       if (zEl && flip && altZahl != null) window.Bewegung.rolle(zEl, altZahl, zahlLesen(zEl));
       /* Bereichswechsel: der Kopf blendet ruhig ein, ohne Kamerafahrt */
-      if (fokus && letzterName && letzterName !== r.name && !zeichnen.ohneKamera) {
+      if (fokus && letzterName && letzterName !== r.name && !zeichnen.ohneKamera && !zeichnen.imUebergang) {
         window.Bewegung.anim(main.querySelector(".kopfband-innen") || main.querySelector(".detail-band .db-innen"), [{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
       }
       /* Zeitleiste: Linie füllt sich beim Scrollen, die aktuelle Woche rastet ein */
@@ -489,8 +489,40 @@
         function () { var a = main.querySelector('a[href="#/eintrag/' + encodeURIComponent(z.id) + '"]'); return morphTeile(a && a.closest(".karte, .t5, .k-liste li")); });
       return;
     }
-    zeichnen(true);
+    seitenwechsel(r);
   });
+
+  /* Seitenwechsel aus einem Guss: Kopfleiste bleibt stehen, das dunkle Band ändert nur seine Höhe,
+     Titel und Inhalt gleiten in Leserichtung (vor oder zurück in der Navigation) herein */
+  function seitenwechsel(r) {
+    var neuSchl = r.name + "/" + (r.arg || ""), altName = letzterName;
+    var gleich = neuSchl === letzteRoute || !altName;
+    if (gleich || reduziert || !document.startViewTransition) { zeichnen(true); return; }
+    var root = document.documentElement, ia = navIndex(altName), ib = navIndex(r.name);
+    root.setAttribute("data-vt", r.name === "eintrag" ? "vor" : altName === "eintrag" ? "zurueck" : ib >= ia ? "vor" : "zurueck");
+    var band = main.querySelector(".titelband, .kopfband, .detail-band");
+    if (!band || band.getBoundingClientRect().bottom < 60) root.setAttribute("data-vt-ohneband", "");
+    var fertig = function () { root.removeAttribute("data-vt"); root.removeAttribute("data-vt-ohneband"); };
+    try {
+      var vt = document.startViewTransition(function () {
+        zeichnen.imUebergang = true;
+        try { zeichnen(true); } finally { zeichnen.imUebergang = false; }
+      });
+      [vt.ready, vt.updateCallbackDone].forEach(function (pr) { if (pr && pr.catch) pr.catch(function () {}); });
+      vt.finished.then(fertig, fertig);
+    } catch (e) { fertig(); zeichnen(true); }
+  }
+
+  /* Ein weicher Lichtschein folgt dem Mauszeiger über Kacheln und Karten */
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("pointermove", function (ev) {
+      var k = ev.target.closest && ev.target.closest(".kachel, .karte, .sk-karte, .licht-ziel");
+      if (!k) return;
+      var b = k.getBoundingClientRect();
+      k.style.setProperty("--mx", Math.round(ev.clientX - b.left) + "px");
+      k.style.setProperty("--my", Math.round(ev.clientY - b.top) + "px");
+    }, { passive: true });
+  }
 
   /* ---------- Bausteine ---------- */
   function fristPille(e) {
