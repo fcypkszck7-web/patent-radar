@@ -398,7 +398,7 @@
   function navIndex(name) { var n = name === "eintrag" || RUBRIK[name] ? "schutzrechte" : name; return NAV_REIHE.indexOf(n); }
   var leit = null, letzterName = null;
   /* Kacheln und die Top 5 neigen sich zum Mauszeiger, ein Lichtreflex wandert mit */
-  if (window.Bewegung) { window.Bewegung.neigen(".bento > .kachel"); window.Bewegung.neigen(".top5 .t5"); }
+
   function zahlLesen(el) {
     if (!el) return null;
     var n = parseInt((el.querySelector(".bw-sr") || el).textContent.replace(/\D/g, ""), 10);
@@ -435,10 +435,9 @@
       /* Trefferzahl rollt beim Filtern wie ein Zählwerk */
       var zEl = main.querySelector(".ergebnis-zahl .ez-n");
       if (zEl && flip && altZahl != null) window.Bewegung.rolle(zEl, altZahl, zahlLesen(zEl));
-      /* Kamerafahrt beim Bereichswechsel: Zeichnung fährt aus der Klickrichtung ins Bild, Titel steigt Buchstabe für Buchstabe auf */
+      /* Bereichswechsel: der Kopf blendet ruhig ein, ohne Kamerafahrt */
       if (fokus && letzterName && letzterName !== r.name && !zeichnen.ohneKamera) {
-        var dir = navIndex(r.name) >= navIndex(letzterName) ? 1 : -1;
-        window.Bewegung.kamera({ bild: main.querySelector(".kopfband .seitenfigur") || main.querySelector(".detail-band .db-bild"), titel: main.querySelector(".kopfband h1"), text: main.querySelector(".kopfband .kopfband-satz"), dir: dir });
+        window.Bewegung.anim(main.querySelector(".kopfband-innen") || main.querySelector(".detail-band .db-innen"), [{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
       }
       /* Zeitleiste: Linie füllt sich beim Scrollen, die aktuelle Woche rastet ein */
       if (!leit) leit = new window.Bewegung.Leitlinie({ gruppe: ".tag-gruppe", zahl: ".td-tag", kopf: .42 });
@@ -507,7 +506,7 @@
   function karte(e, opt) {
     opt = opt || {};
     var oben = '<span class="art-text">' + esc(e.art) + '</span><span class="k-datum">' + datum(e.veroeffentlicht) + "</span>" +
-      (e.neu_erteilt ? '<span class="etikett neu-erteilt">neu erteilt</span>' : "") + (opt.neuMarke && e.neu ? '<span class="etikett neu">neu</span>' : "");
+      (e.neu_erteilt ? '<span class="etikett neu-erteilt">neu erteilt</span>' : opt.neuMarke && e.neu ? '<span class="etikett neu">neu</span>' : "");
     var anm = '<span class="k-anm">' + SYM.anmelder + esc((e.anmelder || []).join(", ") || "Anmelder unbekannt") + "</span>";
     if (opt.kompakt) {
       return '<li class="karte kompakt" data-flip="' + esc(e.id) + '" style="' + themaStil(e.thema) + '"><div class="karte-inhalt"><div class="karte-oben">' + kindMini(e.art, e.amt, e.kind) + oben + "</div>" +
@@ -645,18 +644,17 @@
       '<p class="ausgabe-stand">Stand ' + datum(R.stand) + ", " + esc(alle.length + " Schutzrechte im Radar") +
       (abd.status === "eingeschraenkt" ? '<br><span class="abdeckung-hinweis">Eingeschränkte Abdeckung</span>' : "") + "</p></div>" +
       '<figure class="zeichenblatt">' + ((window.PRZ && window.PRZ.hero) || "") + "</figure></section>";
-    if (window.Bewegung) {
-      html += '<section class="pr-tafel bw-gehaeuse" aria-labelledby="pt-titel"><div class="pt-kopf"><h2 id="pt-titel"><span class="pt-led" aria-hidden="true"></span>Anzeigetafel</h2>' +
-        '<div class="pt-wahl" role="group" aria-label="Was die Tafel zeigt">' + TAFEL_ARTEN.map(function (t, i) {
-          return '<button type="button" data-tafel="' + t[0] + '" aria-pressed="' + (i === 0) + '" aria-label="' + esc(t[1]) + '"><span class="pt-lang">' + esc(t[1]) + '</span><span class="pt-kurz" aria-hidden="true">' + esc(t[2]) + "</span></button>";
-        }).join("") + '</div></div><div id="pr-tafel"></div></section>';
-    }
+    html += '<section class="pr-tafel bw-gehaeuse" aria-labelledby="pt-titel"><div class="pt-kopf"><h2 id="pt-titel"><span class="pt-led" aria-hidden="true"></span>Anzeigetafel</h2>' +
+      '<div class="pt-wahl" role="group" aria-label="Was die Tafel zeigt">' + TAFEL_ARTEN.map(function (t, i) {
+        var n = tafelListe(t[0]).length;
+        return '<button type="button" data-tafel="' + t[0] + '" aria-pressed="' + (i === 0) + '"><span class="pt-lang">' + esc(t[1]) + '</span><span class="pt-kurz" aria-hidden="true">' + esc(t[2]) + '</span><span class="pt-n">' + n + "</span></button>";
+      }).join("") + '</div></div><div id="pr-tafel" class="pt-tafel" aria-live="polite">' + tafelHtml("neu") + "</div></section>";
 
     html += '<section class="bezugszeichen" aria-labelledby="bz-titel"><h2 id="bz-titel">Bezugszeichenliste <span>Themen des Radars, ein Klick zeigt alle Einträge</span></h2><ul>' +
       THEMEN.map(function (t) {
         var n = jeThema[t.key] || 0;
         return '<li><a href="' + hashMit("schutzrechte", new URLSearchParams({ thema: t.key })) + '" data-thema="' + t.key + '" style="' + themaStil(t.key) + '">' +
-          '<span class="bz-symbol">' + zThema(t.key) + '</span><span class="bz-nr">' + BEZUG[t.key] + '</span><span class="bz-name">' + esc(t.name) + '</span><span class="bz-zahl">' + n + "</span>" +
+          '<span class="bz-symbol">' + zThema(t.key) + '</span><span class="bz-nr">' + BEZUG[t.key] + '</span><span class="bz-name"><span class="bz-lang">' + esc(t.name) + '</span><span class="bz-kurz">' + esc(t.knapp) + '</span></span><span class="bz-zahl">' + n + "</span>" +
           '<span class="bz-balken" aria-hidden="true"><span style="width:' + Math.max(2, Math.round(100 * n / maxThema)) + '%"></span></span></a></li>';
       }).join("") + "</ul></section></div></div>";
 
@@ -664,48 +662,70 @@
     return html;
   }
   uebersicht.titel = function () { return "Übersicht"; };
-  /* Fallblatt-Anzeige: Schutzrechtsnummern laufen ein wie auf einer Abfahrtstafel */
-  var TAFEL_ARTEN = [["neu", "Neu diese Woche", "Neu"], ["erteilt", "Erteilungen", "Erteilungen"], ["fristen", "Einspruchsfristen", "Fristen"]];
-  function tafelZeilen(art) {
-    var alle = D.radar.eintraege, l;
-    if (art === "erteilt") l = alle.filter(function (e) { return e.art === "Erteilung"; }).sort(function (a, b) { return String(b.veroeffentlicht).localeCompare(a.veroeffentlicht); });
-    else if (art === "fristen") l = alle.filter(fristLaeuft).sort(function (a, b) { return a.einspruch_bis.localeCompare(b.einspruch_bis); });
-    else l = alle.filter(function (e) { return e.neu; }).sort(function (a, b) {
+  /* Anzeigetafel: lesbare Zeilen wie auf einer Abfahrtstafel; beim Umschalten klappen Datum und Nummer einmal um */
+  var TAFEL_ARTEN = [["neu", "Neu diese Woche", "Neu"], ["erteilt", "Erteilungen", "Erteilt"], ["fristen", "Einspruchsfristen", "Fristen"]];
+  var TAFEL_MAX = 6;
+  var TAFEL_ZIEL = { neu: ["#/schutzrechte?neu=1", "Alle neuen"], erteilt: ["#/erteilungen", "Alle Erteilungen"], fristen: ["#/fristen", "Alle Fristen"] };
+  function tafelListe(art) {
+    var alle = D.radar.eintraege;
+    if (art === "erteilt") return alle.filter(function (e) { return e.art === "Erteilung"; }).sort(function (a, b) { return String(b.veroeffentlicht).localeCompare(a.veroeffentlicht); });
+    if (art === "fristen") return alle.filter(fristLaeuft).sort(function (a, b) { return a.einspruch_bis.localeCompare(b.einspruch_bis); });
+    return alle.filter(function (e) { return e.neu; }).sort(function (a, b) {
       return relRang(a.relevanz) - relRang(b.relevanz) || (b.punkte || 0) - (a.punkte || 0) || String(b.veroeffentlicht).localeCompare(a.veroeffentlicht);
     });
-    var zeilen = l.slice(0, 8).map(function (e) {
-      var d = String(art === "fristen" ? e.einspruch_bis : e.veroeffentlicht);
-      return { d: d.slice(8, 10) + "." + d.slice(5, 7), nr: e.nummer, t: e.titel, b: String(BEZUG[e.thema] || ""), thema: e.thema,
-        href: "#/eintrag/" + encodeURIComponent(e.id),
-        label: (art === "fristen" ? "Einspruch bis " : "") + datum(d) + ", " + e.nummer + ", " + e.titel + ", " + themaName(e.thema) };
+  }
+  function kurzDatum(iso) { iso = String(iso || ""); return iso.length >= 10 ? iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(2, 4) : "–"; }
+  function tafelHtml(art) {
+    var l = tafelListe(art), zeilen = l.slice(0, TAFEL_MAX), frist = art === "fristen";
+    var h = '<div class="pt-zeile pt-spalten" aria-hidden="true"><span class="pt-d">' + (frist ? "Frist bis" : "Datum") + '</span><span class="pt-nr">Nummer</span><span class="pt-t">Titel und Anmelder</span><span class="pt-th">Thema</span></div>';
+    if (!zeilen.length) return h + '<p class="pt-leer">' + (frist ? "Zurzeit laufen keine Einspruchsfristen." : art === "neu" ? "Diese Woche keine neuen relevanten Veröffentlichungen." : "Noch keine Erteilungen erfasst.") + "</p>";
+    h += '<ol class="pt-liste">' + zeilen.map(function (e) {
+      var d = frist ? e.einspruch_bis : e.veroeffentlicht, t = frist ? tageBis(e.einspruch_bis) : null;
+      var th = THEMA[e.thema] ? THEMA[e.thema].knapp : themaName(e.thema);
+      var label = (frist ? "Einspruch bis " + datum(d) + ", noch " + t + " " + plural(t, "Tag", "Tage") : datum(d)) + ", " + e.nummer + ", " + e.titel + ", " + anmText(e) + ", " + th;
+      return '<li><a class="pt-zeile" href="#/eintrag/' + encodeURIComponent(e.id) + '" aria-label="' + esc(label) + '">' +
+        '<span class="pt-d"><b class="pt-blatt">' + kurzDatum(d) + "</b>" + (frist ? '<small class="pt-rest ' + urgenz(t) + '">noch ' + t + " " + plural(t, "Tag", "Tage") + "</small>" : "") + "</span>" +
+        '<span class="pt-nr"><b class="pt-blatt">' + esc(e.nummer) + "</b></span>" +
+        '<span class="pt-t"><span class="pt-titel">' + esc(e.titel) + '</span><span class="pt-anm">' + esc(anmText(e)) + '<span class="pt-nr-klein"> · ' + esc(e.nummer) + "</span></span></span>" +
+        '<span class="pt-th" style="' + themaStil(e.thema) + '"><i></i>' + esc(th) + "</span></a></li>";
+    }).join("") + "</ol>";
+    var z = TAFEL_ZIEL[art];
+    return h + '<p class="pt-fuss"><span>' + (l.length > zeilen.length ? zeilen.length + " von " + l.length : l.length + " " + plural(l.length, "Eintrag", "Einträge")) + '</span><a href="' + z[0] + '">' + z[1] + " anzeigen" + SYM.rechts + "</a></p>";
+  }
+  function tafelKlappen(ziel) {
+    if (reduziert || !Element.prototype.animate) return;
+    ziel.querySelectorAll(".pt-liste li").forEach(function (li, r) {
+      li.querySelectorAll(".pt-blatt").forEach(function (b, i) {
+        b.animate([{ transform: "perspective(300px) rotateX(-88deg)", filter: "brightness(.5)" }, { transform: "perspective(300px) rotateX(8deg)", offset: .7 }, { transform: "none", filter: "none" }],
+          { duration: 420, delay: r * 60 + i * 40, easing: "cubic-bezier(.3, .7, .3, 1)", fill: "backwards" });
+      });
+      var t = li.querySelector(".pt-t");
+      if (t) t.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: r * 60 + 120, easing: "ease-out", fill: "backwards" });
     });
-    if (!zeilen.length) zeilen = [{ d: "", nr: "", t: art === "fristen" ? "Keine laufenden Fristen" : "Diese Woche nichts Neues", b: "", label: art === "fristen" ? "Zurzeit laufen keine Einspruchsfristen" : "Diese Woche keine neuen Einträge" }];
-    return zeilen;
   }
   function tafelBauen() {
     var ziel = main.querySelector("#pr-tafel");
-    if (!ziel || !window.Bewegung) return;
-    var tafel = new window.Bewegung.Tafel(ziel, {
-      zeilen: 8, element: "a",
-      spalten: [{ k: "d", n: 5 }, { k: "nr", n: 21, ab: 900 }, { k: "t", rest: true, min: 10 }, { k: "b", n: 2, farbe: function (d) { return d.thema ? "var(--t-" + d.thema + ")" : ""; } }],
-      titel: { d: "Datum", nr: "Nummer", t: "Titel", b: "Bez." }
-    });
-    tafel.zeige(tafelZeilen("neu"));
+    if (!ziel) return;
+    tafelKlappen(ziel);
     main.querySelectorAll("[data-tafel]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (b.getAttribute("aria-pressed") === "true") return;
         main.querySelectorAll("[data-tafel]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        var art = b.getAttribute("data-tafel");
-        tafel.o.titel.d = art === "fristen" ? "Frist" : "Datum";
-        var kopf = ziel.querySelector(".bw-tafel-spalten span");
-        if (kopf) kopf.textContent = tafel.o.titel.d;
-        tafel.zeige(tafelZeilen(art));
+        ziel.innerHTML = tafelHtml(b.getAttribute("data-tafel"));
+        tafelKlappen(ziel);
       });
     });
   }
   var schonGezeichnet = false;
   uebersicht.danach = function () {
     tafelBauen();
+    var tr = main.querySelector(".k-trend");
+    if (tr) tr.querySelectorAll("[data-trend]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        tr.querySelectorAll("[data-trend]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        tr.classList.toggle("nach-thema", b.getAttribute("data-trend") === "thema");
+      });
+    });
     var svg = main.querySelector(".fig-zeichnung");
     if (!svg) return;
     var teile = svg.querySelectorAll(".teil");
@@ -737,35 +757,6 @@
   function anmText(e) { return (e.anmelder || []).join(", ") || "Anmelder unbekannt"; }
   function bento(alle, neu, laufend) {
     var R = D.radar, h = '<div class="bento">';
-    var jeArt = {};
-    neu.forEach(function (e) { jeArt[e.art] = (jeArt[e.art] || 0) + 1; });
-    h += '<section class="kachel k4 k-neu" aria-labelledby="kn-titel">' + kKopf("kn-titel", "Neu diese Woche", neu.length ? kLink("#/schutzrechte?neu=1", "Alle") : "") +
-      '<p class="k-zahl"><span data-zaehlen="' + neu.length + '">' + neu.length + "</span><small>" + plural(neu.length, "Schutzrecht", "Schutzrechte") + "</small></p>" +
-      (neu.length ? '<p class="k-arten">' + RUBRIKEN.filter(function (rb) { return jeArt[rb.art]; }).map(function (rb) {
-        var n = jeArt[rb.art];
-        return '<a href="' + hashMit(rb.key, new URLSearchParams({ neu: "1" })) + '" style="--rf:var(--r-' + rb.key + ')"><i></i>' + n + " " + ART_ZAHL[rb.key][n === 1 ? 0 : 1] + "</a>";
-      }).join("") + "</p>" +
-        '<ul class="k-liste">' + neu.slice(0, 3).map(function (e) {
-          return '<li><a href="#/eintrag/' + encodeURIComponent(e.id) + '">' + miniBild(e) + '<span class="kl-text"><span class="kl-name">' + esc(e.titel) + '</span><span class="kl-sub">' + esc(anmText(e)) + "</span></span></a></li>";
-        }).join("") + "</ul>"
-        : '<p class="k-leer">Diese Woche keine neuen relevanten Veröffentlichungen. Der Radar wird jeden Montag aktualisiert.</p>') + "</section>";
-
-    var n30 = laufend.filter(function (e) { return tageBis(e.einspruch_bis) < 30; }).length;
-    h += '<section class="kachel k4 k-fristen" aria-labelledby="kf-titel">' + kKopf("kf-titel", "Einspruchsfristen", laufend.length ? kLink("#/fristen", "Alle " + laufend.length) : "") +
-      (laufend.length ? '<ul class="k-liste">' + laufend.slice(0, 4).map(function (e) {
-        var t = tageBis(e.einspruch_bis);
-        return '<li><a href="#/eintrag/' + encodeURIComponent(e.id) + '"><span class="countdown ' + urgenz(t) + '"><b>' + t + "</b><small>" + plural(t, "Tag", "Tage") + '</small></span><span class="kl-text"><span class="kl-name">' + esc(e.titel) + '</span><span class="kl-sub">' + esc(e.nummer) + ", bis " + datum(e.einspruch_bis) + "</span></span></a></li>";
-      }).join("") + "</ul>" + (n30 ? '<p class="k-fuss">' + n30 + " " + plural(n30, "Frist endet", "Fristen enden") + " in weniger als 30 Tagen.</p>" : "")
-        : '<p class="k-leer">Zurzeit laufen keine Einspruchsfristen.</p>') + "</section>";
-
-    h += '<section class="kachel k4 k-rubriken" aria-labelledby="kr-titel">' + kKopf("kr-titel", "Rubriken", kLink("#/schutzrechte", "Alle " + alle.length)) +
-      '<ul class="k-liste">' + RUBRIKEN.map(function (rb) {
-        var liste = alle.filter(function (e) { return e.art === rb.art; });
-        var neuN = liste.filter(function (e) { return e.neu; }).length;
-        var zusatz = rb.key === "erteilungen" ? liste.filter(fristLaeuft).length + " mit laufender Einspruchsfrist" : neuN ? neuN + " neu diese Woche" : rb.kurz;
-        return '<li><a class="rk-' + rb.key + '" href="#/' + rb.key + '">' + zRubrik(rb.key, "kr-ic") + '<span class="kl-text"><span class="kl-name">' + esc(rb.name) + '</span><span class="kl-sub">' + esc(zusatz) + '</span></span><b class="kr-zahl">' + liste.length + "</b></a></li>";
-      }).join("") + "</ul></section>";
-
     var top = topDesMonats();
     h += '<section class="kachel k12 k-top" aria-labelledby="kt-titel">' + kKopf("kt-titel", "Top 5 des Monats", '<p class="k-text">' + esc(top.label) + "</p>") +
       (top.liste.length ? '<ol class="top5">' + top.liste.map(function (e, i) {
@@ -790,31 +781,32 @@
     }
 
     var top6 = (R.anmelder || []).slice(0, 5), maxA = top6.length ? top6[0].anzahl : 1;
-    var themenA = {};
-    top6.forEach(function (a) { Object.keys(a.themen || {}).forEach(function (t) { themenA[t] = 1; }); });
-    h += '<section class="kachel k6 k-anmelder" aria-labelledby="ka-titel">' + kKopf("ka-titel", "Aktivste Anmelder", kLink("#/anmelder", "Rangliste")) +
+    h += '<section class="kachel k6 k-anmelder" aria-labelledby="ka-titel">' + kKopf("ka-titel", "Aktivste Anmelder im Radar", kLink("#/anmelder", "Rangliste")) +
       (top6.length ? '<ul class="ka-liste">' + top6.map(function (a) {
-        var segs = THEMEN.filter(function (t) { return (a.themen || {})[t.key]; }).map(function (t) {
-          var n = a.themen[t.key];
-          return '<span class="anm-seg" style="' + themaStil(t.key) + ";flex-grow:" + n + '" data-tip="' + esc(a.name + ": " + t.name + ", " + n + " " + plural(n, "Eintrag", "Einträge")) + '"></span>';
-        }).join("");
-        return '<li><a class="ka-name" href="' + hashMit("schutzrechte", new URLSearchParams({ anmelder: a.name })) + '">' + esc(a.name) + "</a><b>" + a.anzahl + '</b><span class="ka-balken"><span style="width:' + Math.max(6, Math.round(100 * a.anzahl / maxA)) + '%">' + segs + "</span></span></li>";
-      }).join("") + '</ul><ul class="stapel-legende klein">' + THEMEN.filter(function (t) { return themenA[t.key]; }).map(function (t) {
-        return '<li><span class="leg-eintrag" style="' + themaStil(t.key) + '"><span class="farbfeld"></span>' + esc(THEMA[t.key].knapp) + "</span></li>";
+        return '<li><a class="ka-name" href="' + firmaLink(a.firma || a.name) + '">' + esc(a.name) + "</a><b>" + a.anzahl + '</b><span class="ka-balken" aria-hidden="true"><span style="width:' + Math.max(6, Math.round(100 * a.anzahl / maxA)) + '%"></span></span></li>';
       }).join("") + "</ul>" : '<p class="k-leer">Noch keine Anmelder erfasst.</p>') + "</section>";
 
-    h += '<section class="kachel k12 k-trend" aria-labelledby="ktr-titel">' + kKopf("ktr-titel", "Neue Veröffentlichungen je Monat und Thema",
-      R.voll_ab ? '<p class="k-text">Vollständig erfasst ab ' + MONATE_LANG[parseInt(R.voll_ab.slice(5, 7), 10) - 1] + " " + R.voll_ab.slice(0, 4) + "</p>" : "") + trend() + "</section>";
+    h += '<section class="kachel k12 k-trend" aria-labelledby="ktr-titel">' + kKopf("ktr-titel", "Neue Veröffentlichungen je Monat",
+      '<div class="segment trend-wahl" role="group" aria-label="Darstellung"><button type="button" class="seg-link" data-trend="gesamt" aria-pressed="true">Gesamt</button><button type="button" class="seg-link" data-trend="thema" aria-pressed="false">nach Thema</button></div>') + trend() +
+      (R.voll_ab ? '<p class="k-text trend-hinweis">Vollständig erfasst ab ' + MONATE_LANG[parseInt(R.voll_ab.slice(5, 7), 10) - 1] + " " + R.voll_ab.slice(0, 4) + ".</p>" : "") + "</section>";
+
+    h += '<section class="kachel k4 k-rubriken" aria-labelledby="kr-titel">' + kKopf("kr-titel", "Rubriken", kLink("#/schutzrechte", "Alle " + alle.length)) +
+      '<ul class="k-liste">' + RUBRIKEN.map(function (rb) {
+        var liste = alle.filter(function (e) { return e.art === rb.art; });
+        var neuN = liste.filter(function (e) { return e.neu; }).length;
+        var zusatz = rb.key === "erteilungen" ? liste.filter(fristLaeuft).length + " mit laufender Einspruchsfrist" : neuN ? neuN + " neu diese Woche" : rb.kurz;
+        return '<li><a class="rk-' + rb.key + '" href="#/' + rb.key + '">' + zRubrik(rb.key, "kr-ic") + '<span class="kl-text"><span class="kl-name">' + esc(rb.name) + '</span><span class="kl-sub">' + esc(zusatz) + '</span></span><b class="kr-zahl">' + liste.length + "</b></a></li>";
+      }).join("") + "</ul></section>";
 
     var nl = D.news.slice().sort(function (a, b) { return String(b.datum).localeCompare(a.datum); }).slice(0, 3);
-    h += '<section class="kachel k6 k-news" aria-labelledby="kne-titel">' + kKopf("kne-titel", "News", nl.length ? kLink("#/news", "Alle Meldungen") : "") +
+    h += '<section class="kachel k4 k-news" aria-labelledby="kne-titel">' + kKopf("kne-titel", "News", nl.length ? kLink("#/news", "Alle Meldungen") : "") +
       (nl.length ? '<ul class="k-liste">' + nl.map(function (n) {
         return '<li><a href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + datumKachel(n.datum, "kn-datum") + '<span class="kl-text"><span class="kl-name">' + esc(n.titel) + '</span><span class="kl-sub">' + esc(n.quelle) + ' <span aria-hidden="true">↗</span></span></span></a></li>';
       }).join("") + "</ul>" : '<p class="k-leer">Noch keine Meldungen.</p>') + "</section>";
 
     var bericht = D.berichte.slice().sort(function (a, b) { return String(b.zeitraum.bis).localeCompare(a.zeitraum.bis) || (a.art === "monat" ? -1 : 1); })[0];
     function zeile(inhalt, sym, name, sub) { return "<li>" + inhalt.replace("%", '<span class="st-icon">' + sym + '</span><span class="kl-text"><span class="kl-name">' + name + '</span><span class="kl-sub">' + sub + "</span></span>") + "</li>"; }
-    h += '<section class="kachel k6 k-dran" aria-labelledby="kd-titel">' + kKopf("kd-titel", "Auf dem Laufenden bleiben", "") + '<ul class="k-liste">' +
+    h += '<section class="kachel k4 k-dran" aria-labelledby="kd-titel">' + kKopf("kd-titel", "Auf dem Laufenden bleiben", "") + '<ul class="k-liste">' +
       (bericht ? zeile('<a href="#/berichte/' + encodeURIComponent(bericht.id) + '">%</a>', ICON.druck, esc(bericht.titel), (bericht.art === "monat" ? "Monatsbericht" : "Wochenbericht") + ", zum Drucken oder als PDF") : "") +
       zeile('<a href="feed.xml">%</a>', SYM.rss, "RSS-Feed", "Die Neuheiten jeder Woche, auch per RSS-zu-E-Mail-Dienst") +
       zeile('<a href="#/merkliste">%</a>', ICON.merken, "Merkliste", Merk.ids.length + " gemerkt, nur in diesem Browser") +
@@ -909,7 +901,7 @@
     var B = 1080, H = 300, L = 36, Rr = 8, T = 24, U = 30, ih = H - T - U, iw = B - L - Rr;
     var band = iw / monate.length, bw = Math.min(76, band * 0.5);
     function y(v) { return T + ih - ih * v / oben; }
-    var svg = '<svg class="stapel" viewBox="0 0 ' + B + " " + H + '" role="img" aria-label="Neue Veröffentlichungen je Monat, gestapelt nach Thema. Die Tabelle darunter enthält alle Werte.">';
+    var svg = '<svg class="stapel" viewBox="0 0 ' + B + " " + H + '" role="img" aria-label="Neue Veröffentlichungen je Monat, wahlweise gestapelt nach Thema. Die Tabelle darunter enthält alle Werte.">';
     for (var g = 0; g <= oben; g += schritt) svg += '<line class="gitter" x1="' + L + '" x2="' + (B - Rr) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text class="achse-text" x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>";
     monate.forEach(function (m, idx) {
       var x = L + band * idx + (band - bw) / 2, basis = 0, gesamt = summe(m);
@@ -924,7 +916,11 @@
         svg += '<path class="segment" d="' + d + '" style="' + themaStil(t.key) + '" data-tip="' + esc(mName + ": " + t.name + ", " + n + " " + plural(n, "Eintrag", "Einträge")) + '"/>';
         basis += n;
       });
-      if (gesamt) svg += '<text class="summe-text" x="' + (x + bw / 2) + '" y="' + (y(gesamt) - 7) + '" text-anchor="middle">' + gesamt + "</text>";
+      if (gesamt) {
+        var gt = y(gesamt), gr = Math.min(4, y(0) - gt);
+        svg += '<path class="gesamt-balken" d="M' + x + " " + y(0) + "V" + (gt + gr) + "Q" + x + " " + gt + " " + (x + gr) + " " + gt + "H" + (x + bw - gr) + "Q" + (x + bw) + " " + gt + " " + (x + bw) + " " + (gt + gr) + "V" + y(0) + 'Z" data-tip="' + esc(mName + ": " + gesamt + " " + plural(gesamt, "Eintrag", "Einträge")) + '"/>';
+        svg += '<text class="summe-text" x="' + (x + bw / 2) + '" y="' + (gt - 7) + '" text-anchor="middle">' + gesamt + "</text>";
+      }
       svg += '<text class="achse-text" x="' + (x + bw / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + MONATE[parseInt(m.slice(5), 10) - 1] + (m.slice(5) === "01" || idx === 0 ? " " + m.slice(2, 4) : "") + "</text>";
     });
     svg += '<line class="grundlinie" x1="' + L + '" x2="' + (B - Rr) + '" y1="' + y(0) + '" y2="' + y(0) + '"/></svg>';
@@ -1042,7 +1038,7 @@
     var html = kopfband({
       kicker: rub ? "Rubrik · Kennbuchstaben " + esc(rub.codes) : "Register",
       titel: esc(rub ? rub.name : "Alle Schutzrechte"),
-      text: esc(rub ? rub.text : "Erteilungen, Offenlegungen, Gebrauchsmuster und internationale Anmeldungen aus Deutschland, Österreich, der Schweiz und Europa, nach Patentfamilie zusammengefasst. Die Reiter unten führen zu den einzelnen Rubriken."),
+      text: esc(rub ? rub.text : "Erteilungen, Offenlegungen, Gebrauchsmuster und internationale Anmeldungen aus Deutschland, Österreich, der Schweiz und Europa, je Patentfamilie ein Eintrag."),
       chips: chips, figKey: "schutzrechte", figAttr: rub ? ' data-aktiv="' + rub.key + '"' : "",
       unten: rubrikReiter(hier, p)
     });
@@ -1165,7 +1161,7 @@
       thema: e.thema, schluessel: e.id,
       zurueck: { href: "#/" + (rb ? rb.key : "schutzrechte"), text: rb ? rb.name : "Alle Schutzrechte" },
       badges: kindMarke(e) + '<span class="db-pille">' + esc(e.art) + "</span>" + '<span class="db-pille">' + esc(themaName(e.thema)) + "</span>" +
-        (e.neu_erteilt ? '<span class="db-pille signal">neu erteilt</span>' : "") + (e.neu ? '<span class="db-pille signal">neu diese Woche</span>' : ""),
+        (e.neu_erteilt ? '<span class="db-pille signal">neu erteilt</span>' : e.neu ? '<span class="db-pille signal">neu diese Woche</span>' : ""),
       titel: esc(e.titel),
       unter: '<p class="db-original"><span class="inid">(54)</span> ' + esc(e.titel_original) + "</p>"
     });
@@ -1365,7 +1361,7 @@
     var html = kopfband({
       kicker: "Kalender",
       titel: "Einspruchsfristen",
-      text: "Gegen ein erteiltes Patent kann innerhalb von neun Monaten nach Veröffentlichung der Erteilung Einspruch eingelegt werden (DE: § 59 PatG, EP: Art. 99 EPÜ). Fristen bitte immer im amtlichen Register prüfen.",
+      text: "Einspruch gegen ein erteiltes Patent ist neun Monate ab Veröffentlichung der Erteilung möglich (DE § 59 PatG, EP Art. 99 EPÜ). Fristen immer im amtlichen Register prüfen.",
       chips: [{ wert: laufendAlle.length, name: "laufende Fristen", farbe: "--patina-band", link: "#/fristen" }, { wert: n30, name: "enden in unter 30 Tagen", farbe: "--kupfer-band", link: "#/fristen?fenster=30" }, { wert: n90, name: "in 30 bis 90 Tagen", farbe: "--messing-band", link: "#/fristen?fenster=90" }],
       figKey: "fristen", stil: "--ak: var(--messing)"
     });
@@ -1526,7 +1522,7 @@
     var html = kopfband({
       kicker: "Rangliste",
       titel: "Anmelder",
-      text: "Firmen mit ihren laufenden Schutzrechten im Bestand und ihren Einträgen im Radar, dazu die Ämter, bei denen sie angemeldet haben. Verschiedene amtliche Schreibweisen eines Anmelders sind zu einer Firma zusammengefasst, zum Beispiel mit und ohne Rechtsform oder Länderzusatz. Ein Klick auf den Namen öffnet die Übersicht der Firma.",
+      text: "Firmen mit ihren laufenden Schutzrechten und Einträgen im Radar, dazu die Ämter, bei denen sie angemeldet haben. Ein Klick auf den Namen öffnet die Übersicht der Firma.",
       chips: [{ wert: alle.length.toLocaleString("de-DE"), name: "Anmelder", farbe: "--band-tinte-2" }, { wert: Object.keys(laender).filter(function (k) { return k !== "?"; }).length, name: "Herkunftsländer", farbe: "--patina-band" },
         { wert: imRadar, name: "mit Einträgen im Radar", farbe: "--messing-band", link: hashMit("anmelder", new URLSearchParams({ sort: "radar" })) }],
       figKey: "anmelder"
@@ -1839,16 +1835,13 @@
     var chips = z ? [
       { wert: z.gesamt.toLocaleString("de-DE"), name: "Schutzrechte im Bestand", farbe: "--band-tinte-2", link: "#/bestand" },
       { wert: z.patent.toLocaleString("de-DE"), name: "erteilte Patente", farbe: "--r-erteilungen", link: hashMit("bestand", new URLSearchParams({ art: "patent" })) },
-      { wert: z.gm.toLocaleString("de-DE"), name: "Gebrauchsmuster", farbe: "--r-gebrauchsmuster", link: hashMit("bestand", new URLSearchParams({ art: "gm" })) },
-      { wert: z.anmeldung.toLocaleString("de-DE"), name: "Anmeldungen", farbe: "--r-offenlegungen", link: hashMit("bestand", new URLSearchParams({ art: "anmeldung" })) },
       { wert: z.bald.toLocaleString("de-DE"), name: "laufen in 12 Monaten aus", farbe: "--kupfer-band", link: hashMit("bestand", new URLSearchParams({ ende: "12m", sort: "ende" })) }
     ] : [];
     return kopfband({
       kicker: "Recherche-Datenbank" + (stand ? " · Stand " + datum(stand) : ""),
       titel: "Bestand",
-      text: "Alle Patente, Patentanmeldungen und Gebrauchsmuster aus " + aemterText(aemter) + " zu den Themen des Radars, deren längstmögliche Laufzeit noch nicht abgelaufen ist" + (ab ? ", veröffentlicht ab " + ab.slice(0, 4) : "") +
-        ". Von Fachanmeldern sind alle Schutzrechte enthalten, auch außerhalb der Patentklassen. " +
-        (mitText === false ? "" : "Ob ein Schutzrecht tatsächlich noch gilt, zeigt das amtliche Register; der Link steht an jedem Eintrag."),
+      text: "Alle Patente, Anmeldungen und Gebrauchsmuster aus " + aemterText(aemter) + " zu den Themen des Radars, deren längste Laufzeit noch nicht abgelaufen ist" + (ab ? ", veröffentlicht ab " + ab.slice(0, 4) : "") + "." +
+        (mitText === false ? "" : " Ob ein Schutzrecht noch gilt, zeigt das amtliche Register."),
       chips: chips, figKey: "bestand"
     });
   }

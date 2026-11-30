@@ -1465,17 +1465,66 @@ a.db-pille:hover { color: #fff; background: color-mix(in srgb, var(--signal) 45%
 /* ---------- Bewegung (assets/bewegung.css, bewegung.js) ---------- */
 /* Fallblatt-Anzeigetafel auf der Übersicht */
 .pr-tafel { margin-top: 26px; }
-.pt-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 14px; }
+.pt-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 12px; }
 .pt-kopf h2 { display: flex; align-items: center; gap: 10px; margin: 0; color: #f3f0e6; font: 600 21px/1 var(--schrift-schmal); }
-.pt-led { width: 8px; height: 8px; border-radius: 50%; background: #3fd3a6; box-shadow: 0 0 10px rgba(63, 211, 166, .9); }
+.pt-led { width: 8px; height: 8px; border-radius: 50%; background: #3fd3a6; box-shadow: 0 0 6px rgba(63, 211, 166, .6); }
 .pt-wahl { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .09); }
-.pt-wahl button { min-height: 34px; padding: 0 13px; border: 0; border-radius: 999px; background: none; color: rgba(232, 237, 241, .78); font: 500 14px/1 var(--schrift); cursor: pointer; transition: color .2s, background .25s; }
+.pt-wahl button { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: rgba(232, 237, 241, .78); font: 500 14px/1 var(--schrift); white-space: nowrap; cursor: pointer; transition: color .2s, background .25s; }
 .pt-wahl button:hover { color: #fff; }
 .pt-wahl button[aria-pressed="true"] { background: #3fd3a6; color: #10241e; }
 .pt-wahl button:focus-visible { outline: 2px solid #7fe0c3; outline-offset: 2px; }
-.pt-wahl button { white-space: nowrap; }
+.pt-n { margin-left: 7px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, .08); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pt-wahl button[aria-pressed="true"] .pt-n { background: rgba(16, 36, 30, .16); }
 .pt-kurz { display: none; }
-@media (max-width: 600px) { .pt-wahl { display: flex; width: 100%; } .pt-wahl button { flex: 1; padding: 0 6px; font-size: 13.5px; } .pt-lang { display: none; } .pt-kurz { display: inline; } }
+/* Zeilen: Datum und Nummer als Fallblätter, Titel und Anmelder als lesbarer Text */
+.pt-tafel { --pt-sp: 92px 212px minmax(0, 1fr) 132px; }
+.pt-zeile { display: grid; grid-template-columns: var(--pt-sp); gap: 16px; align-items: center; }
+.pt-spalten { padding: 0 12px 8px; border-bottom: 1px solid rgba(255, 255, 255, .08); color: rgba(232, 237, 241, .5); font-size: 12px; letter-spacing: .02em; }
+.pt-liste { list-style: none; margin: 0; padding: 0; }
+.pt-liste li + li { border-top: 1px solid rgba(255, 255, 255, .055); }
+.pt-liste a.pt-zeile { padding: 10px 12px; border-radius: 8px; color: inherit; text-decoration: none; transition: background .15s; }
+.pt-liste a.pt-zeile:hover { background: rgba(255, 255, 255, .045); }
+.pt-liste a.pt-zeile:hover .pt-titel { text-decoration: underline; text-decoration-color: rgba(243, 240, 230, .4); text-underline-offset: 3px; }
+.pt-liste a.pt-zeile:focus-visible { outline: 2px solid #7fe0c3; outline-offset: -2px; }
+.pt-blatt {
+  position: relative; display: inline-block; max-width: 100%; padding: 5px 8px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: linear-gradient(180deg, #313840 0 50%, #262c32 50% 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .05);
+  color: #f3f0e6; font: 600 17px/1.15 var(--schrift-schmal); letter-spacing: .05em; font-variant-numeric: tabular-nums;
+}
+.pt-blatt::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .55); }
+.pt-d { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pt-rest { color: rgba(232, 237, 241, .7); font-size: 12px; white-space: nowrap; }
+.pt-rest.unter-30 { color: #ff9b7a; }
+.pt-rest.unter-90 { color: #f3c35a; }
+.pt-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pt-titel { overflow: hidden; color: #f3f0e6; font-size: 15.5px; font-weight: 500; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.pt-anm { overflow: hidden; color: rgba(232, 237, 241, .58); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.pt-nr-klein { display: none; }
+.pt-th { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: rgba(232, 237, 241, .78); font-size: 13.5px; white-space: nowrap; }
+.pt-th i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--themafarbe, #8a95a1); }
+.pt-leer { margin: 0; padding: 22px 12px; color: rgba(232, 237, 241, .7); }
+.pt-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 6px 0 0; padding: 12px 12px 0; border-top: 1px solid rgba(255, 255, 255, .08); color: rgba(232, 237, 241, .55); font-size: 13px; }
+.pt-fuss a { display: inline-flex; align-items: center; gap: 4px; color: #7fe0c3; font-weight: 500; text-decoration: none; }
+.pt-fuss a:hover { text-decoration: underline; }
+.pt-fuss svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+@media (max-width: 960px) {
+  .pt-tafel { --pt-sp: 92px minmax(0, 1fr) 120px; }
+  .pt-nr { display: none; }
+  .pt-nr-klein { display: inline; }
+}
+@media (max-width: 600px) {
+  .pt-wahl { display: flex; width: 100%; }
+  .pt-wahl button { flex: 1; justify-content: center; padding: 0 6px; font-size: 13.5px; }
+  .pt-lang { display: none; }
+  .pt-kurz { display: inline; }
+  .pt-n { margin-left: 5px; padding: 1px 6px; }
+  .pt-tafel { --pt-sp: 80px minmax(0, 1fr); }
+  .pt-zeile { gap: 10px; align-items: start; }
+  .pt-th { display: none; }
+  .pt-spalten, .pt-liste a.pt-zeile { padding-left: 4px; padding-right: 4px; }
+  .pt-blatt { padding: 4px 6px; font-size: 15px; }
+  .pt-titel { display: -webkit-box; white-space: normal; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 15px; }
+}
 /* Zeitleiste füllt sich beim Scrollen, die aktuelle Woche rastet ein */
 .tag-gruppe::after { content: ""; position: absolute; left: 36px; top: 64px; bottom: -2px; width: 2px; margin-left: -.25px; border-radius: 2px; pointer-events: none;
   background: linear-gradient(var(--signal), #8ff0d2); transform-origin: 50% 0; transform: scaleY(var(--bw-ll, 0)); box-shadow: 0 0 10px rgba(63, 211, 166, .45); }
@@ -1636,4 +1685,67 @@ a.db-pille:hover { color: #fff; background: color-mix(in srgb, var(--signal) 45%
   .firma-druck h1 { margin: 2px 0 6px; font: 600 22pt/1.1 var(--schrift-schmal); }
   .firma-druck p { margin: 0; }
   .firma-druck { margin-bottom: 14px; }
+}
+
+/* ---------- Ruhiger: weniger Farbflächen, Randstreifen und Bewegung ---------- */
+/* Kopfbänder kompakter, Kennzahlen ohne Farbstreifen */
+.kopfband-innen { padding: 34px 24px 30px; grid-template-columns: minmax(0, 1fr) minmax(200px, 290px); gap: 36px; }
+.kopfband h1 { font-size: clamp(34px, 3.9vw, 46px); }
+.kopfband-satz { margin-top: 10px; font-size: 16px; }
+.band-chips { margin-top: 16px; }
+.band-chip { box-shadow: none; background: rgba(52, 71, 91, .42); }
+.band-chip strong { font-size: 21px; }
+.kopfband::after { height: 2px; opacity: .5; }
+@media (max-width: 760px) {
+  .kopfband-innen { padding: 24px 16px 22px; }
+  .kopfband h1 { font-size: 34px; }
+}
+/* Themenliste der Übersicht: Symbol als Linie statt farbiger Kachel */
+.bz-symbol { background: none; box-shadow: none; border: 1px solid color-mix(in srgb, var(--themafarbe) 38%, transparent); }
+.bz-symbol .ic-thema { stroke: var(--themafarbe); }
+.bz-balken { height: 3px; }
+/* Rubriken: Symbol in Linie statt gefüllter Fläche */
+.kr-ic { background: color-mix(in srgb, var(--r) 14%, transparent); stroke: var(--r); }
+/* Karten und Zeilen: keine farbigen Randstreifen; das Thema steht als Symbol oder Punkt daneben */
+.karte::before { display: none; }
+.thema-pille { padding: 0; background: none; color: var(--tinte-2); font-weight: 400; }
+.thema-chip { background: none; border-color: var(--linie); }
+.bestand-zeile, .bz-zeile { box-shadow: none; }
+.news-liste li::before { display: none; }
+.fz-balken { height: 5px; }
+.karte-bild { filter: saturate(.8); }
+/* Monatsdiagramm: zuerst eine Farbe für die Summe, die Themen auf Wunsch */
+.k-trend .k-kopf { flex-wrap: wrap; gap: 8px 16px; }
+.trend-wahl .seg-link { border: 0; background: none; font: 500 14px/1 var(--schrift); cursor: pointer; }
+.trend-wahl .seg-link:hover { color: var(--tinte); }
+.trend-wahl .seg-link[aria-pressed="true"] { background: var(--flaeche); color: var(--tinte); box-shadow: var(--e1); font-weight: 600; }
+.stapel .gesamt-balken { fill: var(--patina); opacity: .9; transition: opacity .15s; }
+.stapel .gesamt-balken:hover { opacity: 1; }
+.k-trend:not(.nach-thema) .stapel .segment, .k-trend:not(.nach-thema) .stapel-legende { display: none; }
+.k-trend.nach-thema .stapel .gesamt-balken { display: none; }
+.trend-hinweis { margin: 10px 0 0; }
+/* Übersicht: Anmelder als einfarbige Balken, Bestandszahlen ohne Farbstreifen */
+.ka-balken > span { height: 8px; border-radius: 4px; background: var(--patina); opacity: .85; }
+.kb-zahlen a { box-shadow: none; }
+.kb-zahlen a span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--sf); vertical-align: 1px; }
+.kb-anteile { height: 8px; }
+/* Bestand: Laufzeitbalken neutral, nur bald auslaufende in Kupfer; Etiketten als Umriss */
+.bestand-zeile { --uf: color-mix(in srgb, var(--tinte) 34%, transparent); }
+.bestand-zeile.bald { --uf: var(--kupfer); }
+.bestand-zeile.b-anmeldung .fz-balken span { background: repeating-linear-gradient(135deg, var(--uf) 0 4px, transparent 4px 7px); }
+.etikett.neu, .etikett.neu-erteilt { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--patina) 45%, transparent); color: var(--patina-tief); }
+.etikett.im-radar { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--patina) 45%, transparent); color: var(--patina-tief); }
+/* Themenliste auf dem Handy zweispaltig und kompakt, mit Kurznamen */
+.bz-kurz { display: none; }
+@media (max-width: 600px) {
+  .bezugszeichen ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .bezugszeichen a { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 6px; padding: 8px 9px; }
+  .bz-symbol { width: 30px; height: 30px; border-radius: 8px; }
+  .bz-symbol .ic-thema { width: 24px; height: 24px; }
+  .bz-nr { display: none; }
+  .bz-name { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bz-lang { display: none; }
+  .bz-kurz { display: inline; }
+  .bz-zahl { font-size: 17px; }
+  .bz-balken { grid-column: 2 / span 2; }
 }
