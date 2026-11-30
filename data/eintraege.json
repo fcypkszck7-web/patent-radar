@@ -3578,7 +3578,7 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "neu_erteilt": true
+  "neu_erteilt": false
  },
  {
   "id": "ep-3655597",
@@ -4289,7 +4289,7 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "neu_erteilt": true
+  "neu_erteilt": false
  },
  {
   "id": "ep-4786703",
@@ -5174,7 +5174,7 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "neu_erteilt": true
+  "neu_erteilt": false
  },
  {
   "id": "ep-4776508",
@@ -5576,7 +5576,7 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "neu_erteilt": true
+  "neu_erteilt": false
  },
  {
   "id": "ep-4771289",
@@ -5772,7 +5772,7 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "neu_erteilt": true
+  "neu_erteilt": false
  },
  {
   "id": "ep-4766993",
@@ -5853,7 +5853,7 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "neu_erteilt": true
+  "neu_erteilt": false
  },
  {
   "id": "ep-4490366",
@@ -7403,7 +7403,7 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "neu_erteilt": true
+  "neu_erteilt": false
  },
  {
   "id": "ep-4750957",
@@ -11164,7 +11164,13 @@
   ],
   "aufgenommen": "2026-11-09",
   "quelle": "DEPATISnet",
-  "familie": [],
+  "familie": [
+   {
+    "nummer": "WO 2026/229005 A1",
+    "art": "Internationale Anmeldung",
+    "datum": "2026-11-05"
+   }
+  ],
   "neu_erteilt": false
  },
  {
@@ -11337,7 +11343,13 @@
   ],
   "aufgenommen": "2026-11-09",
   "quelle": "DEPATISnet",
-  "familie": [],
+  "familie": [
+   {
+    "nummer": "WO 2026/229436 A1",
+    "art": "Internationale Anmeldung",
+    "datum": "2026-11-05"
+   }
+  ],
   "neu_erteilt": false
  },
  {
@@ -11418,5 +11430,204 @@
   "aufgenommen": "2026-11-09",
   "familie": [],
   "neu_erteilt": true
+ },
+ {
+  "id": "ep-4295481",
+  "titel": "Dachsystem aus Aluminiumträgern mit integrierter Solarmontage und innenliegenden Rinnen",
+  "titel_original": "DACHSYSTEME, DACHSYSTEME MIT INTEGRIERTEN SOLARREGALSYSTEMEN, DACHSYSTEMKOMPONENTEN UND ZUGEHÖRIGE VERFAHREN",
+  "was_neu": "Das Dachsystem besteht aus stranggepressten Aluminiumträgern, auf denen wahlweise gedämmte Dachpaneele oder Solarmodule liegen und von Deckkappen mit Dichtungen gehalten werden. In jeden Träger sind Rinnen eingeformt, die Wasser ableiten, das zwischen Dichtungen und Paneelen eindringt. Endabschlüsse schließen die Kanten des Systems ab, sodass Dachfläche und Solarträger eine Einheit bilden.",
+  "bezug": "Betrifft Dachkonstruktionen mit integrierter Solarmodul-Unterkonstruktion.",
+  "amt": "EP",
+  "nummer": "EP 4295481 B1",
+  "familie": [],
+  "anmelder": [
+   "Infinity Rack LLC"
+  ],
+  "anmelder_original": [
+   "INFINITY RACK LLC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-11-18",
+  "angemeldet": "2022-02-17",
+  "prioritaet": "2021-02-17",
+  "anmeldenummer": "22756969",
+  "thema": "solar",
+  "relevanz": "mittel",
+  "punkte": 19,
+  "klassen": [
+   "E04D13/18",
+   "F24S20/67",
+   "H02S20/23",
+   "H02S20/24",
+   "E04B7/04",
+   "E04D3/366"
+  ],
+  "aufgenommen": "2026-11-30",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2022178189"
+   }
+  ]
+ },
+ {
+  "id": "ep-3990716",
+  "titel": "Umkehrdach mit beschichteter Schaumglasdämmung",
+  "titel_original": "UMGEKEHRTES DACH",
+  "was_neu": "Beim Umkehrdach liegt die Wärmedämmung über der Abdichtung. Hier wird dafür Schaumglas verwendet, dessen Oberseite eine schützende Beschichtung auf Alkalisilikatbasis trägt. Die Schrift umfasst auch das Verfahren zum Einbau eines solchen Dachaufbaus.",
+  "bezug": "Betrifft Dämmung und Aufbau von Flachdächern.",
+  "amt": "EP",
+  "nummer": "EP 3990716 B1",
+  "familie": [],
+  "anmelder": [
+   "Pittsburgh Corning Europe NV"
+  ],
+  "anmelder_original": [
+   "PITTSBURGH CORNING EUROPE NV"
+  ],
+  "anmelder_land": [
+   "BE"
+  ],
+  "veroeffentlicht": "2026-11-18",
+  "angemeldet": "2020-06-30",
+  "prioritaet": "2019-06-30",
+  "anmeldenummer": "20734754",
+  "thema": "gruendach",
+  "relevanz": "mittel",
+  "punkte": 15,
+  "klassen": [
+   "E04D13/16",
+   "E04D11/02",
+   "E04D13/1662",
+   "C04B28/26",
+   "C09D1/04"
+  ],
+  "aufgenommen": "2026-11-30",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2021001342"
+   }
+  ]
+ },
+ {
+  "id": "ep-4841045",
+  "titel": "Leitfähige Abdeckplatten für die elektrische Leckortung im Flachdach",
+  "titel_original": "VERFAHREN ZUR BEREITSTELLUNG EINES LEITFÄHIGEN SUBSTRATS FÜR EIN ELEKTRISCHES LECKDETEKTIONSVERFAHREN UND PLATTE DAFÜR",
+  "was_neu": "Auf der Dachunterkonstruktion werden Abdeckplatten verlegt, deren Deckschicht aus Fasern in einem Bindemittel besteht, dem ein elektrisch leitender Stoff beigemischt ist. Darauf kommt die wasserdichte Dachbahn. Legt man eine Spannung zwischen einem Detektor auf der Bahn und der leitfähigen Schicht darunter an, fließt Strom nur durch Feuchtigkeit in einer Fehlstelle, wodurch sich Lecks orten lassen.",
+  "bezug": "Betrifft Abdichtung und Leckortung bei Flachdächern.",
+  "amt": "EP",
+  "nummer": "EP 4841045 A1",
+  "familie": [],
+  "anmelder": [
+   "Detec Systems LLC"
+  ],
+  "anmelder_original": [
+   "DETEC SYSTEMS LLC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-11-18",
+  "angemeldet": "2025-10-02",
+  "prioritaet": "2025-05-16",
+  "anmeldenummer": "25206508",
+  "thema": "deckung",
+  "relevanz": "mittel",
+  "punkte": 13,
+  "klassen": [
+   "E04D11/00",
+   "E04D13/00",
+   "E04D13/16",
+   "E04C2/043",
+   "E04C2/296",
+   "E04D11/02"
+  ],
+  "aufgenommen": "2026-11-30",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-3000948",
+  "titel": "Dachfenster mit Dämmelement am unteren Flügelrahmen",
+  "titel_original": "DACHFENSTER MIT ISOLIERELEMENT",
+  "was_neu": "Das Dachfenster hat am unteren Flügelholm eine Abdeckung, unter der ein zusätzliches Dämmelement sitzt. Zusammen mit einer Dichtung am unteren Flügelrahmen soll es den Übergang zwischen Flügel und Abdeckung besser wärmedämmen. So sollen Wärmebrücken an der Unterkante des Fensters vermindert werden.",
+  "bezug": "Betrifft Dachfenster und ihren Einbau im geneigten Dach.",
+  "amt": "EP",
+  "nummer": "EP 3000948 B1",
+  "familie": [],
+  "anmelder": [
+   "VKR Holding A/S"
+  ],
+  "anmelder_original": [
+   "VKR HOLDING AS"
+  ],
+  "anmelder_land": [
+   "DK"
+  ],
+  "veroeffentlicht": "2026-11-18",
+  "angemeldet": "2012-10-04",
+  "prioritaet": "2011-10-04",
+  "anmeldenummer": "15193200",
+  "thema": "zubehoer",
+  "relevanz": "mittel",
+  "punkte": 15,
+  "klassen": [
+   "E04B7/18",
+   "E04D13/03",
+   "E04D13/035",
+   "E06B7/23",
+   "E04D13/031",
+   "E04D13/0354"
+  ],
+  "aufgenommen": "2026-11-30",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2013050040"
+   }
+  ]
+ },
+ {
+  "id": "wo-2026229454",
+  "titel": "Ballastierter Fuß für Geländer an Flachdachrändern",
+  "titel_original": "MOUNT FOR INSTALLING A DEVICE SUCH AS A GUARD, A DEVICE SUCH AS A GUARD, AND A METHOD OF BALLASTING A MOUNT FOR INSTALLING A DEVICE SUCH AS A GUARD",
+  "was_neu": "Der Fuß dient zum Aufstellen eines Geländers oder einer ähnlichen Schutzeinrichtung auf einem Flachdach, vor allem entlang der Dachkante. Er besteht aus einer Basis mit senkrechtem Pfosten; die zusammengesetzte Basis bildet einen Raum, in den Ballast wie Dachplatten oder Gehwegplatten eingelegt und festgehalten wird. So lässt sich die Absturzsicherung ohne Durchdringung der Dachabdichtung befestigen.",
+  "bezug": "Betrifft Absturzsicherungen und Geländer auf Flachdächern.",
+  "amt": "WO",
+  "nummer": "WO 2026/229454 A1",
+  "familie": [],
+  "anmelder": [
+   "Nanoma B.V."
+  ],
+  "anmelder_original": [
+   "NANOMA B V"
+  ],
+  "anmelder_land": [
+   "NL"
+  ],
+  "veroeffentlicht": "2026-11-05",
+  "angemeldet": "2026-04-28",
+  "prioritaet": "2025-04-28",
+  "anmeldenummer": "2026062304",
+  "thema": "sicherheit",
+  "relevanz": "hoch",
+  "punkte": 24,
+  "klassen": [
+   "E04G21/32",
+   "E04G21/3228",
+   "E04G21/3238"
+  ],
+  "aufgenommen": "2026-11-30",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
  }
 ]

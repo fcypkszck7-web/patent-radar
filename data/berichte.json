@@ -1,5 +1,49 @@
 [
  {
+  "id": "woche-2026-49",
+  "art": "woche",
+  "titel": "Kalenderwoche 49/2026",
+  "zeitraum": {
+   "von": "2026-11-23",
+   "bis": "2026-11-30"
+  },
+  "erstellt": "2026-11-30",
+  "zusammenfassung": "Neu sind fünf Einträge: drei europäische Erteilungen mit laufender Einspruchsfrist bis 18. August 2027, eine europäische Offenlegung und eine internationale Anmeldung zu ballastierten Geländerfüßen für die Absturzsicherung auf Flachdächern. Themen sind ein Dachsystem mit integrierter Solarmontage, Schaumglasdämmung für Umkehrdächer, Leckortung im Flachdach und die Dämmung von Dachfenstern. Zwei internationale Anmeldungen ergänzen bestehende Einträge zu Solarbefestigung und Sandwichpaneelen.",
+  "kurz": "5 neue Einträge",
+  "kennzahlen": {
+   "neu": 5,
+   "erteilungen": 3,
+   "gebrauchsmuster": 0,
+   "fristen_laufend": 118
+  },
+  "themen": {
+   "sicherheit": 1,
+   "solar": 1,
+   "gruendach": 1,
+   "zubehoer": 1,
+   "deckung": 1
+  },
+  "arten": {
+   "Internationale Anmeldung": 1,
+   "Erteilung": 3,
+   "Offenlegung": 1
+  },
+  "top": [
+   "wo-2026229454",
+   "ep-4295481",
+   "ep-3990716"
+  ],
+  "fristen": [
+   "ep-4295481",
+   "ep-3990716",
+   "ep-3000948"
+  ],
+  "news": [],
+  "hinweise": [
+   "Zu zwölf bereits erfassten europäischen Dokumenten liegt noch keine Zusammenfassung vor; sie werden aufgenommen, sobald der Text verfügbar ist."
+  ]
+ },
+ {
   "id": "woche-2026-48",
   "art": "woche",
   "titel": "Kalenderwoche 48/2026",

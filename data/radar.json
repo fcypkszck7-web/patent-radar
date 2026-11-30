@@ -1,8 +1,8 @@
 {
- "stand": "2026-11-23",
- "heute": "2026-11-23",
+ "stand": "2026-11-30",
+ "heute": "2026-11-30",
  "lauf": {
-  "datum": "2026-11-23",
+  "datum": "2026-11-30",
   "art": "woche"
  },
  "daten_ab": "2026-01-29",
@@ -14,18 +14,18 @@
    {
     "name": "DEPATISnet (DPMA)",
     "umfang": "DE, EP, WO, AT, CH – Offenlegungen und Gebrauchsmuster ab 29.04.2026, Erteilungen ab 29.01.2026",
-    "stand": "2026-11-23",
+    "stand": "2026-11-30",
     "status": "aktuell"
    },
    {
     "name": "Europäischer Publikationsserver (EPA)",
     "umfang": "Ergänzend: Zusammenfassungen und Ansprüche europäischer Dokumente",
-    "stand": "2026-11-23",
+    "stand": "2026-11-30",
     "status": "aktuell"
    }
   ],
   "hinweise_woche": [
-   "Zu zehn bereits erfassten europäischen Dokumenten liegt noch keine Zusammenfassung vor; sie werden aufgenommen, sobald der Text verfügbar ist."
+   "Zu zwölf bereits erfassten europäischen Dokumenten liegt noch keine Zusammenfassung vor; sie werden aufgenommen, sobald der Text verfügbar ist."
   ],
   "hinweise_monat": [
    "Der Oktober-Bericht umfasst die Erstbefüllung und damit auch ältere Veröffentlichungen aus dem Erfassungszeitraum."
@@ -33,24 +33,24 @@
  },
  "weiterleitungen": [],
  "kennzahlen": {
-  "gesamt": 315,
-  "neu": 20,
-  "erteilungen": 128,
+  "gesamt": 320,
+  "neu": 5,
+  "erteilungen": 131,
   "gebrauchsmuster": 34,
   "fristen_laufend": 118
  },
  "anmelder": [
   {
    "name": "VKR Holding A/S",
-   "anzahl": 23,
+   "anzahl": 24,
    "land": "DK",
    "themen": {
-    "zubehoer": 19,
+    "zubehoer": 20,
     "entwaesserung": 1,
     "sicherheit": 3
    },
    "firma": "VKR",
-   "bestand": 530
+   "bestand": 531
   },
   {
    "name": "SL Rack GmbH",
@@ -60,7 +60,7 @@
     "solar": 15
    },
    "firma": "SL Rack GmbH",
-   "bestand": 87
+   "bestand": 88
   },
   {
    "name": "RMH Tech LLC",
@@ -163,7 +163,7 @@
     "zubehoer": 3
    },
    "firma": "J. Pröpster GmbH",
-   "bestand": 25
+   "bestand": 23
   },
   {
    "name": "Kingspan Holdings (IRL) Ltd.",
@@ -258,7 +258,7 @@
     "deckung": 2
    },
    "firma": "Detec System LLC",
-   "bestand": 5
+   "bestand": 6
   },
   {
    "name": "Ducrot Jean Nicolas Clement",
@@ -389,7 +389,7 @@
     "gruendach": 1
    },
    "firma": "SOPREMA",
-   "bestand": 21
+   "bestand": 20
   },
   {
    "name": "Terreal",
@@ -628,7 +628,8 @@
    "themen": {
     "gruendach": 1
    },
-   "firma": "Bajgar, Armin"
+   "firma": "Bajgar, Armin",
+   "bestand": 1
   },
   {
    "name": "Bambou",
@@ -858,6 +859,16 @@
     "deckung": 1
    },
    "firma": "DDP Specialty Electronic Materials US LLC",
+   "bestand": 6
+  },
+  {
+   "name": "Detec Systems LLC",
+   "anzahl": 1,
+   "land": "US",
+   "themen": {
+    "deckung": 1
+   },
+   "firma": "Detec System LLC",
    "bestand": 6
   },
   {
@@ -1233,7 +1244,7 @@
     "solar": 1
    },
    "firma": "GYS Holding",
-   "bestand": 5
+   "bestand": 6
   },
   {
    "name": "Haddock Dustin M.M.",
@@ -1314,6 +1325,16 @@
    },
    "firma": "INDU LIGHT Produktion & Vertrieb GmbH",
    "bestand": 1
+  },
+  {
+   "name": "Infinity Rack LLC",
+   "anzahl": 1,
+   "land": "US",
+   "themen": {
+    "solar": 1
+   },
+   "firma": "Infinity Rack LLC",
+   "bestand": 5
   },
   {
    "name": "IronRidge Inc.",
@@ -1644,6 +1665,16 @@
    "bestand": 58
   },
   {
+   "name": "Nanoma B.V.",
+   "anzahl": 1,
+   "land": "NL",
+   "themen": {
+    "sicherheit": 1
+   },
+   "firma": "Nanoma B.V.",
+   "bestand": 2
+  },
+  {
    "name": "Noreiks Solutions in Sales GmbH",
    "anzahl": 1,
    "land": "DE",
@@ -1761,6 +1792,16 @@
     "solar": 1
    },
    "firma": "Perez Lopez Benito"
+  },
+  {
+   "name": "Pittsburgh Corning Europe NV",
+   "anzahl": 1,
+   "land": "BE",
+   "themen": {
+    "gruendach": 1
+   },
+   "firma": "Pittsburgh Corning Europe NV",
+   "bestand": 5
   },
   {
    "name": "Plattner, Wolfgang",
@@ -2149,7 +2190,7 @@
     "deckung": 1
    },
    "firma": "SOPREMA",
-   "bestand": 21
+   "bestand": 20
   },
   {
    "name": "SunRoof Allgäu GmbH",
@@ -2259,7 +2300,7 @@
     "deckung": 1
    },
    "firma": "Tremco",
-   "bestand": 5
+   "bestand": 6
   },
   {
    "name": "Tuttosicurezza S.r.l.",
@@ -2423,21 +2464,21 @@
   }
  ],
  "bestand": {
-  "stand": "2026-11-23",
+  "stand": "2026-11-30",
   "ab": "2006-01-01",
   "vollstaendig": true,
   "anmeldungen_jahre": 10,
-  "gesamt": 10180,
-  "patente": 4026,
-  "anmeldungen": 5322,
-  "gebrauchsmuster": 832,
-  "auslaufend_12m": 316,
-  "anmelder": 4311,
+  "gesamt": 10186,
+  "patente": 4027,
+  "anmeldungen": 5324,
+  "gebrauchsmuster": 835,
+  "auslaufend_12m": 312,
+  "anmelder": 4310,
   "aemter": {
-   "DE": 2155,
-   "EP": 4646,
-   "WO": 2958,
-   "AT": 266,
+   "DE": 2157,
+   "EP": 4645,
+   "WO": 2962,
+   "AT": 267,
    "CH": 155
   }
  },
@@ -2492,7 +2533,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE202026105565U1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-202026105565.png",
     "b": 361,
@@ -2556,7 +2597,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE102025119129A1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-102025119129.png",
     "b": 238,
@@ -2617,7 +2658,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE202026003428U1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-202026003428.png",
     "b": 341,
@@ -2629,6 +2670,296 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "DE 20 2026 003 428 U1"
+   }
+  },
+  {
+   "id": "ep-4295481",
+   "titel": "Dachsystem aus Aluminiumträgern mit integrierter Solarmontage und innenliegenden Rinnen",
+   "titel_original": "DACHSYSTEME, DACHSYSTEME MIT INTEGRIERTEN SOLARREGALSYSTEMEN, DACHSYSTEMKOMPONENTEN UND ZUGEHÖRIGE VERFAHREN",
+   "was_neu": "Das Dachsystem besteht aus stranggepressten Aluminiumträgern, auf denen wahlweise gedämmte Dachpaneele oder Solarmodule liegen und von Deckkappen mit Dichtungen gehalten werden. In jeden Träger sind Rinnen eingeformt, die Wasser ableiten, das zwischen Dichtungen und Paneelen eindringt. Endabschlüsse schließen die Kanten des Systems ab, sodass Dachfläche und Solarträger eine Einheit bilden.",
+   "bezug": "Betrifft Dachkonstruktionen mit integrierter Solarmodul-Unterkonstruktion.",
+   "amt": "EP",
+   "nummer": "EP 4295481 B1",
+   "familie": [],
+   "anmelder": [
+    "Infinity Rack LLC"
+   ],
+   "anmelder_original": [
+    "INFINITY RACK LLC"
+   ],
+   "anmelder_land": [
+    "US"
+   ],
+   "veroeffentlicht": "2026-11-18",
+   "angemeldet": "2022-02-17",
+   "prioritaet": "2021-02-17",
+   "anmeldenummer": "22756969",
+   "thema": "solar",
+   "relevanz": "mittel",
+   "punkte": 19,
+   "klassen": [
+    "E04D13/18",
+    "F24S20/67",
+    "H02S20/23",
+    "H02S20/24",
+    "E04B7/04",
+    "E04D3/366"
+   ],
+   "aufgenommen": "2026-11-30",
+   "quelle": "DEPATISnet",
+   "neu_erteilt": true,
+   "links_extra": [
+    {
+     "label": "PATENTSCOPE (internationale Anmeldung)",
+     "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2022178189"
+    }
+   ],
+   "kind": "B1",
+   "nummer_kompakt": "EP4295481B1",
+   "art": "Erteilung",
+   "erteilung_datum": "2026-11-18",
+   "einspruch_bis": "2027-08-18",
+   "frist_status": "laufend",
+   "links": [
+    {
+     "label": "Espacenet",
+     "url": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP4295481B1"
+    },
+    {
+     "label": "Europäisches Patentregister",
+     "url": "https://register.epo.org/application?number=EP22756969&lng=de"
+    },
+    {
+     "label": "PATENTSCOPE (internationale Anmeldung)",
+     "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2022178189"
+    }
+   ],
+   "neu": true,
+   "zeichnung": {
+    "datei": "data/zeichnungen/ep-4295481.png",
+    "b": 541,
+    "h": 900,
+    "quelle": "EPA, Europäischer Publikationsserver",
+    "figur": "erste Zeichnung",
+    "dokument": "EP 4295481 B1"
+   },
+   "anspruch_1": {
+    "sprache": "de",
+    "dokument": "EP 4295481 B1"
+   }
+  },
+  {
+   "id": "ep-3990716",
+   "titel": "Umkehrdach mit beschichteter Schaumglasdämmung",
+   "titel_original": "UMGEKEHRTES DACH",
+   "was_neu": "Beim Umkehrdach liegt die Wärmedämmung über der Abdichtung. Hier wird dafür Schaumglas verwendet, dessen Oberseite eine schützende Beschichtung auf Alkalisilikatbasis trägt. Die Schrift umfasst auch das Verfahren zum Einbau eines solchen Dachaufbaus.",
+   "bezug": "Betrifft Dämmung und Aufbau von Flachdächern.",
+   "amt": "EP",
+   "nummer": "EP 3990716 B1",
+   "familie": [],
+   "anmelder": [
+    "Pittsburgh Corning Europe NV"
+   ],
+   "anmelder_original": [
+    "PITTSBURGH CORNING EUROPE NV"
+   ],
+   "anmelder_land": [
+    "BE"
+   ],
+   "veroeffentlicht": "2026-11-18",
+   "angemeldet": "2020-06-30",
+   "prioritaet": "2019-06-30",
+   "anmeldenummer": "20734754",
+   "thema": "gruendach",
+   "relevanz": "mittel",
+   "punkte": 15,
+   "klassen": [
+    "E04D13/16",
+    "E04D11/02",
+    "E04D13/1662",
+    "C04B28/26",
+    "C09D1/04"
+   ],
+   "aufgenommen": "2026-11-30",
+   "quelle": "DEPATISnet",
+   "neu_erteilt": true,
+   "links_extra": [
+    {
+     "label": "PATENTSCOPE (internationale Anmeldung)",
+     "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2021001342"
+    }
+   ],
+   "kind": "B1",
+   "nummer_kompakt": "EP3990716B1",
+   "art": "Erteilung",
+   "erteilung_datum": "2026-11-18",
+   "einspruch_bis": "2027-08-18",
+   "frist_status": "laufend",
+   "links": [
+    {
+     "label": "Espacenet",
+     "url": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP3990716B1"
+    },
+    {
+     "label": "Europäisches Patentregister",
+     "url": "https://register.epo.org/application?number=EP20734754&lng=de"
+    },
+    {
+     "label": "PATENTSCOPE (internationale Anmeldung)",
+     "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2021001342"
+    }
+   ],
+   "neu": true,
+   "zeichnung": {
+    "datei": "data/zeichnungen/ep-3990716.png",
+    "b": 760,
+    "h": 422,
+    "quelle": "EPA, Europäischer Publikationsserver",
+    "figur": "erste Zeichnung",
+    "dokument": "EP 3990716 B1"
+   },
+   "anspruch_1": {
+    "sprache": "de",
+    "dokument": "EP 3990716 B1"
+   }
+  },
+  {
+   "id": "ep-4841045",
+   "titel": "Leitfähige Abdeckplatten für die elektrische Leckortung im Flachdach",
+   "titel_original": "VERFAHREN ZUR BEREITSTELLUNG EINES LEITFÄHIGEN SUBSTRATS FÜR EIN ELEKTRISCHES LECKDETEKTIONSVERFAHREN UND PLATTE DAFÜR",
+   "was_neu": "Auf der Dachunterkonstruktion werden Abdeckplatten verlegt, deren Deckschicht aus Fasern in einem Bindemittel besteht, dem ein elektrisch leitender Stoff beigemischt ist. Darauf kommt die wasserdichte Dachbahn. Legt man eine Spannung zwischen einem Detektor auf der Bahn und der leitfähigen Schicht darunter an, fließt Strom nur durch Feuchtigkeit in einer Fehlstelle, wodurch sich Lecks orten lassen.",
+   "bezug": "Betrifft Abdichtung und Leckortung bei Flachdächern.",
+   "amt": "EP",
+   "nummer": "EP 4841045 A1",
+   "familie": [],
+   "anmelder": [
+    "Detec Systems LLC"
+   ],
+   "anmelder_original": [
+    "DETEC SYSTEMS LLC"
+   ],
+   "anmelder_land": [
+    "US"
+   ],
+   "veroeffentlicht": "2026-11-18",
+   "angemeldet": "2025-10-02",
+   "prioritaet": "2025-05-16",
+   "anmeldenummer": "25206508",
+   "thema": "deckung",
+   "relevanz": "mittel",
+   "punkte": 13,
+   "klassen": [
+    "E04D11/00",
+    "E04D13/00",
+    "E04D13/16",
+    "E04C2/043",
+    "E04C2/296",
+    "E04D11/02"
+   ],
+   "aufgenommen": "2026-11-30",
+   "quelle": "DEPATISnet",
+   "neu_erteilt": false,
+   "kind": "A1",
+   "nummer_kompakt": "EP4841045A1",
+   "art": "Offenlegung",
+   "links": [
+    {
+     "label": "Espacenet",
+     "url": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP4841045A1"
+    },
+    {
+     "label": "Europäisches Patentregister",
+     "url": "https://register.epo.org/application?number=EP25206508&lng=de"
+    }
+   ],
+   "neu": true,
+   "zeichnung": {
+    "datei": "data/zeichnungen/ep-4841045.png",
+    "b": 760,
+    "h": 318,
+    "quelle": "EPA, Europäischer Publikationsserver",
+    "figur": "Abbildung der Zusammenfassung",
+    "dokument": "EP 4841045 A1"
+   },
+   "anspruch_1": {
+    "sprache": "en",
+    "dokument": "EP 4841045 A1"
+   }
+  },
+  {
+   "id": "ep-3000948",
+   "titel": "Dachfenster mit Dämmelement am unteren Flügelrahmen",
+   "titel_original": "DACHFENSTER MIT ISOLIERELEMENT",
+   "was_neu": "Das Dachfenster hat am unteren Flügelholm eine Abdeckung, unter der ein zusätzliches Dämmelement sitzt. Zusammen mit einer Dichtung am unteren Flügelrahmen soll es den Übergang zwischen Flügel und Abdeckung besser wärmedämmen. So sollen Wärmebrücken an der Unterkante des Fensters vermindert werden.",
+   "bezug": "Betrifft Dachfenster und ihren Einbau im geneigten Dach.",
+   "amt": "EP",
+   "nummer": "EP 3000948 B1",
+   "familie": [],
+   "anmelder": [
+    "VKR Holding A/S"
+   ],
+   "anmelder_original": [
+    "VKR HOLDING AS"
+   ],
+   "anmelder_land": [
+    "DK"
+   ],
+   "veroeffentlicht": "2026-11-18",
+   "angemeldet": "2012-10-04",
+   "prioritaet": "2011-10-04",
+   "anmeldenummer": "15193200",
+   "thema": "zubehoer",
+   "relevanz": "mittel",
+   "punkte": 15,
+   "klassen": [
+    "E04B7/18",
+    "E04D13/03",
+    "E04D13/035",
+    "E06B7/23",
+    "E04D13/031",
+    "E04D13/0354"
+   ],
+   "aufgenommen": "2026-11-30",
+   "quelle": "DEPATISnet",
+   "neu_erteilt": true,
+   "links_extra": [
+    {
+     "label": "PATENTSCOPE (internationale Anmeldung)",
+     "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2013050040"
+    }
+   ],
+   "kind": "B1",
+   "nummer_kompakt": "EP3000948B1",
+   "art": "Erteilung",
+   "erteilung_datum": "2026-11-18",
+   "einspruch_bis": "2027-08-18",
+   "frist_status": "laufend",
+   "links": [
+    {
+     "label": "Espacenet",
+     "url": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP3000948B1"
+    },
+    {
+     "label": "Europäisches Patentregister",
+     "url": "https://register.epo.org/application?number=EP15193200&lng=de"
+    },
+    {
+     "label": "PATENTSCOPE (internationale Anmeldung)",
+     "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2013050040"
+    }
+   ],
+   "neu": true,
+   "zeichnung": {
+    "datei": "data/zeichnungen/ep-3000948.png",
+    "b": 455,
+    "h": 900,
+    "quelle": "EPA, Europäischer Publikationsserver",
+    "figur": "erste Zeichnung",
+    "dokument": "EP 3000948 B1"
+   },
+   "anspruch_1": {
+    "sprache": "de",
+    "dokument": "EP 3000948 B1"
    }
   },
   {
@@ -2688,7 +3019,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE102021100385B4"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-102021100385.png",
     "b": 260,
@@ -2749,7 +3080,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE102025117224A1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-102025117224.png",
     "b": 250,
@@ -2816,7 +3147,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE102019220617B4"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-102019220617.png",
     "b": 161,
@@ -2880,7 +3211,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE102025117471A1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-102025117471.png",
     "b": 339,
@@ -2948,7 +3279,7 @@
      "url": "https://register.epo.org/application?number=EP26169211&lng=de"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/ep-4838780.png",
     "b": 760,
@@ -3018,7 +3349,7 @@
      "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2025146368"
     }
    ],
-   "neu": true
+   "neu": false
   },
   {
    "id": "ep-4838779",
@@ -3067,7 +3398,7 @@
      "url": "https://register.epo.org/application?number=EP25174320&lng=de"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/ep-4838779.png",
     "b": 714,
@@ -3128,7 +3459,7 @@
      "url": "https://register.epo.org/application?number=EP26207092&lng=de"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/ep-4838041.png",
     "b": 760,
@@ -3189,7 +3520,7 @@
      "url": "https://register.epo.org/application?number=EP26176869&lng=de"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/ep-4838781.png",
     "b": 760,
@@ -3263,7 +3594,7 @@
      "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2018193409"
     }
    ],
-   "neu": true,
+   "neu": false,
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4321543 B1"
@@ -3321,7 +3652,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE202026105923U1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-202026105923.png",
     "b": 330,
@@ -3385,7 +3716,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE102026110894A1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-102026110894.png",
     "b": 310,
@@ -3451,7 +3782,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE202026105209U1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-202026105209.png",
     "b": 318,
@@ -3498,7 +3829,13 @@
    ],
    "aufgenommen": "2026-11-09",
    "quelle": "DEPATISnet",
-   "familie": [],
+   "familie": [
+    {
+     "nummer": "WO 2026/229005 A1",
+     "art": "Internationale Anmeldung",
+     "datum": "2026-11-05"
+    }
+   ],
    "neu_erteilt": false,
    "kind": "A1",
    "nummer_kompakt": "DE102025116772A1",
@@ -3564,7 +3901,13 @@
    ],
    "aufgenommen": "2026-11-09",
    "quelle": "DEPATISnet",
-   "familie": [],
+   "familie": [
+    {
+     "nummer": "WO 2026/229436 A1",
+     "art": "Internationale Anmeldung",
+     "datum": "2026-11-05"
+    }
+   ],
    "neu_erteilt": false,
    "kind": "A1",
    "nummer_kompakt": "DE102025116902A1",
@@ -3595,6 +3938,66 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "DE 10 2025 116 902 A1"
+   }
+  },
+  {
+   "id": "wo-2026229454",
+   "titel": "Ballastierter Fuß für Geländer an Flachdachrändern",
+   "titel_original": "MOUNT FOR INSTALLING A DEVICE SUCH AS A GUARD, A DEVICE SUCH AS A GUARD, AND A METHOD OF BALLASTING A MOUNT FOR INSTALLING A DEVICE SUCH AS A GUARD",
+   "was_neu": "Der Fuß dient zum Aufstellen eines Geländers oder einer ähnlichen Schutzeinrichtung auf einem Flachdach, vor allem entlang der Dachkante. Er besteht aus einer Basis mit senkrechtem Pfosten; die zusammengesetzte Basis bildet einen Raum, in den Ballast wie Dachplatten oder Gehwegplatten eingelegt und festgehalten wird. So lässt sich die Absturzsicherung ohne Durchdringung der Dachabdichtung befestigen.",
+   "bezug": "Betrifft Absturzsicherungen und Geländer auf Flachdächern.",
+   "amt": "WO",
+   "nummer": "WO 2026/229454 A1",
+   "familie": [],
+   "anmelder": [
+    "Nanoma B.V."
+   ],
+   "anmelder_original": [
+    "NANOMA B V"
+   ],
+   "anmelder_land": [
+    "NL"
+   ],
+   "veroeffentlicht": "2026-11-05",
+   "angemeldet": "2026-04-28",
+   "prioritaet": "2025-04-28",
+   "anmeldenummer": "2026062304",
+   "thema": "sicherheit",
+   "relevanz": "hoch",
+   "punkte": 24,
+   "klassen": [
+    "E04G21/32",
+    "E04G21/3228",
+    "E04G21/3238"
+   ],
+   "aufgenommen": "2026-11-30",
+   "quelle": "DEPATISnet",
+   "neu_erteilt": false,
+   "kind": "A1",
+   "nummer_kompakt": "WO2026229454A1",
+   "art": "Internationale Anmeldung",
+   "links": [
+    {
+     "label": "Espacenet",
+     "url": "https://worldwide.espacenet.com/patent/search?q=pn%3DWO2026229454A1"
+    },
+    {
+     "label": "PATENTSCOPE",
+     "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2026229454"
+    },
+    {
+     "label": "DEPATISnet (DPMA)",
+     "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=WO002026229454A1"
+    }
+   ],
+   "neu": true,
+   "zeichnung": {
+    "datei": "data/zeichnungen/wo-2026229454.png",
+    "b": 198,
+    "h": 400,
+    "quelle": "DPMA, DEPATISnet",
+    "figur": "erste Zeichnung (Vorschaubild)",
+    "dokument": "WO 2026/229454 A1"
    }
   },
   {
@@ -3643,7 +4046,7 @@
      "url": "https://register.epo.org/application?number=EP25173175&lng=de"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/ep-4834556.png",
     "b": 760,
@@ -4157,7 +4560,7 @@
      "url": "https://depatisnet.dpma.de/DepatisNet/depatisnet?action=bibdat&docid=DE102025116576A1"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/de-102025116576.png",
     "b": 205,
@@ -4235,7 +4638,7 @@
      "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2026226890"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/wo-2026226890.png",
     "b": 242,
@@ -4359,7 +4762,7 @@
      "url": "https://register.epo.org/application?number=EP26401000&lng=de"
     }
    ],
-   "neu": true,
+   "neu": false,
    "zeichnung": {
     "datei": "data/zeichnungen/ep-4831418.png",
     "b": 580,
@@ -9851,7 +10254,7 @@
    ],
    "aufgenommen": "2026-10-30",
    "quelle": "DEPATISnet",
-   "neu_erteilt": true,
+   "neu_erteilt": false,
    "kind": "B1",
    "nummer_kompakt": "EP4121610B1",
    "art": "Erteilung",
@@ -11119,7 +11522,7 @@
    ],
    "aufgenommen": "2026-10-30",
    "quelle": "DEPATISnet",
-   "neu_erteilt": true,
+   "neu_erteilt": false,
    "kind": "B1",
    "nummer_kompakt": "EP3683375B1",
    "art": "Erteilung",
@@ -12651,7 +13054,7 @@
    ],
    "aufgenommen": "2026-10-30",
    "quelle": "DEPATISnet",
-   "neu_erteilt": true,
+   "neu_erteilt": false,
    "kind": "B1",
    "nummer_kompakt": "EP4393057B1",
    "art": "Erteilung",
@@ -13367,7 +13770,7 @@
    ],
    "aufgenommen": "2026-10-30",
    "quelle": "DEPATISnet",
-   "neu_erteilt": true,
+   "neu_erteilt": false,
    "kind": "B1",
    "nummer_kompakt": "EP4177413B1",
    "art": "Erteilung",
@@ -13707,7 +14110,7 @@
    ],
    "aufgenommen": "2026-10-30",
    "quelle": "DEPATISnet",
-   "neu_erteilt": true,
+   "neu_erteilt": false,
    "kind": "B1",
    "nummer_kompakt": "EP3947846B1",
    "art": "Erteilung",
@@ -13843,7 +14246,7 @@
    ],
    "aufgenommen": "2026-10-30",
    "quelle": "DEPATISnet",
-   "neu_erteilt": true,
+   "neu_erteilt": false,
    "kind": "B1",
    "nummer_kompakt": "EP4502311B1",
    "art": "Erteilung",
@@ -16537,7 +16940,7 @@
    ],
    "aufgenommen": "2026-10-30",
    "quelle": "DEPATISnet",
-   "neu_erteilt": true,
+   "neu_erteilt": false,
    "kind": "B1",
    "nummer_kompakt": "EP4127350B1",
    "art": "Erteilung",
@@ -21974,7 +22377,7 @@
    "art": "Erteilung",
    "erteilung_datum": "2026-02-25",
    "einspruch_bis": "2026-11-25",
-   "frist_status": "laufend",
+   "frist_status": "abgelaufen",
    "links": [
     {
      "label": "Espacenet",
@@ -22039,7 +22442,7 @@
    "art": "Erteilung",
    "erteilung_datum": "2026-02-25",
    "einspruch_bis": "2026-11-25",
-   "frist_status": "laufend",
+   "frist_status": "abgelaufen",
    "links": [
     {
      "label": "Espacenet",
@@ -22101,7 +22504,7 @@
    "art": "Erteilung",
    "erteilung_datum": "2026-02-25",
    "einspruch_bis": "2026-11-25",
-   "frist_status": "laufend",
+   "frist_status": "abgelaufen",
    "links": [
     {
      "label": "Espacenet",
