@@ -428,6 +428,7 @@
     gezeichnet[figKey] = true;
     var schluessel = r.name + "/" + (r.arg || "");
     if (fokus && schluessel !== letzteRoute) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    if (fokus && schluessel !== letzteRoute) zeichneImBild();
     letzteRoute = schluessel;
     filterHoehe();
     if (alt) flipAbspielen(alt);
@@ -444,6 +445,24 @@
       leit.neu(main.querySelector(".zeitleiste"));
     }
     letzterName = r.name;
+  }
+  /* Diagramme und Verläufe bauen sich auf, sobald sie ins Bild kommen (einmal je Seitenaufruf, nicht beim Filtern) */
+  var zeichenBeobachter = null;
+  function zeichneImBild() {
+    if (reduziert || !window.IntersectionObserver) return;
+    if (zeichenBeobachter) zeichenBeobachter.disconnect();
+    zeichenBeobachter = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        zeichenBeobachter.unobserve(x.target);
+        x.target.classList.remove("z-wartet"); x.target.classList.add("z-los");
+      });
+    }, { threshold: .2, rootMargin: "0px 0px -6% 0px" });
+    main.querySelectorAll("[data-zeichnen]").forEach(function (el) {
+      el.querySelectorAll(el.getAttribute("data-zeichnen")).forEach(function (t, i) { t.setAttribute("data-zi", ""); t.style.setProperty("--i", i); });
+      el.classList.add("z-wartet");
+      zeichenBeobachter.observe(el);
+    });
   }
   /* Filterleiste: Höhe merken (für klebende Wochenmarken) und beim Runterscrollen ausweichen */
   function filterHoehe() {
@@ -803,7 +822,7 @@
       var teile = [["patente", "erteilte Patente", "--r-erteilungen", "patent"], ["gebrauchsmuster", "Gebrauchsmuster", "--r-gebrauchsmuster", "gm"], ["anmeldungen", "Anmeldungen", "--r-offenlegungen", "anmeldung"]];
       h += '<section class="kachel k6 k-bestand" aria-labelledby="kb-titel">' + kKopf("kb-titel", "Bestand: alles, was noch läuft", kLink("#/bestand", "Zur Datenbank")) +
         '<p class="k-zahl">' + k.gesamt.toLocaleString("de-DE") + "<small>laufende Schutzrechte aus " + esc(Object.keys(k.aemter || { DE: 1, EP: 1 }).join(", ")) + "</small></p>" +
-        '<div class="kb-anteile" role="img" aria-label="' + esc(teile.map(function (t) { return k[t[0]] + " " + t[1]; }).join(", ")) + '">' + teile.map(function (t) {
+        '<div class="kb-anteile" data-zeichnen="span" role="img" aria-label="' + esc(teile.map(function (t) { return k[t[0]] + " " + t[1]; }).join(", ")) + '">' + teile.map(function (t) {
           return '<span style="--sf:var(' + t[2] + ");flex-grow:" + k[t[0]] + '" data-tip="' + esc(t[1] + ": " + k[t[0]].toLocaleString("de-DE")) + '"></span>';
         }).join("") + "</div>" +
         '<ul class="kb-zahlen">' + teile.map(function (t) {
@@ -814,7 +833,7 @@
 
     var top6 = (R.anmelder || []).slice(0, 5), maxA = top6.length ? top6[0].anzahl : 1;
     h += '<section class="kachel k6 k-anmelder" aria-labelledby="ka-titel">' + kKopf("ka-titel", "Aktivste Anmelder im Radar", kLink("#/anmelder", "Rangliste")) +
-      (top6.length ? '<ul class="ka-liste">' + top6.map(function (a) {
+      (top6.length ? '<ul class="ka-liste" data-zeichnen=".ka-balken > span">' + top6.map(function (a) {
         return '<li><a class="ka-name" href="' + firmaLink(a.firma || a.name) + '">' + esc(a.name) + "</a><b>" + a.anzahl + '</b><span class="ka-balken" aria-hidden="true"><span style="width:' + Math.max(6, Math.round(100 * a.anzahl / maxA)) + '%"></span></span></li>';
       }).join("") + "</ul>" : '<p class="k-leer">Noch keine Anmelder erfasst.</p>') + "</section>";
 
@@ -909,7 +928,7 @@
     s += "</svg>";
     var legende = '<div class="leiste-legende"><span class="leg-30">weniger als 30 Tage</span><span class="leg-90">weniger als 90 Tage</span><span class="leg-punkt">Erteilung mit laufender Frist, Punkt anklickbar</span></div>';
     if (!laufend.length) return '<div class="leiste">' + s + '<p class="hinweis-text">Zurzeit keine laufenden Einspruchsfristen im Radar.</p></div>';
-    return '<div class="leiste">' + s + legende + "</div>";
+    return '<div class="leiste" data-zeichnen="circle">' + s + legende + "</div>";
   }
 
   function trend() {
@@ -933,12 +952,13 @@
     var B = 1080, H = 300, L = 36, Rr = 8, T = 24, U = 30, ih = H - T - U, iw = B - L - Rr;
     var band = iw / monate.length, bw = Math.min(76, band * 0.5);
     function y(v) { return T + ih - ih * v / oben; }
-    var svg = '<svg class="stapel" viewBox="0 0 ' + B + " " + H + '" role="img" aria-label="Neue Veröffentlichungen je Monat, wahlweise gestapelt nach Thema. Die Tabelle darunter enthält alle Werte.">';
+    var svg = '<svg class="stapel" data-zeichnen=".z-saeule, .summe-text" viewBox="0 0 ' + B + " " + H + '" role="img" aria-label="Neue Veröffentlichungen je Monat, wahlweise gestapelt nach Thema. Die Tabelle darunter enthält alle Werte.">';
     for (var g = 0; g <= oben; g += schritt) svg += '<line class="gitter" x1="' + L + '" x2="' + (B - Rr) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text class="achse-text" x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + "</text>";
     monate.forEach(function (m, idx) {
       var x = L + band * idx + (band - bw) / 2, basis = 0, gesamt = summe(m);
       var mName = MONATE_LANG[parseInt(m.slice(5), 10) - 1] + " " + m.slice(0, 4);
       var segmente = THEMEN.filter(function (t) { return z[m][t.key]; });
+      svg += '<g class="z-saeule">';
       segmente.forEach(function (t, sIdx) {
         var n = z[m][t.key], y0 = y(basis), y1 = y(basis + n), hgt = Math.max(1, y0 - y1 - (sIdx ? 2 : 0));
         var top = y0 - (sIdx ? 2 : 0) - hgt;
@@ -951,8 +971,8 @@
       if (gesamt) {
         var gt = y(gesamt), gr = Math.min(4, y(0) - gt);
         svg += '<path class="gesamt-balken" d="M' + x + " " + y(0) + "V" + (gt + gr) + "Q" + x + " " + gt + " " + (x + gr) + " " + gt + "H" + (x + bw - gr) + "Q" + (x + bw) + " " + gt + " " + (x + bw) + " " + (gt + gr) + "V" + y(0) + 'Z" data-tip="' + esc(mName + ": " + gesamt + " " + plural(gesamt, "Eintrag", "Einträge")) + '"/>';
-        svg += '<text class="summe-text" x="' + (x + bw / 2) + '" y="' + (gt - 7) + '" text-anchor="middle">' + gesamt + "</text>";
-      }
+        svg += '</g><text class="summe-text" x="' + (x + bw / 2) + '" y="' + (gt - 7) + '" text-anchor="middle">' + gesamt + "</text>";
+      } else svg += "</g>";
       svg += '<text class="achse-text" x="' + (x + bw / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + MONATE[parseInt(m.slice(5), 10) - 1] + (m.slice(5) === "01" || idx === 0 ? " " + m.slice(2, 4) : "") + "</text>";
     });
     svg += '<line class="grundlinie" x1="' + L + '" x2="' + (B - Rr) + '" y1="' + y(0) + '" y2="' + y(0) + '"/></svg>';
@@ -1348,7 +1368,7 @@
       var m = Math.round(t / 30.44);
       return m < 24 ? m + " Monate" : String(Math.round(m / 12 * 10) / 10).replace(".", ",") + " Jahre";
     }
-    var out = '<ol class="verlauf">';
+    var out = '<ol class="verlauf" data-zeichnen="li">';
     punkte.forEach(function (x, i) {
       if (i) {
         var vor = punkte[i - 1];
@@ -1449,6 +1469,118 @@
       '<div class="fz-rest"><span class="fz-tage"><b>' + t + "</b> " + plural(t, "Tag", "Tage") + '</span><span class="fz-balken" role="img" aria-label="' + rest + ' Prozent der Frist verbleiben"><span style="width:' + Math.max(2, rest) + '%"></span></span><span class="fz-text">von ' + gesamt + " Tagen ab Erteilung</span></div></li>";
   }
   fristen.titel = function () { return "Einspruchsfristen"; };
+
+  /* ---------- Länderbögen: vom Sitz des Anmelders zu den Ämtern und Ländern ---------- */
+  var KARTE = null, karteLaeuft = false, karteWarten = [], bogenDaten = {};
+  function ladeKarte(fertig) {
+    if (KARTE) { fertig(KARTE); return; }
+    karteWarten.push(fertig);
+    if (karteLaeuft) return;
+    karteLaeuft = true;
+    json("data/karte.json", "1").then(function (k) { KARTE = k; karteLaeuft = false; karteWarten.splice(0).forEach(function (f) { f(k); }); },
+      function () { karteLaeuft = false; karteWarten = []; });
+  }
+  var ORT_NAME = { EP: "Europa (EPA, München)", WO: "International (WIPO, Genf)", DE: "Deutschland (DPMA)", AT: "Österreich (ÖPA)", CH: "Schweiz (IGE)" };
+  function ortName(c, art) { return (art === "amt" && ORT_NAME[c]) || landName(c) || c; }
+  /* boegen: [{ von, nach, n, art: "amt" | "land" }], einheit: Wortpaare je Art für die Kurzinfo */
+  function bogenKarte(id, boegen, o) {
+    bogenDaten[id] = { boegen: boegen, einheit: o.einheit || {}, ansicht: o.ansicht || "auto" };
+    var arten = {};
+    boegen.forEach(function (b) { arten[b.art] = 1; });
+    return '<figure class="bogen-karte" id="' + id + '"><div class="bk-kopf"><p class="bk-titel">' + esc(o.titel || "") + '</p><div class="bk-wahl" role="group" aria-label="Ausschnitt" hidden><button type="button" data-bk="europa" aria-pressed="false">Europa</button><button type="button" data-bk="welt" aria-pressed="true">Welt</button></div></div>' +
+      '<div class="bk-flaeche" role="img" aria-label="' + esc(o.label || "Karte") + '"><div class="bk-platz"></div></div><figcaption class="bk-legende">' +
+      (arten.amt ? '<span class="bk-l amt"><i></i>' + esc(o.amtText || "Ämter mit laufenden Schutzrechten") + "</span>" : "") +
+      (arten.land ? '<span class="bk-l land"><i></i>weitere Länder laut INPADOC</span>' : "") + '<span class="bk-l sitz"><i></i>Sitz des Anmelders</span></figcaption></figure>';
+  }
+  function karteZeichnen(fig) {
+    var dat = bogenDaten[fig.id];
+    if (!dat || fig.getAttribute("data-fertig")) return;
+    fig.setAttribute("data-fertig", "1");
+    ladeKarte(function (K) {
+      if (!fig.isConnected) return;
+      var boegen = dat.boegen, eu = K.europa.orte;
+      var alleEu = boegen.every(function (b) { return eu[b.von] && eu[b.nach]; });
+      var mischung = !alleEu && boegen.some(function (b) { return eu[b.von] && eu[b.nach] && b.von !== b.nach; });
+      /* Ausschnitt: Europa, wenn dort das meiste Gewicht liegt (oder alles dort liegt), sonst Welt */
+      var gesamt = 0, inEu = 0;
+      boegen.forEach(function (b) { gesamt += b.n; if (eu[b.von] && eu[b.nach]) inEu += b.n; });
+      var ansicht = alleEu || (dat.ansicht === "auto" && mischung && inEu >= gesamt * .5) ? "europa" : "welt", gesehen = false, flaeche = fig.querySelector(".bk-flaeche"), wahl = fig.querySelector(".bk-wahl");
+      if (mischung) wahl.hidden = false;
+      wahl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-bk") === ansicht)); });
+      function zeichne() {
+        var A = K[ansicht], O = A.orte, k = A.w / Math.max(280, flaeche.clientWidth || A.w), d = "";
+        for (var i = 0; i < A.punkte.length; i += 2) d += "M" + A.punkte[i] + " " + A.punkte[i + 1] + "h0";
+        var sicht = boegen.filter(function (b) { return O[b.von] && O[b.nach]; });
+        var maxN = 1, ziele = {}, quellen = {};
+        sicht.forEach(function (b) {
+          maxN = Math.max(maxN, b.n);
+          var z = ziele[b.nach + "|" + b.art] = ziele[b.nach + "|" + b.art] || { c: b.nach, art: b.art, n: 0, eigen: false };
+          z.n += b.n; if (b.von === b.nach) z.eigen = true;
+          quellen[b.von] = (quellen[b.von] || 0) + b.n;
+        });
+        var s = '<svg viewBox="0 0 ' + A.w + " " + A.h + '"><path class="bk-land" d="' + d + '" stroke-width="' + (ansicht === "welt" ? 3 : 3.6) + '"/>';
+        sicht.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (b, i) {
+          if (b.von === b.nach) return;
+          var p = O[b.von], z = O[b.nach], len = Math.hypot(z[0] - p[0], z[1] - p[1]) || 1, h = Math.min(170, len * .3);
+          var sw = (b.art === "amt" ? 1.3 : 1) + Math.sqrt(b.n / maxN) * (b.art === "amt" ? 5 : 3.2);
+          var e = dat.einheit[b.art] || ["", ""];
+          s += '<path class="bk-bogen ' + b.art + '" data-von="' + esc(b.von) + '" data-nach="' + esc(b.nach) + '" pathLength="1" d="M' + p[0] + " " + p[1] + "Q" + ((p[0] + z[0]) / 2).toFixed(1) + " " + ((p[1] + z[1]) / 2 - h).toFixed(1) + " " + z[0] + " " + z[1] +
+            '" stroke-width="' + (sw * Math.sqrt(k)).toFixed(2) + '" style="transition-delay:' + Math.min(1500, i * 45) + 'ms"><title>' + esc(landName(b.von) + " → " + ortName(b.nach, b.art) + ": " + b.n.toLocaleString("de-DE") + " " + (b.n === 1 ? e[0] : e[1])) + "</title></path>";
+        });
+        var zl = Object.keys(ziele).map(function (x) { return ziele[x]; }).sort(function (a, b) { return a.n - b.n; }), maxZ = 1;
+        zl.forEach(function (z) { maxZ = Math.max(maxZ, z.n); });
+        var beschriftet = {};
+        zl.forEach(function (z) {
+          var pt = O[z.c], r = (2.6 + Math.sqrt(z.n / maxZ) * 7) * (ansicht === "welt" ? 1 : 1.3) * Math.sqrt(k), e = dat.einheit[z.art] || ["", ""];
+          s += '<circle class="bk-ziel ' + z.art + (z.eigen ? " eigen" : "") + '" data-nach="' + esc(z.c) + '" cx="' + pt[0] + '" cy="' + pt[1] + '" r="' + r.toFixed(1) + '"><title>' + esc(ortName(z.c, z.art) + ": " + z.n.toLocaleString("de-DE") + " " + (z.n === 1 ? e[0] : e[1]) + (z.eigen ? ", auch aus dem eigenen Land" : "")) + "</title></circle>";
+        });
+        Object.keys(quellen).forEach(function (c) {
+          var pt = O[c];
+          s += '<circle class="bk-sitz" cx="' + pt[0] + '" cy="' + pt[1] + '" r="' + (4.5 * Math.sqrt(k)).toFixed(1) + '" stroke-width="' + (2 * Math.sqrt(k)).toFixed(1) + '"><title>' + esc("Sitz: " + landName(c)) + "</title></circle>";
+        });
+        var fs = 13 * k, marken = zl.slice().reverse().slice(0, ansicht === "welt" ? 7 : 9).map(function (z) { return z.c; })
+          .concat(Object.keys(quellen).sort(function (a, b) { return quellen[b] - quellen[a]; }).slice(0, 3));
+        marken.forEach(function (c) {
+          if (beschriftet[c]) return; beschriftet[c] = 1;
+          var pt = O[c];
+          s += '<text x="' + (pt[0] + 9 * Math.sqrt(k)).toFixed(1) + '" y="' + (pt[1] + fs * .35).toFixed(1) + '" style="font-size:' + fs.toFixed(1) + "px;stroke-width:" + (4 * k).toFixed(1) + 'px">' + esc(c) + "</text>";
+        });
+        flaeche.innerHTML = s + "</svg>";
+        fig.classList.remove("an");
+        if (reduziert || gesehen) requestAnimationFrame(function () { requestAnimationFrame(function () { fig.classList.add("an"); }); });
+      }
+      wahl.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          ansicht = b.getAttribute("data-bk");
+          wahl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          zeichne();
+        });
+      });
+      zeichne();
+      if (reduziert || !window.IntersectionObserver) { gesehen = true; fig.classList.add("an"); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (x) { if (x.isIntersecting) { gesehen = true; fig.classList.add("an"); io.disconnect(); } });
+      }, { threshold: .3 });
+      io.observe(fig);
+    });
+  }
+  function hebeBogen(fig, code) {
+    if (!fig) return;
+    fig.classList.toggle("fokus", !!code);
+    fig.querySelectorAll(".bk-bogen, .bk-ziel").forEach(function (p) {
+      p.classList.toggle("hell", !!code && (p.getAttribute("data-nach") === code || p.getAttribute("data-von") === code));
+    });
+  }
+  /* Kacheln und Chips mit data-ort heben ihre Bögen hervor */
+  function bogenVerknuepfen() {
+    var fig = main.querySelector(".bogen-karte");
+    if (!fig) return;
+    main.querySelectorAll("[data-ort]").forEach(function (el) {
+      var an = function () { hebeBogen(fig, el.getAttribute("data-ort")); }, aus = function () { hebeBogen(fig, null); };
+      el.addEventListener("pointerenter", an); el.addEventListener("pointerleave", aus);
+      el.addEventListener("focusin", an); el.addEventListener("focusout", aus);
+    });
+  }
 
   /* ---------- Anmelder ---------- */
   /* Firmenliste aus Radar (immer da) und Bestand (sobald geladen); Schreibweisen sind gebündelt.
@@ -1570,6 +1702,23 @@
         return '<li><a href="' + mit("land", land === k ? "" : k) + '"' + (land === k ? ' aria-current="true"' : "") + '><span class="land-code">' + esc(k === "?" ? "–" : k) + '</span><span class="land-name">' + esc(landName(k === "?" ? "" : k)) + '</span><span class="land-zahl"><b>' + n.toLocaleString("de-DE") + "</b> " + plural(n, "Anmelder", "Anmelder") + '</span><span class="land-balken"><span style="width:' + Math.max(4, Math.round(100 * n / maxLand)) + '%"></span></span></a></li>';
       }).join("") + (rest.length ? '<li class="land-rest"><span class="land-code">+' + rest.length + '</span><span class="land-name">weitere Länder</span><span class="land-zahl">' +
         esc(rest.slice(0, 14).map(function (k) { return k === "?" ? "ohne Angabe" : k; }).join(", ")) + (rest.length > 14 ? " und " + (rest.length - 14) + " weitere" : "") + "</span></li>" : "") + "</ul></section>";
+    /* Wohin angemeldet wird: Summe der gefilterten Firmen, vom Herkunftsland zu den Ämtern, dazu INPADOC-Länder */
+    var fluss = {};
+    liste.forEach(function (a) {
+      if (!a.land || a.land === "?") return;
+      var quelle = a.bestand && Object.keys(a.aemterB).length ? a.aemterB : null;
+      AEMTER_REIHE.forEach(function (c) {
+        if (amt && c !== amt) return;
+        var n = quelle ? (quelle[c] ? quelle[c].gesamt : 0) : (a.aemterR[c] || 0);
+        if (n) { var key = a.land + ">" + c + ">amt"; fluss[key] = (fluss[key] || 0) + n; }
+      });
+      if (!amt) Object.keys(a.welt).forEach(function (c) { var key = a.land + ">" + c + ">land"; fluss[key] = (fluss[key] || 0) + a.welt[c]; });
+    });
+    var fb = Object.keys(fluss).map(function (key) { var t = key.split(">"); return { von: t[0], nach: t[1], art: t[2], n: fluss[key] }; })
+      .sort(function (a, b) { return b.n - a.n; }).slice(0, 70);
+    if (fb.length) html += '<section class="abschnitt" aria-labelledby="fluss-titel"><div class="abschnitt-kopf"><h2 id="fluss-titel">Wohin angemeldet wird</h2><span class="hinweis-text">' +
+      (land ? "Anmelder aus " + esc(landName(land === "?" ? "" : land)) : "Die stärksten Verbindungen") + (amt ? ", nur " + esc(AEMTER[amt]) : "") + "</span></div>" +
+      bogenKarte("bk-anmelder", fb, { ansicht: "welt", label: "Karte: Bögen vom Herkunftsland der Anmelder zu den Ämtern und Ländern", einheit: { amt: ["laufendes Schutzrecht", "laufende Schutzrechte"], land: ["Radar-Eintrag", "Radar-Einträge"] } }) + "</section>";
     var titel = (land ? "Anmelder aus " + esc(landName(land === "?" ? "" : land)) : "Rangliste") + (amt ? " · angemeldet bei " + esc(AEMTER[amt]) : "");
     html += '<section class="abschnitt" aria-labelledby="rang-titel"><div class="abschnitt-kopf"><h2 id="rang-titel">' + titel + "</h2>" +
       '<label class="anm-suche feld"><span class="visuell-verborgen">Anmelder suchen</span>' + ICON.suche + '<input type="search" id="anm-suche" placeholder="Anmelder suchen" autocomplete="off"></label></div>' +
@@ -1586,6 +1735,8 @@
   }
   anmelder.titel = function (r) { return r && r.arg ? r.arg : "Anmelder"; };
   anmelder.danach = function (r) {
+    main.querySelectorAll(".bogen-karte").forEach(karteZeichnen);
+    bogenVerknuepfen();
     var feld = document.getElementById("anm-suche");
     if (!feld || !anmCache || (r && r.arg)) return;
     var timer;
@@ -1640,15 +1791,25 @@
     codes.forEach(function (c) { maxAmt = Math.max(maxAmt, mitBestand ? x.aemterB[c].gesamt : x.aemterR[c]); });
     html += '<section class="abschnitt" style="margin-top:0" aria-labelledby="wo-titel"><div class="abschnitt-kopf"><h2 id="wo-titel">Wo angemeldet</h2><span class="hinweis-text">' +
       (mitBestand ? "Laufende Schutzrechte je Amt. Ein Klick zeigt sie im Bestand" : "Einträge im Radar je Amt") + "</span></div>";
+    var mitKarte = !!(x.land && (codes.length || welt.length));
+    if (mitKarte) html += '<div class="wo-raster">';
+    if (mitKarte) {
+      var fbF = codes.map(function (c) { return { von: x.land, nach: c, art: "amt", n: mitBestand ? x.aemterB[c].gesamt : x.aemterR[c] }; })
+        .concat(welt.map(function (c) { return { von: x.land, nach: c, art: "land", n: x.welt[c] }; }));
+      html += bogenKarte("bk-firma", fbF, { label: "Karte: Bögen vom Sitz der Firma zu ihren Ämtern und Ländern",
+        amtText: mitBestand ? "Ämter mit laufenden Schutzrechten" : "Ämter der Radar-Einträge",
+        einheit: { amt: mitBestand ? ["laufendes Schutzrecht", "laufende Schutzrechte"] : ["Eintrag im Radar", "Einträge im Radar"], land: ["Radar-Eintrag", "Radar-Einträge"] } });
+    }
     if (codes.length) {
       html += '<ul class="land-kacheln amt-kacheln">' + codes.map(function (c) {
         var v = mitBestand ? x.aemterB[c] : null, n = v ? v.gesamt : x.aemterR[c];
         var teile = v && c !== "WO" ? BESTAND_REIHE.filter(function (k) { return v[k]; }).map(function (k) { return v[k].toLocaleString("de-DE") + " " + ART_KURZ[k][v[k] === 1 ? 0 : 1]; }).join(" · ") : "";
-        return '<li><a href="' + hashMit(mitBestand ? "bestand" : "schutzrechte", q({ amt: c })) + '"><span class="land-code">' + c + '</span><span class="land-name">' + esc(AEMTER[c]) + '</span><span class="land-zahl"><b>' + n.toLocaleString("de-DE") + "</b> " +
+        return '<li><a data-ort="' + c + '" href="' + hashMit(mitBestand ? "bestand" : "schutzrechte", q({ amt: c })) + '"><span class="land-code">' + c + '</span><span class="land-name">' + esc(AEMTER[c]) + '</span><span class="land-zahl"><b>' + n.toLocaleString("de-DE") + "</b> " +
           (v ? (c === "WO" ? plural(n, "internationale Anmeldung", "internationale Anmeldungen") : plural(n, "Schutzrecht", "Schutzrechte")) : plural(n, "Eintrag", "Einträge") + " im Radar") + "</span>" +
           '<span class="land-balken"><span style="width:' + Math.max(4, Math.round(100 * n / maxAmt)) + '%"></span></span>' + (teile ? '<span class="amt-teile">' + teile + "</span>" : "") + "</a></li>";
       }).join("") + "</ul>";
     } else html += '<p class="hinweis-text">Für diese Firma sind keine Ämter erfasst.</p>';
+    if (mitKarte) html += "</div>";
     var notiz = [];
     if (codes.indexOf("EP") >= 0) notiz.push("<b>EP</b> ist ein europäisches Patent oder eine europäische Anmeldung. Nach der Erteilung wirkt es in den Staaten, in denen es validiert wird; welche das sind, steht im Europäischen Patentregister und, soweit gemeldet, unten bei den Radar-Einträgen.");
     if (codes.indexOf("WO") >= 0) notiz.push("<b>WO</b> ist eine internationale Anmeldung nach dem PCT. Sie ist noch kein Schutzrecht, sondern hält rund 30 Monate ab Priorität den Weg in nationale und regionale Phasen offen.");
@@ -1666,7 +1827,7 @@
       if (welt.length) {
         html += '<ul class="land-chips mit-zahl">' + welt.map(function (c) {
           var n = x.welt[c];
-          return '<li title="' + esc(landName(c) + ": " + n + " " + plural(n, "Eintrag", "Einträge")) + '"><b>' + esc(c) + "</b><span>" + esc(landName(c)) + "</span><em>" + n + "</em></li>";
+          return '<li data-ort="' + esc(c) + '" tabindex="0" title="' + esc(landName(c) + ": " + n + " " + plural(n, "Eintrag", "Einträge")) + '"><b>' + esc(c) + "</b><span>" + esc(landName(c)) + "</span><em>" + n + "</em></li>";
         }).join("") + "</ul>";
       } else html += '<p class="hinweis-text">Zu ' + (x.eintraege.length === 1 ? "dem Radar-Eintrag" : "den " + x.eintraege.length + " Radar-Einträgen") + " meldet INPADOC bisher keine nationale Phase und keinen nationalen Eintrag. Das ist bei jungen Anmeldungen üblich, weil die Phasen erst nach rund 30 Monaten beginnen.</p>";
       if (mitLand.length) {
@@ -1960,7 +2121,7 @@
     o.werte.forEach(function (w) { max = Math.max(max, w[1]); });
     var n = o.werte.length;
     return '<div class="sk-karte mini-karte"><p class="sk-titel">' + esc(o.titel) + "</p>" + (o.sub ? '<p class="mk-sub">' + o.sub + "</p>" : "") +
-      '<ol class="mini-saeulen" style="--n:' + n + '">' + o.werte.map(function (w, i) {
+      '<ol class="mini-saeulen" data-zeichnen="li > a > span" style="--n:' + n + '">' + o.werte.map(function (w, i) {
         var an = o.aktiv(w[0]), hoch = w[1] ? Math.max(4, Math.round(100 * w[1] / Math.max(1, max))) : 0;
         var tip = w[0] + ": " + w[1].toLocaleString("de-DE") + " " + plural(w[1], "Schutzrecht", "Schutzrechte");
         return '<li><a href="' + o.link(w[0], an) + '"' + (an ? ' aria-current="true"' : "") + ' data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '"><span style="height:' + hoch + '%"></span></a></li>';
@@ -2085,7 +2246,7 @@
       var m = Math.round(t / 30.44);
       return m < 24 ? m + " Monate" : String(Math.round(m / 12 * 10) / 10).replace(".", ",") + " Jahre";
     }
-    var out = '<ol class="verlauf">';
+    var out = '<ol class="verlauf" data-zeichnen="li">';
     punkte.forEach(function (x, i) {
       if (i) {
         var vor = punkte[i - 1];
