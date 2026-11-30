@@ -14,6 +14,7 @@ mit Code 2.
 import argparse
 import calendar
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -205,6 +206,23 @@ def anzeige_nummer(amt, nr, kind):
     return f"{amt} {z} {kind}"
 
 
+ENTITAET = re.compile(r"&(#\d+|[A-Za-z][A-Za-z0-9]*);")
+ENTITAET_ENDE = re.compile(r"&(#\d+|[A-Za-z][A-Za-z0-9]*)$")
+
+
+def namen_reparieren(liste):
+    """Die Trefferliste trennt Namen am Semikolon, auch innerhalb von HTML-Entitäten
+    ('GSTANI&Ccaron;-SVETOVANJE'). Solche Stücke wieder zusammensetzen und die Entitäten auflösen."""
+    erg = []
+    for name, land in liste or []:
+        name = str(name or "")
+        if erg and erg[-1][1] is None and ENTITAET_ENDE.search(erg[-1][0]):
+            erg[-1] = [erg[-1][0] + ";" + name, land]
+        else:
+            erg.append([name, land])
+    return [[ENTITAET.sub(lambda m: html.unescape(m.group(0)), n).strip(), l] for n, l in erg if n.strip()]
+
+
 def baue_bestand(quelle, heute, radar_eintraege):
     """data/bestand.json aus rohdaten/bestand.json des Datenabrufs: nur Schutzrechte, deren
     längstmögliche Laufzeit noch nicht abgelaufen ist; Anmelder vereinheitlicht."""
@@ -222,8 +240,8 @@ def baue_bestand(quelle, heute, radar_eintraege):
             vorgabe.setdefault(namenschluessel(n), n)
     varianten, laender, haeufig = {}, {}, {}
     for r in rechte:
-        r["anmelder"] = [[ohne_ort(n), l] for n, l in r.get("anmelder") or []]
-        r["inhaber"] = [[ohne_ort(n), l] for n, l in r.get("inhaber") or []]
+        r["anmelder"] = [[ohne_ort(n), l] for n, l in namen_reparieren(r.get("anmelder"))]
+        r["inhaber"] = [[ohne_ort(n), l] for n, l in namen_reparieren(r.get("inhaber"))]
     for r in rechte:
         for name, land in (r.get("anmelder") or []) + (r.get("inhaber") or []):
             k = namenschluessel(name)
@@ -449,6 +467,11 @@ def zeichnungen_planen(quelle, gueltig, sperrwoerter):
         if a.get("text") and not any(w in a["text"].lower() for w in woerter):
             z["anspruch_1"] = {"text": a["text"], "sprache": a.get("sprache") or "de",
                                "quelle": "EPA, Europäischer Publikationsserver" if (x.get("dokument") or "").startswith("EP") else "DPMA, DEPATISnet"}
+        land = x.get("laender") or {}
+        if any(land.get(k) for k in ("phase", "national", "erloschen", "nicht")):
+            z["laender"] = {k: [c for c in land.get(k, []) if re.match(r"^[A-Z]{2}$", c)] for k in ("phase", "national", "erloschen", "nicht") if land.get(k)}
+            z["laender"]["stand"] = land.get("stand")
+            z["laender"]["dokumente"] = [dokument_anzeige(d) for d in land.get("dokumente") or []]
         index[e["id"]] = z
     return index, kopien
 
@@ -898,6 +921,8 @@ def main():
             e["zeichnung"]["dokument"] = z.get("bild_dokument") or z.get("dokument")
         if z and z.get("anspruch_1"):
             e["anspruch_1"] = {"sprache": z["anspruch_1"].get("sprache"), "dokument": z.get("dokument")}
+        if z and z.get("laender"):
+            e["laender"] = z["laender"]
 
     alle_lauf = laufende()
     radar = {

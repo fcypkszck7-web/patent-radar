@@ -1570,3 +1570,70 @@ a.db-pille:hover { color: #fff; background: color-mix(in srgb, var(--signal) 45%
   .at-mehr summary { display: none; }
   .anspruch-text { break-inside: avoid; }
 }
+
+/* ---------- Sortierung: Feld und Richtung ---------- */
+.sortier-gruppe { display: inline-flex; align-items: center; gap: 6px; }
+.sortier { display: inline-flex; align-items: center; gap: 8px; }
+.sg-text { font-size: 13.5px; color: var(--tinte-3); white-space: nowrap; }
+.sortier select { max-width: 240px; }
+.richtung-knopf { min-height: 42px; border-radius: 10px; border-color: var(--kante); white-space: nowrap; }
+.richtung-knopf svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .sortier-gruppe { flex: 1 1 100%; min-width: 0; }
+  .sortier { flex: 1 1 auto; min-width: 0; }
+  .sortier select { flex: 1 1 auto; min-width: 0; max-width: none; width: 100%; }
+  .sg-text { display: none; }
+}
+@media (max-width: 340px) { .richtung-knopf span { display: none; } }
+
+/* ---------- Länder laut INPADOC ---------- */
+.land-chips { list-style: none; margin: 4px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.land-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px; border-radius: 8px; background: color-mix(in srgb, var(--land) 8%, var(--flaeche)); border: 1px solid color-mix(in srgb, var(--land) 26%, var(--linie)); font-size: 13px; color: var(--tinte-2); }
+.land-chips b { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 4px; border-radius: 5px; background: var(--land); color: var(--flaeche); font: 600 12.5px/1 var(--schrift-schmal); letter-spacing: .03em; }
+.land-chips em { font-style: normal; font-weight: 600; color: var(--tinte); font-variant-numeric: tabular-nums; margin-left: 2px; }
+.land-chips.erloschen li { background: var(--flaeche-2); border-style: dashed; border-color: var(--linie); }
+.land-chips.erloschen b { background: var(--tinte-3); }
+.laender-kasten .lk-titel { margin: 12px 0 4px; font-size: 13px; font-weight: 600; color: var(--tinte-3); }
+.laender-kasten h2 + .lk-titel { margin-top: 0; }
+
+/* ---------- Anmelder: Ämter, Werkzeuge, Seite der Firma ---------- */
+.anm-zeile2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.anm-aemter { display: flex; flex-wrap: wrap; gap: 4px; }
+.anm-aemter a { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--linie); background: var(--flaeche); font-size: 12.5px; color: var(--tinte-2); text-decoration: none; font-variant-numeric: tabular-nums; }
+.anm-aemter a:hover { border-color: var(--tinte-3); color: var(--tinte); }
+.anm-aemter b { font: 600 11.5px/1 var(--schrift-schmal); letter-spacing: .04em; color: var(--patina); }
+.anm-neueste { font-size: 12.5px; color: var(--tinte-3); }
+.anm-werkzeuge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.amt-segment { flex-wrap: wrap; }
+.amt-segment .seg-link small { margin-left: 5px; font-size: 12px; font-weight: 500; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
+.anm-anzahl { margin: 0 0 10px; font-size: 15px; color: var(--tinte-2); }
+.anm-anzahl strong { color: var(--tinte); font-weight: 600; }
+.amt-kacheln { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.amt-teile { grid-column: 1 / -1; margin-top: 7px; font-size: 12.5px; color: var(--tinte-3); }
+.amt-notizen { display: grid; gap: 6px; margin-top: 14px; max-width: 82ch; }
+.amt-notizen p { margin: 0; }
+.amt-notizen b { color: var(--tinte-2); }
+.firma-karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; align-items: start; }
+.welt-liste { list-style: none; margin: 14px 0 10px; padding: 0; background: var(--flaeche); border: 1px solid var(--kante); border-radius: var(--radius-gross); overflow: hidden; }
+.welt-liste li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 10px 14px; border-top: 1px solid var(--linie-2); }
+.welt-liste li:first-child { border-top: 0; }
+.welt-liste a { grid-column: 1; font-weight: 600; color: var(--tinte); text-decoration: none; }
+.welt-liste a:hover { text-decoration: underline; }
+.wl-nr { grid-column: 1; font-size: 12.5px; color: var(--tinte-3); }
+.wl-laender { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 340px; }
+.wl-laender abbr { text-decoration: none; font: 600 12px/1 var(--schrift-schmal); padding: 4px 6px; border-radius: 5px; background: color-mix(in srgb, var(--land) 12%, var(--flaeche)); color: var(--tinte); letter-spacing: .03em; }
+.wl-erloschen { font-size: 12px; color: var(--tinte-3); }
+.wl-erloschen abbr { background: var(--flaeche-2); color: var(--tinte-3); }
+@media (max-width: 760px) {
+  .anm-werkzeuge { align-items: stretch; }
+  .welt-liste li { grid-template-columns: minmax(0, 1fr); }
+  .wl-laender { grid-column: 1; grid-row: auto; justify-content: flex-start; max-width: none; margin-top: 4px; }
+}
+@media print {
+  .anm-werkzeuge, .sortier-gruppe { display: none !important; }
+}
+@media print {
+  .firma-druck h1 { margin: 2px 0 6px; font: 600 22pt/1.1 var(--schrift-schmal); }
+  .firma-druck p { margin: 0; }
+  .firma-druck { margin-bottom: 14px; }
+}

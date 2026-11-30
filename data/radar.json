@@ -2473,7 +2473,7 @@
   "anmeldungen": 5324,
   "gebrauchsmuster": 835,
   "auslaufend_12m": 312,
-  "anmelder": 4310,
+  "anmelder": 4302,
   "aemter": {
    "DE": 2157,
    "EP": 4645,
@@ -2746,6 +2746,26 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4295481 B1"
+   },
+   "laender": {
+    "phase": [
+     "CA",
+     "EP",
+     "MX",
+     "US"
+    ],
+    "national": [
+     "CH",
+     "GB"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4295481 B1",
+     "WO 2022/178189 A1"
+    ]
    }
   },
   {
@@ -2821,6 +2841,24 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3990716 B1"
+   },
+   "laender": {
+    "phase": [
+     "CA",
+     "EP"
+    ],
+    "national": [
+     "CH",
+     "GB"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3990716 B1",
+     "WO 2021/001342 A1"
+    ]
    }
   },
   {
@@ -2960,6 +2998,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3000948 B1"
+   },
+   "laender": {
+    "phase": [
+     "CA",
+     "CN",
+     "EA",
+     "EP",
+     "JP",
+     "US"
+    ],
+    "national": [
+     "CH",
+     "GB"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3000948 B1",
+     "WO 2013/050040 A1"
+    ]
    }
   },
   {
@@ -3349,7 +3406,21 @@
      "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2025146368"
     }
    ],
-   "neu": false
+   "neu": false,
+   "laender": {
+    "phase": [
+     "AU",
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4837267 A1",
+     "WO 2025/146368 A1"
+    ]
+   }
   },
   {
    "id": "ep-4838779",
@@ -3598,6 +3669,26 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4321543 B1"
+   },
+   "laender": {
+    "phase": [
+     "AU",
+     "CA",
+     "EP"
+    ],
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4321543 B1",
+     "WO 2018/193409 A1"
+    ]
    }
   },
   {
@@ -4122,6 +4213,17 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4442922 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4442922 B1"
+    ]
    }
   },
   {
@@ -4445,6 +4547,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4038325 B1"
+   },
+   "laender": {
+    "phase": [
+     "EP",
+     "US"
+    ],
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4038325 B1",
+     "WO 2021/048310 A1"
+    ]
    }
   },
   {
@@ -4980,6 +5101,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4609503 B1"
+   },
+   "laender": {
+    "phase": [
+     "EP",
+     "IL"
+    ],
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4609503 B1",
+     "WO 2024/089517 A1"
+    ]
    }
   },
   {
@@ -5055,6 +5195,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3710647 B1"
+   },
+   "laender": {
+    "phase": [
+     "AU",
+     "EP"
+    ],
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3710647 B1",
+     "WO 2019/096779 A1"
+    ]
    }
   },
   {
@@ -5186,6 +5345,17 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4212684 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4212684 B1"
+    ]
    }
   },
   {
@@ -5581,6 +5751,16 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/125860 A1"
+   },
+   "laender": {
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4824937 A1",
+     "WO 2025/125860 A1"
+    ]
    }
   },
   {
@@ -5648,6 +5828,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/125862 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4824936 A1",
+     "WO 2025/125862 A1"
+    ]
    }
   },
   {
@@ -5715,6 +5908,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/125861 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4824935 A1",
+     "WO 2025/125861 A1"
+    ]
    }
   },
   {
@@ -5782,6 +5988,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/201908 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4824934 A1",
+     "WO 2025/201908 A1"
+    ]
    }
   },
   {
@@ -5850,6 +6069,16 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/223901 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4824479 A1",
+     "WO 2025/223901 A1"
+    ]
    }
   },
   {
@@ -5912,6 +6141,15 @@
    "anspruch_1": {
     "sprache": "en",
     "dokument": "EP 4826187 A2"
+   },
+   "laender": {
+    "national": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4826187 A2"
+    ]
    }
   },
   {
@@ -5975,6 +6213,48 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3921487 B2"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "HU",
+     "IE",
+     "LT",
+     "NL"
+    ],
+    "erloschen": [
+     "AL",
+     "BG",
+     "CY",
+     "CZ",
+     "DK",
+     "EE",
+     "FI",
+     "GR",
+     "HR",
+     "IE",
+     "IS",
+     "LT",
+     "LV",
+     "MC",
+     "NO",
+     "PT",
+     "RO",
+     "RS",
+     "SE",
+     "SI",
+     "SK",
+     "SM",
+     "TR"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3921487 B2"
+    ]
    }
   },
   {
@@ -6610,6 +6890,17 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4423349 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4423349 B1"
+    ]
    }
   },
   {
@@ -6675,6 +6966,17 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3969821 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3969821 B1"
+    ]
    }
   },
   {
@@ -6938,6 +7240,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/114383 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4816070 A1",
+     "WO 2025/114383 A1"
+    ]
    }
   },
   {
@@ -7003,6 +7318,17 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3601699 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3601699 B1"
+    ]
    }
   },
   {
@@ -7584,6 +7910,16 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4343074 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4343074 B1"
+    ]
    }
   },
   {
@@ -7893,6 +8229,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4252347 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4252347 B1"
+    ]
    }
   },
   {
@@ -8018,6 +8366,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4602304 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4602304 B1"
+    ]
    }
   },
   {
@@ -8083,6 +8443,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3707212 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3707212 B1"
+    ]
    }
   },
   {
@@ -8584,6 +8956,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3650610 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3650610 B1"
+    ]
    }
   },
   {
@@ -8842,6 +9226,24 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/097037 A1"
+   },
+   "laender": {
+    "phase": [
+     "AU",
+     "EP",
+     "MX"
+    ],
+    "national": [
+     "BR"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4802226 A1",
+     "WO 2025/097037 A1"
+    ]
    }
   },
   {
@@ -9015,6 +9417,15 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung (Vorschaubild)",
     "dokument": "WO 2026/183021 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "WO 2026/183021 A1"
+    ]
    }
   },
   {
@@ -9580,6 +9991,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4338958 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4338958 B1"
+    ]
    }
   },
   {
@@ -10146,6 +10569,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/084932 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4795242 A1",
+     "WO 2025/084932 A1"
+    ]
    }
   },
   {
@@ -10283,6 +10719,20 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4121610 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4121610 B1",
+     "EP 4818432 A2"
+    ]
    }
   },
   {
@@ -10348,6 +10798,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3655597 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3655597 B1"
+    ]
    }
   },
   {
@@ -10408,6 +10870,15 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung (Vorschaubild)",
     "dokument": "WO 2026/173846 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "WO 2026/173846 A1"
+    ]
    }
   },
   {
@@ -10854,6 +11325,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/077987 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4791964 A1",
+     "WO 2025/077987 A1"
+    ]
    }
   },
   {
@@ -11482,6 +11966,20 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3983591 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "DK",
+     "ES",
+     "FI",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3983591 B1"
+    ]
    }
   },
   {
@@ -11551,6 +12049,19 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3683375 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3683375 B1",
+     "EP 4796725 A2"
+    ]
    }
   },
   {
@@ -11677,6 +12188,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/068243 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4784850 A1",
+     "WO 2025/068243 A1"
+    ]
    }
   },
   {
@@ -12009,6 +12533,20 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/061891 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4780214 A1",
+     "EP 4780213 A1",
+     "WO 2025/061891 A1"
+    ]
    }
   },
   {
@@ -12139,6 +12677,19 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3769017 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "HK",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3769017 B1"
+    ]
    }
   },
   {
@@ -12271,6 +12822,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4320319 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "IE",
+     "SK"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4320319 B1"
+    ]
    }
   },
   {
@@ -12341,6 +12904,15 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung (Vorschaubild)",
     "dokument": "WO 2026/156292 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "WO 2026/156292 A1"
+    ]
    }
   },
   {
@@ -12466,6 +13038,20 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/059003 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP",
+     "MX"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4777768 A1",
+     "WO 2025/059003 A1"
+    ]
    }
   },
   {
@@ -12662,6 +13248,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/056285 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4777685 A1",
+     "WO 2025/056285 A1"
+    ]
    }
   },
   {
@@ -12727,6 +13326,18 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3663478 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3663478 B1"
+    ]
    }
   },
   {
@@ -13083,6 +13694,20 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4393057 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4393057 B1",
+     "EP 4779230 A2"
+    ]
    }
   },
   {
@@ -13210,6 +13835,20 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4505083 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE",
+     "NL"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4505083 B1"
+    ]
    }
   },
   {
@@ -13275,6 +13914,19 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4272309 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE",
+     "NL"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4272309 B1"
+    ]
    }
   },
   {
@@ -13340,6 +13992,20 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3656053 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE",
+     "NL"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3656053 B1"
+    ]
    }
   },
   {
@@ -13600,6 +14266,19 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3717235 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3717235 B1"
+    ]
    }
   },
   {
@@ -13665,6 +14344,19 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3405339 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3405339 B1"
+    ]
    }
   },
   {
@@ -13799,6 +14491,19 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4177413 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4177413 B1",
+     "EP 4775863 A2"
+    ]
    }
   },
   {
@@ -14067,6 +14772,17 @@
    "anspruch_1": {
     "sprache": "en",
     "dokument": "EP 4770343 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP",
+     "JP"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4770343 A1",
+     "WO 2026/091479 A1"
+    ]
    }
   },
   {
@@ -14139,6 +14855,21 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3947846 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "HR",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3947846 B1",
+     "EP 4779097 A2"
+    ]
    }
   },
   {
@@ -14206,6 +14937,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/149362 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4766993 A1",
+     "WO 2025/149362 A1"
+    ]
    }
   },
   {
@@ -14275,6 +15019,20 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4502311 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4502311 B1",
+     "EP 4793211 A2"
+    ]
    }
   },
   {
@@ -14340,6 +15098,20 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4490366 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE",
+     "SK"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4490366 B1"
+    ]
    }
   },
   {
@@ -14583,6 +15355,15 @@
    "anspruch_1": {
     "sprache": "en",
     "dokument": "EP 4764113 A2"
+   },
+   "laender": {
+    "national": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4764113 A2"
+    ]
    }
   },
   {
@@ -14898,6 +15679,16 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2026/020173 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4762656 A1",
+     "WO 2026/020173 A1"
+    ]
    }
   },
   {
@@ -15026,6 +15817,32 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4239261 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "GR",
+     "IE",
+     "LT",
+     "NL"
+    ],
+    "erloschen": [
+     "BG",
+     "FI",
+     "HR",
+     "LT",
+     "LV",
+     "NO",
+     "RS",
+     "SE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4239261 B1"
+    ]
    }
   },
   {
@@ -15091,6 +15908,35 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4046271 B1"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE",
+     "LT",
+     "NL",
+     "PT"
+    ],
+    "erloschen": [
+     "BG",
+     "FI",
+     "GR",
+     "HR",
+     "LT",
+     "LV",
+     "NL",
+     "NO",
+     "RS",
+     "SE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4046271 B1"
+    ]
    }
   },
   {
@@ -15227,6 +16073,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/036902 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4762234 A1",
+     "WO 2025/036902 A1"
+    ]
    }
   },
   {
@@ -15680,6 +16539,22 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/034979 A1"
+   },
+   "laender": {
+    "phase": [
+     "AU",
+     "EP",
+     "MX",
+     "NZ"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4758712 A1",
+     "WO 2025/034979 A1"
+    ]
    }
   },
   {
@@ -15745,6 +16620,33 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4587659 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE",
+     "LT",
+     "NL",
+     "PT"
+    ],
+    "erloschen": [
+     "BG",
+     "FI",
+     "GR",
+     "HR",
+     "LT",
+     "LV",
+     "NO",
+     "RS",
+     "SE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4587659 B1"
+    ]
    }
   },
   {
@@ -15875,6 +16777,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/032306 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4758307 A1",
+     "WO 2025/032306 A1"
+    ]
    }
   },
   {
@@ -15941,6 +16856,20 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/032208 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP",
+     "IN"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4758306 A1",
+     "WO 2025/032208 A1"
+    ]
    }
   },
   {
@@ -16006,6 +16935,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3877579 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "GR",
+     "HR",
+     "NO",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3877579 B1"
+    ]
    }
   },
   {
@@ -16836,6 +17784,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/022195 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4751373 A1",
+     "WO 2025/022195 A1"
+    ]
    }
   },
   {
@@ -16969,6 +17930,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4127350 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "HR",
+     "IE",
+     "SK"
+    ],
+    "erloschen": [
+     "GR"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4127350 B1",
+     "EP 4748995 A2"
+    ]
    }
   },
   {
@@ -17037,6 +18017,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/021958 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4750957 A1",
+     "WO 2025/021958 A1"
+    ]
    }
   },
   {
@@ -17102,6 +18095,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4584450 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "GR",
+     "HR",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4584450 B1"
+    ]
    }
   },
   {
@@ -17793,6 +18805,26 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4547916 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4547916 B1"
+    ]
    }
   },
   {
@@ -17984,6 +19016,26 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3921150 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "SK"
+    ],
+    "erloschen": [
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3921150 B1"
+    ]
    }
   },
   {
@@ -18107,6 +19159,15 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung (Vorschaubild)",
     "dokument": "WO 2026/107327 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "WO 2026/107327 A1"
+    ]
    }
   },
   {
@@ -18486,6 +19547,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/052141 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4743727 A1",
+     "WO 2025/052141 A1"
+    ]
    }
   },
   {
@@ -18553,6 +19627,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/064969 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4743677 A1",
+     "WO 2025/064969 A1"
+    ]
    }
   },
   {
@@ -18618,6 +19705,27 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4211379 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "NL"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4211379 B1"
+    ]
    }
   },
   {
@@ -18920,6 +20028,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4571008 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "GB",
+     "NL"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4571008 B1"
+    ]
    }
   },
   {
@@ -18985,6 +20112,33 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3829864 B1"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "LT",
+     "NL"
+    ],
+    "erloschen": [
+     "BG",
+     "FI",
+     "GR",
+     "HR",
+     "IS",
+     "LT",
+     "LV",
+     "NO",
+     "PT",
+     "SE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3829864 B1"
+    ]
    }
   },
   {
@@ -19115,6 +20269,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/008359 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4739863 A1",
+     "WO 2025/008359 A1"
+    ]
    }
   },
   {
@@ -19241,6 +20408,36 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4352318 B1"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "GB",
+     "IE",
+     "LT",
+     "NL"
+    ],
+    "erloschen": [
+     "BG",
+     "ES",
+     "FI",
+     "GR",
+     "HR",
+     "IS",
+     "LT",
+     "LV",
+     "NL",
+     "NO",
+     "PT",
+     "RS",
+     "SE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4352318 B1"
+    ]
    }
   },
   {
@@ -19756,6 +20953,20 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/003377 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP",
+     "MX"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4735708 A1",
+     "WO 2025/003377 A1"
+    ]
    }
   },
   {
@@ -19947,6 +21158,27 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4499939 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4499939 B1"
+    ]
    }
   },
   {
@@ -20207,6 +21439,20 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2024/261602 A1"
+   },
+   "laender": {
+    "phase": [
+     "DZ",
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4732423 A1",
+     "WO 2024/261602 A1"
+    ]
    }
   },
   {
@@ -20333,6 +21579,26 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4275274 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4275274 B1"
+    ]
    }
   },
   {
@@ -20587,6 +21853,21 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/006463 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP",
+     "JP",
+     "MX"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4731845 A1",
+     "WO 2025/006463 A1"
+    ]
    }
   },
   {
@@ -20644,6 +21925,27 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4172222 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4172222 B1"
+    ]
    }
   },
   {
@@ -20709,6 +22011,27 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3310717 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3310717 B1"
+    ]
    }
   },
   {
@@ -20777,6 +22100,19 @@
     "quelle": "DPMA, DEPATISnet",
     "figur": "erste Zeichnung der internationalen Veröffentlichung (Vorschaubild)",
     "dokument": "WO 2025/003878 A1"
+   },
+   "laender": {
+    "phase": [
+     "EP"
+    ],
+    "nicht": [
+     "DE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4731848 A1",
+     "WO 2025/003878 A1"
+    ]
    }
   },
   {
@@ -20969,6 +22305,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4413659 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "HR",
+     "IE"
+    ],
+    "erloschen": [
+     "GR",
+     "IS",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4413659 B1"
+    ]
    }
   },
   {
@@ -21034,6 +22389,37 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4089024 B1"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "GB",
+     "IE",
+     "LT",
+     "NL"
+    ],
+    "erloschen": [
+     "AT",
+     "BG",
+     "ES",
+     "FI",
+     "GR",
+     "HR",
+     "IS",
+     "LT",
+     "LV",
+     "NL",
+     "NO",
+     "PT",
+     "RS",
+     "SE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4089024 B1"
+    ]
    }
   },
   {
@@ -21098,6 +22484,25 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4499942 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "IE"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4499942 B1"
+    ]
    }
   },
   {
@@ -21224,6 +22629,27 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4103289 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4103289 B1"
+    ]
    }
   },
   {
@@ -21295,6 +22721,24 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4519059 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "GR",
+     "HR",
+     "IS",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4519059 B1"
+    ]
    }
   },
   {
@@ -21360,6 +22804,27 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4417759 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4417759 B1"
+    ]
    }
   },
   {
@@ -21425,6 +22890,27 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3911517 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE",
+     "SK"
+    ],
+    "erloschen": [
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "RS"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3911517 B1"
+    ]
    }
   },
   {
@@ -21619,6 +23105,37 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4575120 B1"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "GB",
+     "IE",
+     "LT",
+     "NL"
+    ],
+    "erloschen": [
+     "AT",
+     "BG",
+     "CZ",
+     "ES",
+     "FI",
+     "GR",
+     "HR",
+     "IS",
+     "LT",
+     "LV",
+     "NO",
+     "PT",
+     "RS",
+     "SE"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4575120 B1"
+    ]
    }
   },
   {
@@ -21695,6 +23212,33 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3902958 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "CZ",
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3902958 B1",
+     "EP 3827515 B1",
+     "EP 3707821 B1"
+    ]
    }
   },
   {
@@ -21886,6 +23430,30 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4448891 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "CZ",
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4448891 B1"
+    ]
    }
   },
   {
@@ -21950,6 +23518,30 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4383559 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "HR",
+     "IE"
+    ],
+    "erloschen": [
+     "CZ",
+     "ES",
+     "GR",
+     "IS",
+     "NO",
+     "PL",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4383559 B1"
+    ]
    }
   },
   {
@@ -22077,6 +23669,29 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4499932 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "CZ",
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "PL",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4499932 B1"
+    ]
    }
   },
   {
@@ -22142,6 +23757,39 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4545725 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE",
+     "LT",
+     "NL"
+    ],
+    "erloschen": [
+     "BG",
+     "EE",
+     "ES",
+     "FI",
+     "GR",
+     "HR",
+     "IS",
+     "LT",
+     "LV",
+     "NL",
+     "NO",
+     "PL",
+     "PT",
+     "RS",
+     "SE",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4545725 B1"
+    ]
    }
   },
   {
@@ -22207,6 +23855,40 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4541981 B1"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "GR",
+     "HR",
+     "IE",
+     "LT",
+     "NL",
+     "PT"
+    ],
+    "erloschen": [
+     "BG",
+     "CZ",
+     "EE",
+     "FI",
+     "IS",
+     "LT",
+     "LV",
+     "NL",
+     "NO",
+     "PL",
+     "SE",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4541981 B1"
+    ]
    }
   },
   {
@@ -22272,6 +23954,30 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4511409 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "ES",
+     "GB",
+     "GR",
+     "HK",
+     "IE"
+    ],
+    "erloschen": [
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4511409 B1"
+    ]
    }
   },
   {
@@ -22333,6 +24039,30 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4575131 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "CZ",
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4575131 B1"
+    ]
    }
   },
   {
@@ -22527,6 +24257,43 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4058155 B1"
+   },
+   "laender": {
+    "national": [
+     "AT",
+     "CH",
+     "DE",
+     "GB",
+     "IE",
+     "LT",
+     "NL",
+     "SK"
+    ],
+    "erloschen": [
+     "AT",
+     "BG",
+     "CZ",
+     "DK",
+     "EE",
+     "ES",
+     "FI",
+     "GR",
+     "HR",
+     "IS",
+     "LT",
+     "LV",
+     "NL",
+     "NO",
+     "PL",
+     "PT",
+     "RS",
+     "SE",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4058155 B1"
+    ]
    }
   },
   {
@@ -22590,6 +24357,29 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 4483020 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "GB",
+     "HU",
+     "IE"
+    ],
+    "erloschen": [
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "MC",
+     "NO",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 4483020 B1"
+    ]
    }
   },
   {
@@ -22913,6 +24703,30 @@
    "anspruch_1": {
     "sprache": "de",
     "dokument": "EP 3894760 B1"
+   },
+   "laender": {
+    "national": [
+     "CH",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "erloschen": [
+     "CZ",
+     "ES",
+     "GR",
+     "HR",
+     "IS",
+     "NO",
+     "PL",
+     "RS",
+     "SK",
+     "SM"
+    ],
+    "stand": "2026-11-30",
+    "dokumente": [
+     "EP 3894760 B1"
+    ]
    }
   },
   {

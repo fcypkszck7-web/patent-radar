@@ -149,6 +149,8 @@
     alle: '<svg class="br-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>',
     filter: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M7 12h10M10 17.5h4"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+    auf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.5 8.5 8 5l3.5 3.5"/><path d="M14 7h6M14 12h4.5M14 17h3"/></svg>',
+    ab: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M4.5 15.5 8 19l3.5-3.5"/><path d="M14 7h3M14 12h4.5M14 17h6"/></svg>',
     anmelder: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20V9.5L12 4.5l7.5 5V20"/><path d="M9.5 20v-5.5h5V20"/></svg>',
     karten: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="6" rx="1.5"/><rect x="4" y="13.5" width="16" height="6" rx="1.5"/></svg>',
     tabelle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM4 10h16M4 14.5h16M10 5.5v13"/></svg>',
@@ -228,7 +230,11 @@
   var LAENDER = { DE: "Deutschland", US: "USA", FR: "Frankreich", NL: "Niederlande", CH: "Schweiz", AT: "Österreich", IT: "Italien", GB: "Vereinigtes Königreich",
     DK: "Dänemark", BE: "Belgien", PL: "Polen", SE: "Schweden", FI: "Finnland", NO: "Norwegen", ES: "Spanien", PT: "Portugal", CZ: "Tschechien", SK: "Slowakei",
     SI: "Slowenien", HU: "Ungarn", LU: "Luxemburg", IE: "Irland", CN: "China", JP: "Japan", KR: "Südkorea", TW: "Taiwan", CA: "Kanada", AU: "Australien",
-    IL: "Israel", TR: "Türkei", LI: "Liechtenstein", LT: "Litauen", LV: "Lettland", EE: "Estland", GR: "Griechenland", RO: "Rumänien", HR: "Kroatien", IN: "Indien", NZ: "Neuseeland", SG: "Singapur" };
+    IL: "Israel", TR: "Türkei", LI: "Liechtenstein", LT: "Litauen", LV: "Lettland", EE: "Estland", GR: "Griechenland", RO: "Rumänien", HR: "Kroatien", IN: "Indien", NZ: "Neuseeland", SG: "Singapur",
+    MX: "Mexiko", BR: "Brasilien", AR: "Argentinien", CL: "Chile", CO: "Kolumbien", PE: "Peru", RU: "Russland", UA: "Ukraine", BY: "Belarus", KZ: "Kasachstan", UZ: "Usbekistan", GE: "Georgien", MD: "Moldau",
+    ZA: "Südafrika", MA: "Marokko", TN: "Tunesien", EG: "Ägypten", SA: "Saudi-Arabien", AE: "Vereinigte Arabische Emirate", HK: "Hongkong", MY: "Malaysia", TH: "Thailand", VN: "Vietnam", PH: "Philippinen",
+    ID: "Indonesien", KH: "Kambodscha", BG: "Bulgarien", RS: "Serbien", CY: "Zypern", MT: "Malta", IS: "Island", MC: "Monaco", SM: "San Marino", AL: "Albanien", MK: "Nordmazedonien", ME: "Montenegro",
+    BA: "Bosnien und Herzegowina", EP: "Europa (EPA)", WO: "International (PCT)", EA: "Eurasisches Patentamt", AP: "ARIPO (Afrika)", OA: "OAPI (Afrika)", GC: "Golf-Kooperationsrat" };
   function landName(c) { return LAENDER[c] || c || "unbekannt"; }
 
   function relRang(r) { return r === "hoch" ? 0 : 1; }
@@ -779,7 +785,7 @@
         }).join("") + "</div>" +
         '<ul class="kb-zahlen">' + teile.map(function (t) {
           return '<li><a href="#/bestand?art=' + t[3] + '" style="--sf:var(' + t[2] + ')"><b>' + k[t[0]].toLocaleString("de-DE") + "</b><span>" + esc(t[1]) + "</span></a></li>";
-        }).join("") + '<li><a href="#/bestand?ende=12m&amp;sort=ablauf" style="--sf:var(--kupfer)"><b>' + k.auslaufend_12m.toLocaleString("de-DE") + "</b><span>laufen in 12 Monaten aus</span></a></li></ul>" +
+        }).join("") + '<li><a href="#/bestand?ende=12m&amp;sort=ende" style="--sf:var(--kupfer)"><b>' + k.auslaufend_12m.toLocaleString("de-DE") + "</b><span>laufen in 12 Monaten aus</span></a></li></ul>" +
         '<form class="kb-suche" data-bestand-suche role="search"><label class="feld suche"><span class="visuell-verborgen">Im Bestand suchen</span>' + ICON.suche + '<input type="search" name="q" placeholder="Titel, Anmelder, Nummer oder Klasse" autocomplete="off"></label><button type="submit" class="knopf primaer">Im Bestand suchen</button></form></section>';
     }
 
@@ -958,13 +964,49 @@
       return true;
     });
   }
+  /* ---------- Sortierung: Feld (sort) und Richtung (richtung = auf | ab) ----------
+     fn vergleicht immer aufsteigend; leer() markiert Einträge ohne Wert, sie stehen in beiden Richtungen am Ende. */
+  var RICHTUNG_TEXT = {
+    datum: { auf: "älteste zuerst", ab: "neueste zuerst" },
+    text: { auf: "A bis Z", ab: "Z bis A" },
+    zahl: { auf: "wenigste zuerst", ab: "meiste zuerst" },
+    frist: { auf: "früheste zuerst", ab: "späteste zuerst" },
+    rang: { auf: "niedrigste zuerst", ab: "höchste zuerst" }
+  };
+  function vgl(a, b) { return String(a || "").localeCompare(String(b || ""), "de", { numeric: true, sensitivity: "base" }); }
+  function sortWahl(felder, p, standard) {
+    var key = felder[p.get("sort")] ? p.get("sort") : standard, f = felder[key];
+    var r = p.get("richtung"), richtung = r === "auf" || r === "ab" ? r : f.richtung, vz = richtung === "auf" ? 1 : -1;
+    return {
+      key: key, feld: f, richtung: richtung, standard: key === standard && richtung === f.richtung, standardKey: standard,
+      fn: function (a, b) {
+        var la = f.leer ? !!f.leer(a) : false, lb = f.leer ? !!f.leer(b) : false;
+        if (la !== lb) return la ? 1 : -1;
+        return vz * f.fn(a, b) || (f.dann ? f.dann(a, b) : 0);
+      }
+    };
+  }
+  /* Auswahl des Felds und Knopf für die Richtung; mitForm: Teil des Filterformulars */
+  function sortSteuerung(felder, s, ziel, p, mitForm) {
+    var q = new URLSearchParams(p), neu = s.richtung === "auf" ? "ab" : "auf", txt = RICHTUNG_TEXT[s.feld.typ];
+    if (neu === s.feld.richtung) q.delete("richtung"); else q.set("richtung", neu);
+    return '<div class="sortier-gruppe" role="group" aria-label="Sortierung"><label class="sortier"><span class="sg-text" aria-hidden="true">Sortieren</span><span class="visuell-verborgen">Sortieren nach</span>' +
+      '<select name="sort"' + (mitForm ? ' form="filter"' : " data-sortwahl") + ' data-standard="' + esc(s.standardKey) + '">' +
+      Object.keys(felder).map(function (k) { return '<option value="' + k + '"' + (k === s.key ? " selected" : "") + ">" + esc(felder[k].name) + "</option>"; }).join("") + "</select></label>" +
+      '<a class="knopf richtung-knopf" href="' + hashMit(ziel, q) + '" aria-label="Reihenfolge umkehren, jetzt ' + esc(txt[s.richtung]) + '">' + (s.richtung === "auf" ? SYM.auf : SYM.ab) + "<span>" + esc(txt[s.richtung]) + "</span></a></div>";
+  }
+  function nachDatum(feld) { return function (a, b) { return vgl(a[feld], b[feld]); }; }
   var SORTIERUNG = {
-    datum: { name: "Neueste zuerst", fn: function (a, b) { return String(b.veroeffentlicht).localeCompare(a.veroeffentlicht); } },
-    relevanz: { name: "Relevanz", fn: function (a, b) { return relRang(a.relevanz) - relRang(b.relevanz) || (b.punkte || 0) - (a.punkte || 0) || String(b.veroeffentlicht).localeCompare(a.veroeffentlicht); } },
-    frist: { name: "Einspruchsfrist", fn: function (a, b) { return (a.einspruch_bis || "9999").localeCompare(b.einspruch_bis || "9999"); } },
-    titel: { name: "Titel A–Z", fn: function (a, b) { return String(a.titel).localeCompare(b.titel, "de"); } },
-    anmelder: { name: "Anmelder A–Z", fn: function (a, b) { return String((a.anmelder || [""])[0]).localeCompare((b.anmelder || [""])[0], "de"); } },
-    aufnahme: { name: "Zuletzt aufgenommen", fn: function (a, b) { return String(b.aufgenommen).localeCompare(a.aufgenommen) || String(b.veroeffentlicht).localeCompare(a.veroeffentlicht); } }
+    datum: { name: "Veröffentlichung", typ: "datum", richtung: "ab", fn: nachDatum("veroeffentlicht") },
+    angemeldet: { name: "Anmeldedatum", typ: "datum", richtung: "ab", fn: nachDatum("angemeldet"), leer: function (e) { return !e.angemeldet; } },
+    aufnahme: { name: "Aufnahme ins Radar", typ: "datum", richtung: "ab", fn: function (a, b) { return vgl(a.aufgenommen, b.aufgenommen) || vgl(a.veroeffentlicht, b.veroeffentlicht); } },
+    relevanz: { name: "Relevanz", typ: "rang", richtung: "ab", fn: function (a, b) { return relRang(b.relevanz) - relRang(a.relevanz) || (a.punkte || 0) - (b.punkte || 0); }, dann: function (a, b) { return vgl(b.veroeffentlicht, a.veroeffentlicht); } },
+    frist: { name: "Einspruchsfrist", typ: "frist", richtung: "auf", fn: nachDatum("einspruch_bis"), leer: function (e) { return !e.einspruch_bis; } },
+    titel: { name: "Titel", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.titel, b.titel); } },
+    anmelder: { name: "Anmelder", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(firmaVon((a.anmelder || [""])[0]), firmaVon((b.anmelder || [""])[0])); }, dann: function (a, b) { return vgl(b.veroeffentlicht, a.veroeffentlicht); } },
+    nummer: { name: "Nummer", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.nummer, b.nummer); } },
+    amt: { name: "Amt", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.amt, b.amt); }, dann: function (a, b) { return vgl(b.veroeffentlicht, a.veroeffentlicht); } },
+    thema: { name: "Thema", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(themaName(a.thema), themaName(b.thema)); }, dann: function (a, b) { return vgl(b.veroeffentlicht, a.veroeffentlicht); } }
   };
   var aktuelleListe = [];
 
@@ -977,9 +1019,9 @@
     var p = r.params;
     var filterP = new URLSearchParams(p);
     if (rub) filterP.set("art", rub.art);
-    var sort = SORTIERUNG[p.get("sort")] ? p.get("sort") : "datum";
+    var sw = sortWahl(SORTIERUNG, p, "datum"), sort = sw.key;
     var ansicht = p.get("ansicht") === "tabelle" ? "tabelle" : "karten";
-    var liste = filterAnwenden(D.radar.eintraege, filterP).sort(SORTIERUNG[sort].fn);
+    var liste = filterAnwenden(D.radar.eintraege, filterP).sort(sw.fn);
     aktuelleListe = liste;
     var fz = {};
     (D.radar.anmelder || []).forEach(function (a) { var f = a.firma || a.name; fz[f] = (fz[f] || 0) + a.anzahl; });
@@ -1039,18 +1081,18 @@
       '<div class="werkzeug-reihe"><div class="segment" role="group" aria-label="Ansicht">' +
       '<button type="button" data-ansicht="karten" aria-pressed="' + (ansicht === "karten") + '">' + SYM.karten + "Karten</button>" +
       '<button type="button" data-ansicht="tabelle" aria-pressed="' + (ansicht === "tabelle") + '">' + SYM.tabelle + "Tabelle</button></div>" +
-      '<label class="sortier"><span class="visuell-verborgen">Sortierung</span><select name="sort" form="filter" aria-label="Sortierung">' + Object.keys(SORTIERUNG).map(function (k) { return '<option value="' + k + '"' + (k === sort ? " selected" : "") + ">" + SORTIERUNG[k].name + "</option>"; }).join("") + "</select></label>" +
-      exportMenue(false) + "</div></div>";
+      sortSteuerung(SORTIERUNG, sw, hier, p, true) + exportMenue(false) + "</div></div>";
 
     if (!liste.length) {
       html += leer(aktiv ? "Keine Schutzrechte zu diesen Filtern." : "Noch keine Schutzrechte im Radar.", aktiv ? "Lockere die Filter oder setze sie zurück." : "");
     } else if (ansicht === "tabelle") {
-      html += tabelle(liste, sort);
+      html += tabelle(liste, sw);
     } else {
-      var listeHtml = sort === "datum" ? zeitleiste(liste, "veroeffentlicht", { neuMarke: true }) : '<ul class="liste karten">' + liste.map(function (e) { return karte(e, { neuMarke: true }); }).join("") + "</ul>";
+      var zeitlich = sw.standard;
+      var listeHtml = zeitlich ? zeitleiste(liste, "veroeffentlicht", { neuMarke: true }) : '<ul class="liste karten">' + liste.map(function (e) { return karte(e, { neuMarke: true }); }).join("") + "</ul>";
       var monat = String(liste[0].veroeffentlicht).slice(0, 7);
       html += '<div class="liste-raster"><div class="liste-haupt">' + listeHtml + "</div>" +
-        '<aside class="seitenspalte" aria-label="Kalender und Kennzahlen">' + (sort === "datum" ? '<div class="sk-karte kal-karte">' + kalender(liste, "veroeffentlicht", monat) + '<p class="kal-hinweis">Punkte zeigen Veröffentlichungstage. Antippen springt zur Woche.</p></div>' : "") +
+        '<aside class="seitenspalte" aria-label="Kalender und Kennzahlen">' + (zeitlich ? '<div class="sk-karte kal-karte">' + kalender(liste, "veroeffentlicht", monat) + '<p class="kal-hinweis">Punkte zeigen Veröffentlichungstage. Antippen springt zur Woche.</p></div>' : "") +
         auswahlStatistik(liste) + "</aside></div>";
     }
     return html;
@@ -1061,11 +1103,12 @@
     if (!f) return;
     var timer;
     function anwenden() {
-      var r = route(), p = r.params;
+      var r = route(), p = r.params, sortVorher = p.get("sort") || "";
       ["q", "thema", "art", "amt", "relevanz", "anmelder", "von", "bis", "anm_von", "anm_bis", "pub_von", "pub_bis", "ende", "sort"].forEach(function (k) {
         var el = f.elements[k]; if (!el) return;
-        if (el.value && !(k === "sort" && (el.value === "datum" || (r.name === "bestand" && el.value === "neu")))) p.set(k, el.value); else p.delete(k);
+        if (el.value && !(k === "sort" && el.value === el.getAttribute("data-standard"))) p.set(k, el.value); else p.delete(k);
       });
+      if ((p.get("sort") || "") !== sortVorher) p.delete("richtung");
       if (!document.body.contains(f)) return;
       if (RUBRIK[r.name]) p.delete("art");
       var ziel = hashMit(r.name, p);
@@ -1096,10 +1139,13 @@
     document.querySelectorAll('[form="filter"]').forEach(function (el) { el.addEventListener("change", anwenden); });
   };
 
-  function tabelle(liste, sort) {
-    function kopf(k, text) { return '<th scope="col"><button type="button" data-sort="' + k + '"' + (sort === k ? ' aria-current="true"' : "") + ">" + text + (sort === k ? " ↓" : "") + "</button></th>"; }
-    return '<div class="tabelle-rahmen"><table><thead><tr>' + kopf("titel", "Titel") + "<th scope=\"col\">Art</th><th scope=\"col\">Nummer</th>" + kopf("datum", "Veröffentlicht") +
-      kopf("anmelder", "Anmelder") + "<th scope=\"col\">Thema</th>" + kopf("relevanz", "Relevanz") + kopf("frist", "Einspruch bis") + "<th scope=\"col\"><span class=\"visuell-verborgen\">Merken</span></th></tr></thead><tbody>" +
+  function tabelle(liste, sw) {
+    function kopf(k, text) {
+      var an = sw.key === k;
+      return '<th scope="col"' + (an ? ' aria-sort="' + (sw.richtung === "auf" ? "ascending" : "descending") + '"' : "") + '><button type="button" data-sort="' + k + '"' + (an ? ' aria-current="true" data-richtung="' + sw.richtung + '"' : "") + ">" + text + (an ? (sw.richtung === "auf" ? " ↑" : " ↓") : "") + "</button></th>";
+    }
+    return '<div class="tabelle-rahmen"><table><thead><tr>' + kopf("titel", "Titel") + "<th scope=\"col\">Art</th>" + kopf("nummer", "Nummer") + kopf("datum", "Veröffentlicht") +
+      kopf("anmelder", "Anmelder") + kopf("thema", "Thema") + kopf("relevanz", "Relevanz") + kopf("frist", "Einspruch bis") + "<th scope=\"col\"><span class=\"visuell-verborgen\">Merken</span></th></tr></thead><tbody>" +
       liste.map(function (e) {
         var fk = fristKlasse(e), merk = Merk.hat(e.id);
         return '<tr style="' + themaStil(e.thema) + '"><td class="titel-zelle"><a href="#/eintrag/' + encodeURIComponent(e.id) + '">' + esc(e.titel) + "</a>" + (e.neu_erteilt ? ' <span class="etikett neu-erteilt">neu erteilt</span>' : "") + '</td><td class="art-zelle">' + kindMini(e.art, e.amt, e.kind) + " " + esc(e.art) + '</td><td class="nummer">' + esc(e.nummer) + '</td><td class="tab">' + datum(e.veroeffentlicht) +
@@ -1130,7 +1176,7 @@
     }
     kacheln.push(fakt(SYM.kalender, '<span class="inid">' + inidVeroeff[0] + "</span>" + inidVeroeff[1], datum(e.veroeffentlicht), "angemeldet " + datum(e.angemeldet) + (e.prioritaet && e.prioritaet < e.angemeldet ? ", Priorität " + datum(e.prioritaet) : "")));
     var ro = rolle(e.art);
-    kacheln.push(fakt(SYM.anmelder, '<span class="inid">' + ro.inid + "</span>" + ro.name, (e.anmelder || []).map(function (a) { return '<a href="' + firmenLink("schutzrechte", a) + '">' + esc(a) + "</a>"; }).join(", ") || "–",
+    kacheln.push(fakt(SYM.anmelder, '<span class="inid">' + ro.inid + "</span>" + ro.name, (e.anmelder || []).map(function (a) { return '<a href="' + firmaLink(firmaVon(a)) + '" title="Übersicht der Firma">' + esc(a) + "</a>"; }).join(", ") || "–",
       (e.anmelder_land && e.anmelder_land.length ? esc(e.anmelder_land.filter(Boolean).map(landName).filter(function (x, i, l) { return l.indexOf(x) === i; }).join(", ")) + " · " : "") + "laut Schrift"));
     kacheln.push(fakt(zThema(e.thema, "fk-thema"), "Thema", '<a href="' + hashMit("schutzrechte", new URLSearchParams({ thema: e.thema })) + '">' + esc(THEMA[e.thema] ? THEMA[e.thema].knapp : themaName(e.thema)) + "</a>",
       '<span class="relevanz ' + esc(e.relevanz) + '">' + (e.relevanz === "hoch" ? "hoch relevant" : "mittel relevant") + "</span>"));
@@ -1169,6 +1215,7 @@
         (fk === "abgelaufen" ? "Frist abgelaufen." : "Noch " + tageBis(e.einspruch_bis) + " Tage.") + " Neun Monate ab Veröffentlichung der Erteilung am " + datum(e.erteilung_datum) +
         " (" + (e.amt === "EP" ? "Art. 99 EPÜ" : "§ 59 PatG") + ").</p><p class=\"hinweis-text\" style=\"margin:0\">Frist im amtlichen Register prüfen.</p></div>";
     }
+    if (e.laender) html += laenderKasten(e);
     if (e.familie && e.familie.length) {
       html += '<div class="kasten"><h2>Weitere Familienmitglieder</h2><ul class="familie-liste">' + e.familie.map(function (f) {
         var k = kindAusNummer(f.nummer);
@@ -1179,6 +1226,23 @@
       return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '<span aria-hidden="true">↗</span></a></li>';
     }).join("") + '</ul><p class="hinweis-text db-hinweis">Das Bild oben ist ein Materialbild zum Thema' + (e.zeichnung ? "; die Zeichnung daneben stammt aus der amtlichen Veröffentlichung." : ", keine Abbildung aus der Schrift.") + "</p></div></aside></div>";
     return html;
+  }
+  /* Länder einer Erfindung laut INPADOC: nationale Phase (WO) und nationale Einträge nach der Erteilung (EP) */
+  function landChips(liste, klasse) {
+    return '<ul class="land-chips' + (klasse ? " " + klasse : "") + '">' + liste.map(function (c) {
+      return '<li title="' + esc(landName(c)) + '"><b>' + esc(c) + "</b><span>" + esc(landName(c)) + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function laenderKasten(e) {
+    var l = e.laender, teile = "";
+    var phase = (l.phase || []).filter(function (c) { return c !== "WO" && c !== e.amt; });
+    if (phase.length) teile += '<p class="lk-titel">Nationale oder regionale Phase</p>' + landChips(phase);
+    if (l.national && l.national.length) teile += '<p class="lk-titel">Nationale Einträge nach der Erteilung</p>' + landChips(l.national);
+    if (l.erloschen && l.erloschen.length) teile += '<p class="lk-titel">Erloschen in</p>' + landChips(l.erloschen, "erloschen");
+    if (!teile) return "";
+    return '<div class="kasten laender-kasten"><h2>Länder</h2>' + teile +
+      '<p class="hinweis-text db-hinweis">Laut INPADOC-Rechtsstandsdaten des EPA zu ' + esc((l.dokumente || []).join(", ") || "dieser Familie") + ", Stand " + datum(l.stand) +
+      ". Die Meldungen der Ämter kommen teils mit Monaten Verzögerung; maßgeblich ist das jeweilige Register.</p></div>";
   }
   eintrag.danach = function (r) {
     var ziel = main.querySelector("[data-anspruch]");
@@ -1272,6 +1336,11 @@
   eintrag.titel = function (r) { var e = D.byId[r.arg]; return e ? e.titel : "Eintrag"; };
 
   /* ---------- Fristen ---------- */
+  var FRIST_SORT = {
+    frist: { name: "Fristende", typ: "frist", richtung: "auf", fn: nachDatum("einspruch_bis") },
+    datum: { name: "Erteilung veröffentlicht", typ: "datum", richtung: "ab", fn: nachDatum("veroeffentlicht") },
+    titel: SORTIERUNG.titel, anmelder: SORTIERUNG.anmelder, nummer: SORTIERUNG.nummer, amt: SORTIERUNG.amt, thema: SORTIERUNG.thema
+  };
   function fristen(r) {
     var p = r.params, thema = p.get("thema"), q = (p.get("q") || "").toLowerCase().trim(), amt = p.get("amt"), fenster = p.get("fenster");
     var woerter = q ? q.split(/\s+/) : [];
@@ -1287,7 +1356,8 @@
       }
       return true;
     }
-    var laufend = laufendAlle.filter(function (e) { return passt(e); }).sort(function (a, b) { return a.einspruch_bis.localeCompare(b.einspruch_bis); });
+    var sw = sortWahl(FRIST_SORT, p, "frist");
+    var laufend = laufendAlle.filter(function (e) { return passt(e); }).sort(sw.fn);
     var abgelaufen = alleMitFrist.filter(function (e) { return !fristLaeuft(e) && passt(e); }).sort(function (a, b) { return b.einspruch_bis.localeCompare(a.einspruch_bis); });
     aktuelleListe = laufend;
     var n30 = laufendAlle.filter(function (e) { return tageBis(e.einspruch_bis) < 30; }).length;
@@ -1313,18 +1383,20 @@
     });
     html += '<section class="kachel k-leiste fristen-kachel" aria-labelledby="fl-titel">' + kKopf("fl-titel", "Die nächsten neun Monate", '<p class="k-text">Jeder Punkt ist eine Erteilung mit laufender Frist. Antippen öffnet den Eintrag.</p>') + fristenLeiste(laufend) + "</section>";
     html += '<div class="ergebnis-leiste"><h2 class="ergebnis-zahl"><span class="ez-n">' + laufend.length + "</span> laufende " + plural(laufend.length, "Frist", "Fristen") + "</h2>" +
-      '<div class="werkzeug-reihe">' + exportMenue(true) + "</div></div>";
+      '<div class="werkzeug-reihe">' + sortSteuerung(FRIST_SORT, sw, "fristen", p, true) + exportMenue(true) + "</div></div>";
     if (!laufend.length) html += leer(chips.length ? "Zu diesen Filtern laufen zurzeit keine Einspruchsfristen." : "Zurzeit keine laufenden Einspruchsfristen.", chips.length ? "Lockere die Filter oder setze sie zurück." : "");
     else {
       var monate = {};
       laufend.forEach(function (e) { var m = e.einspruch_bis.slice(0, 7); (monate[m] = monate[m] || []).push(e); });
       var dringend = laufend.filter(function (e) { return tageBis(e.einspruch_bis) < 30; }).length, bald = laufend.filter(function (e) { var t = tageBis(e.einspruch_bis); return t >= 30 && t < 90; }).length;
       var ep = laufend.filter(function (e) { return e.amt === "EP"; }).length;
-      html += '<div class="liste-raster"><div class="liste-haupt frist-monate">' + Object.keys(monate).sort().map(function (m) {
+      var monatsKeys = Object.keys(monate).sort();
+      if (sw.key === "frist" && sw.richtung === "ab") monatsKeys.reverse();
+      html += '<div class="liste-raster"><div class="liste-haupt frist-monate">' + (sw.key === "frist" ? monatsKeys.map(function (m) {
         var liste = monate[m];
         return '<section class="frist-monat"><h2 class="monat-kopf" id="m-' + m + '">' + MONATE_LANG[parseInt(m.slice(5), 10) - 1] + " " + m.slice(0, 4) + " <span>" + liste.length + " " + plural(liste.length, "Frist", "Fristen") + "</span></h2>" +
           '<ol class="frist-liste">' + liste.map(fristZeile).join("") + "</ol></section>";
-      }).join("") + "</div>" +
+      }).join("") : '<ol class="frist-liste">' + laufend.map(fristZeile).join("") + "</ol>") + "</div>" +
         '<aside class="seitenspalte" aria-label="Kalender und Kennzahlen"><div class="sk-karte kal-karte">' + kalender(laufend, "einspruch_bis", laufend[0].einspruch_bis.slice(0, 7)) + '<p class="kal-hinweis">Punkte zeigen Tage, an denen Fristen enden. Antippen springt zum Eintrag.</p></div>' +
         '<div class="sk-karte"><p class="sk-titel">In dieser Auswahl</p><p class="sk-zahl">' + laufend.length + " " + plural(laufend.length, "Frist", "Fristen") + "</p>" +
         '<ul class="sk-balken">' + [["unter 30 Tage", dringend, "--kupfer"], ["30 bis 90 Tage", bald, "--messing"], ["über 90 Tage", laufend.length - dringend - bald, "--patina"]].map(function (x) {
@@ -1351,10 +1423,12 @@
   fristen.titel = function () { return "Einspruchsfristen"; };
 
   /* ---------- Anmelder ---------- */
-  /* Firmenliste aus Radar (immer da) und Bestand (sobald geladen); Schreibweisen sind gebündelt */
+  /* Firmenliste aus Radar (immer da) und Bestand (sobald geladen); Schreibweisen sind gebündelt.
+     aemterB: laufende Schutzrechte je Amt im Bestand, aemterR: Radar-Einträge je Amt,
+     welt: Radar-Einträge je Land laut INPADOC (nationale oder regionale Phase, nationale Einträge nach der Erteilung). */
   function firmenListe() {
     var m = {};
-    function neu(n) { return m[n] = m[n] || { name: n, radar: 0, bestand: 0, themenR: {}, themenB: {}, laender: {}, varianten: {} }; }
+    function neu(n) { return m[n] = m[n] || { name: n, radar: 0, bestand: 0, themenR: {}, themenB: {}, laender: {}, varianten: {}, aemterB: {}, aemterR: {}, welt: {}, neueste: "", eintraege: [] }; }
     (D.radar.anmelder || []).forEach(function (a) {
       var x = neu(a.firma || a.name);
       x.radar += a.anzahl;
@@ -1365,81 +1439,127 @@
     });
     if (D.bestand) Object.keys(D.bestand.firma).forEach(function (n) {
       var b = D.bestand.firma[n], x = neu(n);
-      x.bestand = b.bestand; x.themenB = b.themen;
+      x.bestand = b.bestand; x.themenB = b.themen; x.aemterB = b.aemter || {};
+      if (b.neueste > x.neueste) x.neueste = b.neueste;
       Object.keys(b.laender).forEach(function (l) { x.laender[l] = (x.laender[l] || 0) + b.laender[l]; });
       Object.keys(b.varianten).forEach(function (v) { x.varianten[v] = 1; });
     });
+    D.radar.eintraege.forEach(function (e) {
+      var fs = [], w = {};
+      (e.anmelder || []).forEach(function (n) { var f = m[FIRMA[n] || n] ? FIRMA[n] || n : firmaVon(n); if (m[f] && fs.indexOf(f) < 0) fs.push(f); });
+      if (e.laender) (e.laender.phase || []).concat(e.laender.national || []).forEach(function (c) { if (c !== "WO" && c !== "EP") w[c] = 1; });
+      fs.forEach(function (f) {
+        var x = m[f];
+        x.eintraege.push(e);
+        x.aemterR[e.amt] = (x.aemterR[e.amt] || 0) + 1;
+        Object.keys(w).forEach(function (c) { x.welt[c] = (x.welt[c] || 0) + 1; });
+        if (e.angemeldet && e.angemeldet > x.neueste) x.neueste = e.angemeldet;
+      });
+    });
     return Object.keys(m).map(function (n) {
-      var x = m[n];
+      var x = m[n], am = {};
       x.land = Object.keys(x.laender).sort(function (a, b) { return x.laender[b] - x.laender[a]; })[0] || null;
       x.themen = Object.keys(x.themenB).length ? x.themenB : x.themenR;
       x.varianten = Object.keys(x.varianten).filter(function (v) { return v !== n; });
+      Object.keys(x.aemterB).concat(Object.keys(x.aemterR)).forEach(function (c) { am[c] = 1; });
+      x.aemter = AEMTER_REIHE.filter(function (c) { return am[c]; });
       x.such = (n + " " + x.varianten.join(" ")).toLowerCase();
       return x;
     });
   }
+  function groesser(a) { return Math.max(a.bestand, a.radar); }
+  /* Für das Alphabet zählen Anführungszeichen und Satzzeichen am Anfang nicht */
+  function ohneZeichen(n) { return String(n || "").replace(/^[^0-9A-Za-zÀ-ɏ]+/, ""); }
+  var ANM_SORT = {
+    bestand: { name: "Schutzrechte im Bestand", typ: "zahl", richtung: "ab", fn: function (a, b) { return a.bestand - b.bestand; }, dann: function (a, b) { return b.radar - a.radar || vgl(a.name, b.name); } },
+    radar: { name: "Einträge im Radar", typ: "zahl", richtung: "ab", fn: function (a, b) { return a.radar - b.radar; }, leer: function (a) { return !a.radar; }, dann: function (a, b) { return b.bestand - a.bestand || vgl(a.name, b.name); } },
+    name: { name: "Name", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(ohneZeichen(a.name), ohneZeichen(b.name)); } },
+    aemter: { name: "Zahl der Ämter", typ: "zahl", richtung: "ab", fn: function (a, b) { return a.aemter.length - b.aemter.length; }, dann: function (a, b) { return groesser(b) - groesser(a) || vgl(a.name, b.name); } },
+    neueste: { name: "Letzte Anmeldung", typ: "datum", richtung: "ab", fn: nachDatum("neueste"), leer: function (a) { return !a.neueste; }, dann: function (a, b) { return vgl(a.name, b.name); } },
+    land: { name: "Herkunftsland", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(landName(a.land), landName(b.land)); }, leer: function (a) { return !a.land; }, dann: function (a, b) { return groesser(b) - groesser(a) || vgl(a.name, b.name); } }
+  };
+  function hatAmt(a, c) { return !!(a.aemterB[c] || a.aemterR[c]); }
+  function firmaLink(n) { return "#/anmelder/" + encodeURIComponent(n); }
+  /* Ämter einer Firma als kleine Marken: laufende Schutzrechte im Bestand, sonst Einträge im Radar */
+  function aemterMarken(a) {
+    var b = a.bestand > 0 && Object.keys(a.aemterB).length > 0;
+    return '<span class="anm-aemter">' + AEMTER_REIHE.filter(function (c) { return b ? a.aemterB[c] : a.aemterR[c]; }).map(function (c) {
+      var n = b ? a.aemterB[c].gesamt : a.aemterR[c];
+      var tip = AEMTER[c] + ": " + n.toLocaleString("de-DE") + " " + (b ? plural(n, "laufendes Schutzrecht", "laufende Schutzrechte") : plural(n, "Eintrag", "Einträge") + " im Radar");
+      return '<a href="' + hashMit(b ? "bestand" : "schutzrechte", new URLSearchParams({ anmelder: a.name, amt: c })) + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><b>' + c + "</b>" + n.toLocaleString("de-DE") + "</a>";
+    }).join("") + "</span>";
+  }
   var ANM_SEITE = 150;
   var anmCache = null;
   function anmZeile(a, rang, max) {
-    var summe = 0;
-    THEMEN_BESTAND.forEach(function (t) { summe += (a.themen || {})[t.key] || 0; });
     var segs = THEMEN_BESTAND.filter(function (t) { return (a.themen || {})[t.key]; }).map(function (t) {
       var n = a.themen[t.key];
       return '<span class="anm-seg" style="' + themaStil(t.key) + ";flex-grow:" + n + '" data-tip="' + esc(t.name + ": " + n.toLocaleString("de-DE")) + '"></span>';
     }).join("");
-    var wert = Math.max(a.bestand, a.radar);
-    return '<li><span class="anm-rang">' + rang + '</span><div class="anm-kopf"><a class="anm-name" href="' + hashMit(a.bestand ? "bestand" : "schutzrechte", new URLSearchParams({ anmelder: a.name })) + '">' + esc(a.name) + "</a>" +
-      (a.land ? '<span class="land-marke" title="' + esc(landName(a.land)) + '">' + esc(a.land) + "</span>" : "") +
-      (a.varianten.length ? '<span class="anm-varianten" title="' + esc(a.varianten.join(" · ")) + '">' + a.varianten.length + " weitere " + plural(a.varianten.length, "Schreibweise", "Schreibweisen") + "</span>" : "") + "</div>" +
-      '<div class="anm-mitte"><span class="anm-balken" style="width:' + Math.max(4, Math.round(100 * wert / Math.max(1, max))) + '%">' + segs + "</span></div>" +
+    return '<li><span class="anm-rang">' + rang + '</span><div class="anm-kopf"><a class="anm-name" href="' + firmaLink(a.name) + '">' + esc(a.name) + "</a>" +
+      '<span class="anm-zeile2">' + (a.land ? '<span class="land-marke" title="Herkunft: ' + esc(landName(a.land)) + '">' + esc(a.land) + "</span>" : "") +
+      (a.varianten.length ? '<span class="anm-varianten" title="' + esc(a.varianten.join(" · ")) + '">' + a.varianten.length + " weitere " + plural(a.varianten.length, "Schreibweise", "Schreibweisen") + "</span>" : "") + "</span>" +
+      aemterMarken(a) + "</div>" +
+      '<div class="anm-mitte"><span class="anm-balken" style="width:' + Math.max(4, Math.round(100 * groesser(a) / Math.max(1, max))) + '%">' + segs + "</span>" +
+      (a.neueste ? '<span class="anm-neueste">zuletzt angemeldet ' + datum(a.neueste) + "</span>" : "") + "</div>" +
       '<span class="anm-zahlen">' + (a.bestand ? '<a href="' + hashMit("bestand", new URLSearchParams({ anmelder: a.name })) + '"><b>' + a.bestand.toLocaleString("de-DE") + "</b> im Bestand</a>" : "") +
       (a.radar ? '<a href="' + hashMit("schutzrechte", new URLSearchParams({ anmelder: a.name })) + '"><b>' + a.radar + "</b> im Radar</a>" : "") + "</span></li>";
   }
   function anmelder(r) {
-    var p = r.params, land = p.get("land"), nachRadar = p.get("sort") === "radar";
+    if (r.arg) return firmaSeite(r.arg);
+    var p = r.params, land = p.get("land"), amt = AEMTER[p.get("amt")] ? p.get("amt") : null;
     if (!D.bestand && D.radar.bestand && !D.bestandFehler) ladeBestand();
-    var alle = firmenListe().sort(nachRadar
-      ? function (a, b) { return b.radar - a.radar || b.bestand - a.bestand || a.name.localeCompare(b.name, "de"); }
-      : function (a, b) { return b.bestand - a.bestand || b.radar - a.radar || a.name.localeCompare(b.name, "de"); });
-    if (nachRadar) alle = alle.filter(function (a) { return a.radar; });
-    var laender = {};
-    alle.forEach(function (a) { var k = a.land || "?"; laender[k] = (laender[k] || 0) + 1; });
+    var sw = sortWahl(ANM_SORT, p, "bestand");
+    var alle = firmenListe();
+    /* Kacheln und Ämter zählen jeweils unter dem anderen Filter */
+    var laender = {}, aemterZahl = {};
+    alle.forEach(function (a) {
+      if (!amt || hatAmt(a, amt)) { var k = a.land || "?"; laender[k] = (laender[k] || 0) + 1; }
+      if (!land || (a.land || "?") === land) a.aemter.forEach(function (c) { aemterZahl[c] = (aemterZahl[c] || 0) + 1; });
+    });
     var landListe = Object.keys(laender).sort(function (x, y) { return laender[y] - laender[x] || x.localeCompare(y); });
-    var liste = land ? alle.filter(function (a) { return (a.land || "?") === land; }) : alle;
-    anmCache = { liste: liste, max: liste.length ? Math.max(liste[0].bestand, liste[0].radar) : 1 };
+    var liste = alle.filter(function (a) { return (!land || (a.land || "?") === land) && (!amt || hatAmt(a, amt)); }).sort(sw.fn);
+    var max = 1;
+    liste.forEach(function (a) { max = Math.max(max, groesser(a)); });
+    anmCache = { liste: liste, max: max };
     var imRadar = alle.filter(function (a) { return a.radar; }).length;
     var html = kopfband({
       kicker: "Rangliste",
       titel: "Anmelder",
-      text: "Firmen nach Zahl ihrer laufenden Schutzrechte im Bestand und ihrer Einträge im Radar. Verschiedene amtliche Schreibweisen eines Anmelders sind zu einer Firma zusammengefasst, zum Beispiel mit und ohne Rechtsform oder Länderzusatz. Die Farben zeigen die Themen.",
-      chips: [{ wert: alle.length.toLocaleString("de-DE"), name: "Anmelder", farbe: "--band-tinte-2" }, { wert: landListe.filter(function (k) { return k !== "?"; }).length, name: "Länder", farbe: "--patina-band" },
+      text: "Firmen mit ihren laufenden Schutzrechten im Bestand und ihren Einträgen im Radar, dazu die Ämter, bei denen sie angemeldet haben. Verschiedene amtliche Schreibweisen eines Anmelders sind zu einer Firma zusammengefasst, zum Beispiel mit und ohne Rechtsform oder Länderzusatz. Ein Klick auf den Namen öffnet die Übersicht der Firma.",
+      chips: [{ wert: alle.length.toLocaleString("de-DE"), name: "Anmelder", farbe: "--band-tinte-2" }, { wert: Object.keys(laender).filter(function (k) { return k !== "?"; }).length, name: "Herkunftsländer", farbe: "--patina-band" },
         { wert: imRadar, name: "mit Einträgen im Radar", farbe: "--messing-band", link: hashMit("anmelder", new URLSearchParams({ sort: "radar" })) }],
       figKey: "anmelder"
     });
     if (!alle.length) return html + leer("Noch keine Anmelder erfasst.", "");
     if (!D.bestand && !D.bestandFehler && D.radar.bestand) html += '<div class="laden" role="status">Bestand wird geladen, danach erscheinen alle Anmelder mit laufenden Schutzrechten …</div>';
-    var maxLand = laender[landListe[0]];
+    var maxLand = laender[landListe[0]] || 1;
     var sichtbar = landListe.slice(0, 11), rest = landListe.slice(11);
     function mit(k, v) { var q = new URLSearchParams(p); if (v) q.set(k, v); else q.delete(k); return hashMit("anmelder", q); }
-    html += '<section class="abschnitt" style="margin-top:0" aria-labelledby="land-titel"><div class="abschnitt-kopf"><h2 id="land-titel">Herkunft der Anmelder</h2>' + (land ? '<a href="' + mit("land", "") + '">Alle Länder zeigen</a>' : '<span class="hinweis-text">Ein Klick filtert die Rangliste</span>') + "</div>" +
+    if (landListe.length) html += '<section class="abschnitt" style="margin-top:0" aria-labelledby="land-titel"><div class="abschnitt-kopf"><h2 id="land-titel">Herkunft der Anmelder</h2>' + (land ? '<a href="' + mit("land", "") + '">Alle Länder zeigen</a>' : '<span class="hinweis-text">Land aus der Anschrift des Anmelders. Ein Klick filtert die Rangliste</span>') + "</div>" +
       '<ul class="land-kacheln">' + sichtbar.map(function (k) {
         var n = laender[k];
         return '<li><a href="' + mit("land", land === k ? "" : k) + '"' + (land === k ? ' aria-current="true"' : "") + '><span class="land-code">' + esc(k === "?" ? "–" : k) + '</span><span class="land-name">' + esc(landName(k === "?" ? "" : k)) + '</span><span class="land-zahl"><b>' + n.toLocaleString("de-DE") + "</b> " + plural(n, "Anmelder", "Anmelder") + '</span><span class="land-balken"><span style="width:' + Math.max(4, Math.round(100 * n / maxLand)) + '%"></span></span></a></li>';
       }).join("") + (rest.length ? '<li class="land-rest"><span class="land-code">+' + rest.length + '</span><span class="land-name">weitere Länder</span><span class="land-zahl">' +
         esc(rest.slice(0, 14).map(function (k) { return k === "?" ? "ohne Angabe" : k; }).join(", ")) + (rest.length > 14 ? " und " + (rest.length - 14) + " weitere" : "") + "</span></li>" : "") + "</ul></section>";
-    html += '<section class="abschnitt" aria-labelledby="rang-titel"><div class="abschnitt-kopf"><h2 id="rang-titel">' + (land ? "Anmelder aus " + esc(landName(land)) : "Rangliste") + "</h2>" +
-      '<div class="segment" role="group" aria-label="Sortierung"><a class="seg-link" href="' + mit("sort", "") + '"' + (!nachRadar ? ' aria-current="true"' : "") + ">Nach Bestand</a>" +
-      '<a class="seg-link" href="' + mit("sort", "radar") + '"' + (nachRadar ? ' aria-current="true"' : "") + ">Nach Radar</a></div>" +
+    var titel = (land ? "Anmelder aus " + esc(landName(land === "?" ? "" : land)) : "Rangliste") + (amt ? " · angemeldet bei " + esc(AEMTER[amt]) : "");
+    html += '<section class="abschnitt" aria-labelledby="rang-titel"><div class="abschnitt-kopf"><h2 id="rang-titel">' + titel + "</h2>" +
       '<label class="anm-suche feld"><span class="visuell-verborgen">Anmelder suchen</span>' + ICON.suche + '<input type="search" id="anm-suche" placeholder="Anmelder suchen" autocomplete="off"></label></div>' +
-      '<ol class="anm-rangliste">' + liste.slice(0, ANM_SEITE).map(function (a, i) { return anmZeile(a, i + 1, anmCache.max); }).join("") + "</ol>" +
+      '<div class="anm-werkzeuge"><div class="segment amt-segment" role="group" aria-label="Nach Amt filtern"><a class="seg-link" href="' + mit("amt", "") + '"' + (!amt ? ' aria-current="true"' : "") + ">Alle Ämter</a>" +
+      AEMTER_REIHE.filter(function (c) { return aemterZahl[c] || amt === c; }).map(function (c) {
+        return '<a class="seg-link" href="' + mit("amt", amt === c ? "" : c) + '"' + (amt === c ? ' aria-current="true"' : "") + ' title="' + esc(AEMTER[c]) + '">' + c + "<small>" + (aemterZahl[c] || 0).toLocaleString("de-DE") + "</small></a>";
+      }).join("") + "</div>" + sortSteuerung(ANM_SORT, sw, "anmelder", p, false) + "</div>" +
+      '<p class="ergebnis-zahl anm-anzahl"><strong>' + liste.length.toLocaleString("de-DE") + "</strong> " + plural(liste.length, "Anmelder", "Anmelder") + "</p>" +
+      '<ol class="anm-rangliste">' + liste.slice(0, ANM_SEITE).map(function (a, i) { return anmZeile(a, i + 1, max); }).join("") + "</ol>" +
       '<p class="hinweis-text anm-mehr"' + (liste.length > ANM_SEITE ? "" : " hidden") + ">Gezeigt werden die ersten " + ANM_SEITE + " von " + liste.length.toLocaleString("de-DE") + ". Die Suche findet alle.</p>" +
-      '<p class="hinweis-text anm-leer" hidden>Kein Anmelder passt zur Suche.</p></section>';
+      '<p class="hinweis-text anm-leer"' + (liste.length ? " hidden" : "") + ">" + (liste.length ? "Kein Anmelder passt zur Suche." : "Kein Anmelder passt zu diesem Filter.") + "</p>" +
+      '<p class="hinweis-text">Die Ämter zeigen, wo eine Firma laufende Schutzrechte im Bestand hat: DE beim DPMA, EP beim EPA, WO als internationale Anmeldung bei der WIPO, AT beim ÖPA und CH beim IGE. Anmeldungen direkt in anderen Ländern, etwa in den USA oder in China, erfasst der Bestand nicht; für Einträge im Radar zeigt die Seite der Firma zusätzlich die Länder laut INPADOC.</p></section>';
     return html;
   }
-  anmelder.titel = function () { return "Anmelder"; };
-  anmelder.danach = function () {
+  anmelder.titel = function (r) { return r && r.arg ? r.arg : "Anmelder"; };
+  anmelder.danach = function (r) {
     var feld = document.getElementById("anm-suche");
-    if (!feld || !anmCache) return;
+    if (!feld || !anmCache || (r && r.arg)) return;
     var timer;
     feld.addEventListener("input", function () {
       clearTimeout(timer);
@@ -1448,13 +1568,124 @@
         var treffer = [];
         anmCache.liste.forEach(function (a, i) { if (!w.length || alleWoerter(a.such, w)) treffer.push([a, i + 1]); });
         main.querySelector(".anm-rangliste").innerHTML = treffer.slice(0, ANM_SEITE).map(function (x) { return anmZeile(x[0], x[1], anmCache.max); }).join("");
-        main.querySelector(".anm-leer").hidden = treffer.length > 0;
+        var leerHinweis = main.querySelector(".anm-leer");
+        leerHinweis.hidden = treffer.length > 0;
+        leerHinweis.textContent = "Kein Anmelder passt zur Suche.";
+        main.querySelector(".anm-anzahl").innerHTML = "<strong>" + treffer.length.toLocaleString("de-DE") + "</strong> " + plural(treffer.length, "Anmelder", "Anmelder") + (w.length ? " passen zur Suche" : "");
         var mehr = main.querySelector(".anm-mehr");
         mehr.hidden = treffer.length <= ANM_SEITE;
         mehr.textContent = "Gezeigt werden die ersten " + ANM_SEITE + " von " + treffer.length.toLocaleString("de-DE") + ". Die Suche grenzt weiter ein.";
       }, 120);
     });
   };
+
+  /* Seite einer Firma: wo sie angemeldet hat, Themen, Jahre, neueste Schutzrechte und Radar-Einträge */
+  var ART_KURZ = { patent: ["erteilt", "erteilt"], gm: ["Gebrauchsmuster", "Gebrauchsmuster"], anmeldung: ["Anmeldung", "Anmeldungen"] };
+  function firmaSeite(name) {
+    var laedt = !D.bestand && !D.bestandFehler && D.radar.bestand;
+    if (laedt) ladeBestand();
+    var alle = firmenListe(), x = null, f = firmaVon(name);
+    alle.forEach(function (a) { if (a.name === name) x = a; });
+    if (!x) alle.forEach(function (a) { if (a.name === f) x = a; });
+    var zurueck = '<a class="band-zurueck" href="#/anmelder">' + ICON.zurueck + "Alle Anmelder</a>";
+    if (!x) return kopfband({ oben: zurueck, kicker: "Anmelder", titel: esc(name) }) +
+      (laedt ? '<div class="laden" role="status">Bestand wird geladen …</div>' : leer("Zu diesem Namen ist nichts erfasst.", "Weder im Bestand noch im Radar gibt es einen Anmelder mit diesem Namen."));
+    function q(extra) { var u = new URLSearchParams({ anmelder: x.name }); Object.keys(extra || {}).forEach(function (k) { u.set(k, extra[k]); }); return u; }
+    var welt = Object.keys(x.welt).sort(function (a, b) { return x.welt[b] - x.welt[a] || a.localeCompare(b); });
+    var mitBestand = x.bestand > 0 && Object.keys(x.aemterB).length > 0;
+    var chips = [];
+    if (x.bestand) chips.push({ wert: x.bestand.toLocaleString("de-DE"), name: plural(x.bestand, "laufendes Schutzrecht", "laufende Schutzrechte"), farbe: "--band-tinte-2", link: hashMit("bestand", q()) });
+    if (x.radar) chips.push({ wert: x.radar, name: "im Radar", farbe: "--messing-band", link: hashMit("schutzrechte", q()) });
+    if (x.aemter.length) chips.push({ wert: x.aemter.length, name: plural(x.aemter.length, "Amt", "Ämter"), farbe: "--patina-band" });
+    if (welt.length) chips.push({ wert: welt.length, name: plural(welt.length, "weiteres Land", "weitere Länder") + " laut INPADOC", farbe: "--patina-band" });
+    var html = kopfband({
+      oben: zurueck, kicker: "Anmelder" + (x.land ? " aus " + esc(landName(x.land)) : ""), titel: esc(x.name),
+      text: x.varianten.length ? "Amtliche Schreibweisen: " + esc(x.varianten.slice(0, 8).join(" · ")) + (x.varianten.length > 8 ? " und " + (x.varianten.length - 8) + " weitere" : "") : "",
+      chips: chips, figKey: "anmelder"
+    });
+    html += '<header class="nur-druck firma-druck"><p class="hinweis-text">Anmelder · Patent-Radar Bau &amp; Dach, Stand ' + datum(D.radar.stand) + "</p><h1>" + esc(x.name) + "</h1>" +
+      (x.varianten.length ? '<p class="hinweis-text">Amtliche Schreibweisen: ' + esc(x.varianten.join(" · ")) + "</p>" : "") + "</header>";
+    if (laedt) html += '<div class="laden" role="status">Bestand wird geladen, danach erscheinen alle laufenden Schutzrechte der Firma …</div>';
+
+    /* Wo angemeldet: Ämter mit laufenden Schutzrechten, ohne Bestand die Ämter der Radar-Einträge */
+    var codes = AEMTER_REIHE.filter(function (c) { return mitBestand ? x.aemterB[c] : x.aemterR[c]; }), maxAmt = 1;
+    codes.forEach(function (c) { maxAmt = Math.max(maxAmt, mitBestand ? x.aemterB[c].gesamt : x.aemterR[c]); });
+    html += '<section class="abschnitt" style="margin-top:0" aria-labelledby="wo-titel"><div class="abschnitt-kopf"><h2 id="wo-titel">Wo angemeldet</h2><span class="hinweis-text">' +
+      (mitBestand ? "Laufende Schutzrechte je Amt. Ein Klick zeigt sie im Bestand" : "Einträge im Radar je Amt") + "</span></div>";
+    if (codes.length) {
+      html += '<ul class="land-kacheln amt-kacheln">' + codes.map(function (c) {
+        var v = mitBestand ? x.aemterB[c] : null, n = v ? v.gesamt : x.aemterR[c];
+        var teile = v && c !== "WO" ? BESTAND_REIHE.filter(function (k) { return v[k]; }).map(function (k) { return v[k].toLocaleString("de-DE") + " " + ART_KURZ[k][v[k] === 1 ? 0 : 1]; }).join(" · ") : "";
+        return '<li><a href="' + hashMit(mitBestand ? "bestand" : "schutzrechte", q({ amt: c })) + '"><span class="land-code">' + c + '</span><span class="land-name">' + esc(AEMTER[c]) + '</span><span class="land-zahl"><b>' + n.toLocaleString("de-DE") + "</b> " +
+          (v ? (c === "WO" ? plural(n, "internationale Anmeldung", "internationale Anmeldungen") : plural(n, "Schutzrecht", "Schutzrechte")) : plural(n, "Eintrag", "Einträge") + " im Radar") + "</span>" +
+          '<span class="land-balken"><span style="width:' + Math.max(4, Math.round(100 * n / maxAmt)) + '%"></span></span>' + (teile ? '<span class="amt-teile">' + teile + "</span>" : "") + "</a></li>";
+      }).join("") + "</ul>";
+    } else html += '<p class="hinweis-text">Für diese Firma sind keine Ämter erfasst.</p>';
+    var notiz = [];
+    if (codes.indexOf("EP") >= 0) notiz.push("<b>EP</b> ist ein europäisches Patent oder eine europäische Anmeldung. Nach der Erteilung wirkt es in den Staaten, in denen es validiert wird; welche das sind, steht im Europäischen Patentregister und, soweit gemeldet, unten bei den Radar-Einträgen.");
+    if (codes.indexOf("WO") >= 0) notiz.push("<b>WO</b> ist eine internationale Anmeldung nach dem PCT. Sie ist noch kein Schutzrecht, sondern hält rund 30 Monate ab Priorität den Weg in nationale und regionale Phasen offen.");
+    notiz.push("Erfasst sind die Ämter DE, EP, WO, AT und CH. Anmeldungen direkt in anderen Ländern, etwa in den USA oder in China, stehen nicht im Bestand.");
+    html += '<div class="amt-notizen">' + notiz.map(function (t) { return '<p class="hinweis-text">' + t + "</p>"; }).join("") + "</div></section>";
+
+    /* Weitere Länder der Radar-Einträge laut INPADOC */
+    if (x.eintraege.length) {
+      var landCodes = function (e) {
+        var l = e.laender || {};
+        return (l.phase || []).filter(function (c) { return c !== "WO" && c !== e.amt; }).concat(l.national || []).filter(function (c, i, a) { return a.indexOf(c) === i; });
+      };
+      var mitLand = x.eintraege.filter(function (e) { return e.laender && (landCodes(e).length || (e.laender.erloschen || []).length); });
+      html += '<section class="abschnitt" aria-labelledby="welt-titel"><div class="abschnitt-kopf"><h2 id="welt-titel">Weitere Länder der Radar-Einträge</h2><span class="hinweis-text">laut INPADOC-Rechtsstandsdaten des EPA</span></div>';
+      if (welt.length) {
+        html += '<ul class="land-chips mit-zahl">' + welt.map(function (c) {
+          var n = x.welt[c];
+          return '<li title="' + esc(landName(c) + ": " + n + " " + plural(n, "Eintrag", "Einträge")) + '"><b>' + esc(c) + "</b><span>" + esc(landName(c)) + "</span><em>" + n + "</em></li>";
+        }).join("") + "</ul>";
+      } else html += '<p class="hinweis-text">Zu ' + (x.eintraege.length === 1 ? "dem Radar-Eintrag" : "den " + x.eintraege.length + " Radar-Einträgen") + " meldet INPADOC bisher keine nationale Phase und keinen nationalen Eintrag. Das ist bei jungen Anmeldungen üblich, weil die Phasen erst nach rund 30 Monaten beginnen.</p>";
+      if (mitLand.length) {
+        html += '<ul class="welt-liste">' + mitLand.slice(0, 12).map(function (e) {
+          var l = e.laender, codes2 = landCodes(e);
+          return '<li><a href="#/eintrag/' + encodeURIComponent(e.id) + '">' + esc(e.titel) + '</a><span class="wl-nr">' + esc(e.nummer) + "</span>" +
+            '<span class="wl-laender">' + codes2.map(function (c) { return '<abbr title="' + esc(landName(c)) + '">' + esc(c) + "</abbr>"; }).join(" ") +
+            ((l.erloschen || []).length ? ' <span class="wl-erloschen">erloschen: ' + l.erloschen.map(function (c) { return '<abbr title="' + esc(landName(c)) + '">' + esc(c) + "</abbr>"; }).join(" ") + "</span>" : "") + "</span></li>";
+        }).join("") + "</ul>";
+      }
+      html += '<p class="hinweis-text">Gezählt sind Radar-Einträge, deren Familie in einem Land in die nationale oder regionale Phase eingetreten ist oder nach der Erteilung im nationalen Register steht. Die Ämter melden das teils mit Monaten Verzögerung; maßgeblich ist das jeweilige Register.</p></section>';
+    }
+
+    /* Themen, Anmeldejahre, Laufzeitende */
+    var eigene = D.bestand ? D.bestand.liste.filter(function (e) { return e.firmen.indexOf(x.name) >= 0; }) : [];
+    var karten = "", th = x.themen || {}, thKeys = Object.keys(th).sort(function (a, b) { return th[b] - th[a]; }), thSumme = 0;
+    thKeys.forEach(function (k) { thSumme += th[k]; });
+    if (thKeys.length) karten += '<div class="sk-karte"><p class="sk-titel">Themen' + (mitBestand ? " im Bestand" : " im Radar") + '</p><ul class="sk-balken sk-links">' + thKeys.map(function (k) {
+      return '<li style="' + themaStil(k) + ';--sf:var(--themafarbe)"><a href="' + hashMit(mitBestand ? "bestand" : "schutzrechte", q({ thema: k })) + '"><span>' + esc(themaName(k)) + "</span><b>" + th[k].toLocaleString("de-DE") + '</b><i><em style="width:' + Math.max(2, Math.round(100 * th[k] / Math.max(1, thSumme))) + '%"></em></i></a></li>';
+    }).join("") + "</ul></div>";
+    if (eigene.length) {
+      var hj = parseInt(heute().slice(0, 4), 10);
+      var jahre = function (feld, von, bis) {
+        var z = {}, w = [];
+        eigene.forEach(function (e) { var j = String(e[feld] || "").slice(0, 4); z[j] = (z[j] || 0) + 1; });
+        for (var j = von; j <= bis; j++) w.push([String(j), z[String(j)] || 0]);
+        return w;
+      };
+      karten += miniSaeulen({ titel: "Anmeldejahre", sub: "Laufende Schutzrechte nach Anmeldejahr", werte: jahre("angemeldet", hj - 20, hj), aktiv: function () { return false; },
+        link: function (j) { return hashMit("bestand", q({ anm_von: j, anm_bis: j })); } });
+      karten += miniSaeulen({ titel: "Laufzeit endet längstens", sub: "Nach Jahr des Laufzeitendes", werte: jahre("ende", hj, hj + 20), aktiv: function () { return false; },
+        link: function (j) { return hashMit("bestand", q({ ende: j })); } });
+    }
+    if (karten) html += '<section class="abschnitt" aria-label="Verteilung"><div class="firma-karten">' + karten + "</div></section>";
+
+    if (eigene.length) {
+      var neueste = eigene.slice().sort(function (a, b) { return vgl(b.angemeldet, a.angemeldet) || nachId(a, b); }).slice(0, 5);
+      html += '<section class="abschnitt" aria-labelledby="fb-titel"><div class="abschnitt-kopf"><h2 id="fb-titel">Neueste laufende Schutzrechte</h2><a href="' + hashMit("bestand", q()) + '">Alle ' + eigene.length.toLocaleString("de-DE") + " im Bestand</a></div>" +
+        '<ol class="bestand-liste">' + neueste.map(bestandZeile).join("") + "</ol></section>";
+    }
+    if (x.eintraege.length) {
+      var rl = x.eintraege.slice().sort(function (a, b) { return vgl(b.veroeffentlicht, a.veroeffentlicht); });
+      html += '<section class="abschnitt" aria-labelledby="fr-titel"><div class="abschnitt-kopf"><h2 id="fr-titel">Im Radar</h2><a href="' + hashMit("schutzrechte", q()) + '">Alle ' + rl.length + " im Radar</a></div>" +
+        '<ul class="liste karten">' + rl.slice(0, 4).map(function (e) { return karte(e); }).join("") + "</ul></section>";
+    }
+    return html;
+  }
 
   /* ---------- Bestand: alle laufenden Schutzrechte ---------- */
   var BESTAND_ART = {
@@ -1463,15 +1694,21 @@
     anmeldung: { name: "Anmeldung", mehr: "Anmeldungen ohne veröffentlichte Erteilung", art: "Offenlegung", farbe: "--r-offenlegungen" }
   };
   var BESTAND_REIHE = ["patent", "gm", "anmeldung"];
+  function nachId(a, b) { return a.id.localeCompare(b.id); }
   var BESTAND_SORT = {
-    neu: { name: "Neueste Anmeldung zuerst", f: function (a, b) { return b.angemeldet.localeCompare(a.angemeldet) || a.id.localeCompare(b.id); } },
-    alt: { name: "Älteste Anmeldung zuerst", f: function (a, b) { return a.angemeldet.localeCompare(b.angemeldet) || a.id.localeCompare(b.id); } },
-    veroeff: { name: "Zuletzt veröffentlicht", f: function (a, b) { return String(b.letzte || "").localeCompare(a.letzte || "") || a.id.localeCompare(b.id); } },
-    ablauf: { name: "Läuft zuerst aus", f: function (a, b) { return a.ende.localeCompare(b.ende) || a.id.localeCompare(b.id); } },
-    spaet: { name: "Läuft zuletzt aus", f: function (a, b) { return b.ende.localeCompare(a.ende) || a.id.localeCompare(b.id); } },
-    anmelder: { name: "Anmelder A–Z", f: function (a, b) { return (a.anmName || "~").localeCompare(b.anmName || "~", "de") || b.angemeldet.localeCompare(a.angemeldet); } },
-    titel: { name: "Titel A–Z", f: function (a, b) { return a.titel.localeCompare(b.titel, "de"); } }
+    angemeldet: { name: "Anmeldedatum", typ: "datum", richtung: "ab", fn: nachDatum("angemeldet"), dann: nachId },
+    veroeffentlicht: { name: "Erste Veröffentlichung", typ: "datum", richtung: "ab", fn: nachDatum("veroeffentlicht"), dann: nachId },
+    letzte: { name: "Letzte Veröffentlichung", typ: "datum", richtung: "ab", fn: nachDatum("letzte"), dann: nachId },
+    erteilt: { name: "Erteilung", typ: "datum", richtung: "ab", fn: nachDatum("erteilt"), leer: function (e) { return !e.erteilt; }, dann: nachId },
+    ende: { name: "Laufzeitende", typ: "frist", richtung: "auf", fn: nachDatum("ende"), dann: nachId },
+    anmelder: { name: "Anmelder", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.anmName, b.anmName); }, leer: function (e) { return !e.anmName; }, dann: function (a, b) { return vgl(b.angemeldet, a.angemeldet); } },
+    titel: { name: "Titel", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.titel, b.titel); } },
+    nummer: { name: "Nummer", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.nummer, b.nummer); } },
+    amt: { name: "Amt", typ: "text", richtung: "auf", fn: function (a, b) { return AEMTER_REIHE.indexOf(a.amt) - AEMTER_REIHE.indexOf(b.amt); }, dann: function (a, b) { return vgl(b.angemeldet, a.angemeldet); } },
+    thema: { name: "Thema", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(themaName(a.thema), themaName(b.thema)); }, dann: function (a, b) { return vgl(b.angemeldet, a.angemeldet); } }
   };
+  /* Alte Links (vor der Sortierung mit Richtung) weiter verstehen */
+  var BESTAND_SORT_ALT = { neu: ["angemeldet", "ab"], alt: ["angemeldet", "auf"], veroeff: ["letzte", "ab"], ablauf: ["ende", "auf"], spaet: ["ende", "ab"] };
   var BESTAND_ENDE = { "12m": "in den nächsten 12 Monaten", "1-5": "in 1 bis 5 Jahren", "5-10": "in 5 bis 10 Jahren", "10+": "in mehr als 10 Jahren" };
   var BESTAND_SEITE = 100;
   var bestandLaeuft = false;
@@ -1516,10 +1753,14 @@
         e.letzte = (e.dok[e.dok.length - 1] || [])[1] || e.veroeffentlicht;
         e.radar = imRadar[nrBasis(e.nummer)] || null;
         e.such = (e.titel + " " + e.nummer + " " + e.nummer.replace(/[\s\/]/g, "") + " " + e.anmNamen.join(" ") + " " + e.inhNamen.join(" ") + " " + e.firmen.join(" ") + " " + e.klassen.join(" ")).toLowerCase();
-        e.firmen.forEach(function (n, k) {
-          var x = firma[n] = firma[n] || { name: n, bestand: 0, themen: {}, laender: {}, varianten: {} };
+        e.firmen.forEach(function (n) {
+          var x = firma[n] = firma[n] || { name: n, bestand: 0, themen: {}, laender: {}, varianten: {}, aemter: {}, arten: {}, neueste: "" };
           x.bestand++;
           x.themen[e.thema] = (x.themen[e.thema] || 0) + 1;
+          var am = x.aemter[e.amt] = x.aemter[e.amt] || { gesamt: 0, patent: 0, gm: 0, anmeldung: 0 };
+          am.gesamt++; am[e.art]++;
+          x.arten[e.art] = (x.arten[e.art] || 0) + 1;
+          if (e.angemeldet > x.neueste) x.neueste = e.angemeldet;
         });
         anm.concat(inh).forEach(function (i) {
           var x = firma[firmen[af[i]]];
@@ -1600,7 +1841,7 @@
       { wert: z.patent.toLocaleString("de-DE"), name: "erteilte Patente", farbe: "--r-erteilungen", link: hashMit("bestand", new URLSearchParams({ art: "patent" })) },
       { wert: z.gm.toLocaleString("de-DE"), name: "Gebrauchsmuster", farbe: "--r-gebrauchsmuster", link: hashMit("bestand", new URLSearchParams({ art: "gm" })) },
       { wert: z.anmeldung.toLocaleString("de-DE"), name: "Anmeldungen", farbe: "--r-offenlegungen", link: hashMit("bestand", new URLSearchParams({ art: "anmeldung" })) },
-      { wert: z.bald.toLocaleString("de-DE"), name: "laufen in 12 Monaten aus", farbe: "--kupfer-band", link: hashMit("bestand", new URLSearchParams({ ende: "12m", sort: "ablauf" })) }
+      { wert: z.bald.toLocaleString("de-DE"), name: "laufen in 12 Monaten aus", farbe: "--kupfer-band", link: hashMit("bestand", new URLSearchParams({ ende: "12m", sort: "ende" })) }
     ] : [];
     return kopfband({
       kicker: "Recherche-Datenbank" + (stand ? " · Stand " + datum(stand) : ""),
@@ -1622,8 +1863,10 @@
         (D.bestandFehler ? leer("Der Bestand konnte nicht geladen werden.", "Bitte die Seite neu laden.") : '<div class="laden" role="status">Bestand wird geladen …</div>');
     }
     var B = D.bestand, alle = B.liste;
-    var sort = BESTAND_SORT[p.get("sort")] ? p.get("sort") : "neu";
-    var liste = bestandFiltern(alle, p).sort(BESTAND_SORT[sort].f);
+    var altSort = BESTAND_SORT_ALT[p.get("sort")];
+    if (altSort) { p.set("sort", altSort[0]); if (altSort[1] !== BESTAND_SORT[altSort[0]].richtung) p.set("richtung", altSort[1]); else p.delete("richtung"); if (altSort[0] === "angemeldet") p.delete("sort"); }
+    var sw = sortWahl(BESTAND_SORT, p, "angemeldet");
+    var liste = bestandFiltern(alle, p).sort(sw.fn);
     aktuelleListe = liste;
     var html = bestandKopf(bestandZahlen(alle));
     if (!B.meta.vollstaendig) html += '<p class="hinweis-kasten">Der Bestand wird noch aufgebaut. Bisher sind die jüngeren Veröffentlichungsjahre erfasst; ältere folgen mit den nächsten Abrufen.</p>';
@@ -1657,9 +1900,7 @@
       mehrZahl: ["amt", "ende", "anmelder", "anm_von", "anm_bis", "pub_von", "pub_bis"].filter(function (k) { return p.get(k); }).length, chips: chips, zuruecksetzen: "#/bestand"
     });
     html += '<div class="ergebnis-leiste"><h2 class="ergebnis-zahl"><span class="ez-n">' + liste.length.toLocaleString("de-DE") + "</span> " + plural(liste.length, "Schutzrecht", "Schutzrechte") + "</h2>" +
-      '<div class="werkzeug-reihe"><label class="sortier"><span class="visuell-verborgen">Sortierung</span><select name="sort" form="filter" aria-label="Sortierung">' +
-      Object.keys(BESTAND_SORT).map(function (k) { return '<option value="' + k + '"' + (k === sort ? " selected" : "") + ">" + BESTAND_SORT[k].name + "</option>"; }).join("") + "</select></label>" +
-      exportMenue(false) + "</div></div>";
+      '<div class="werkzeug-reihe">' + sortSteuerung(BESTAND_SORT, sw, "bestand", p, true) + exportMenue(false) + "</div></div>";
     var seite = bestandSeite(alle, p);
     if (!liste.length) return html + '<div class="liste-raster bestand-raster">' + seite + '<div class="liste-haupt">' + leer("Keine Schutzrechte zu diesen Filtern.", "Lockere die Filter oder setze sie zurück.") + "</div></div>";
     html += '<div class="liste-raster bestand-raster">' + seite + '<div class="liste-haupt"><ol class="bestand-liste" data-gezeigt="' + Math.min(BESTAND_SEITE, liste.length) + '">' + liste.slice(0, BESTAND_SEITE).map(bestandZeile).join("") + "</ol>";
@@ -1908,8 +2149,15 @@
   }
 
   /* ---------- News ---------- */
-  function news() {
-    var liste = D.news.slice().sort(function (a, b) { return String(b.datum).localeCompare(a.datum); });
+  var NEWS_SORT = {
+    datum: { name: "Datum", typ: "datum", richtung: "ab", fn: nachDatum("datum") },
+    quelle: { name: "Quelle", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.quelle, b.quelle); }, dann: function (a, b) { return vgl(b.datum, a.datum); } },
+    titel: { name: "Überschrift", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.titel, b.titel); } },
+    thema: { name: "Thema", typ: "text", richtung: "auf", fn: function (a, b) { return vgl(a.thema ? themaName(a.thema) : "~", b.thema ? themaName(b.thema) : "~"); }, dann: function (a, b) { return vgl(b.datum, a.datum); } }
+  };
+  function news(r) {
+    var p = r.params, sw = sortWahl(NEWS_SORT, p, "datum");
+    var liste = D.news.slice().sort(sw.fn);
     var quellen = {};
     liste.forEach(function (n) { quellen[n.quelle] = 1; });
     var html = kopfband({
@@ -1921,10 +2169,12 @@
       figKey: "news"
     });
     if (!liste.length) return html + leer("Noch keine Meldungen.", "Neue Meldungen erscheinen mit der nächsten wöchentlichen Aktualisierung.");
+    html += '<div class="ergebnis-leiste"><h2 class="ergebnis-zahl"><span class="ez-n">' + liste.length + "</span> " + plural(liste.length, "Meldung", "Meldungen") + '</h2><div class="werkzeug-reihe">' + sortSteuerung(NEWS_SORT, sw, "news", p, false) + "</div></div>";
     var monate = [];
-    liste.forEach(function (n) { var m = String(n.datum).slice(0, 7); if (!monate.length || monate[monate.length - 1].m !== m) monate.push({ m: m, liste: [] }); monate[monate.length - 1].liste.push(n); });
+    if (sw.key === "datum") liste.forEach(function (n) { var m = String(n.datum).slice(0, 7); if (!monate.length || monate[monate.length - 1].m !== m) monate.push({ m: m, liste: [] }); monate[monate.length - 1].liste.push(n); });
+    else monate.push({ m: null, liste: liste });
     return html + monate.map(function (g) {
-      return '<section class="news-monat"><h2>' + MONATE_LANG[parseInt(g.m.slice(5), 10) - 1] + " " + g.m.slice(0, 4) + '</h2><ul class="news-liste">' + g.liste.map(function (n) {
+      return '<section class="news-monat">' + (g.m ? "<h2>" + MONATE_LANG[parseInt(g.m.slice(5), 10) - 1] + " " + g.m.slice(0, 4) + "</h2>" : "") + '<ul class="news-liste">' + g.liste.map(function (n) {
         var stil = n.thema ? themaStil(n.thema) : "--themafarbe: var(--tinte-3)";
         return '<li style="' + stil + '">' + datumKachel(n.datum, "news-tag") +
           '<span class="news-symbol">' + (n.thema ? zThema(n.thema) : '<svg class="ic-thema" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h26v30H12a4 4 0 0 1-4-4z"/><path d="M34 18h6v18a4 4 0 0 1-8 0V10"/><path d="M14 17h14M14 23h14M14 29h9"/></svg>') + "</span>" +
@@ -2018,8 +2268,13 @@
   }
 
   /* ---------- Merkliste ---------- */
-  function merkliste() {
-    var liste = Merk.ids.map(function (id) { return D.byId[id]; }).filter(Boolean);
+  function merkliste(r) {
+    var p = r.params, reihe = {};
+    Merk.ids.forEach(function (id, i) { reihe[id] = i; });
+    var felder = { gemerkt: { name: "Gemerkt", typ: "datum", richtung: "ab", fn: function (a, b) { return reihe[a.id] - reihe[b.id]; } } };
+    Object.keys(SORTIERUNG).forEach(function (k) { felder[k] = SORTIERUNG[k]; });
+    var sw = sortWahl(felder, p, "gemerkt");
+    var liste = Merk.ids.map(function (id) { return D.byId[id]; }).filter(Boolean).sort(sw.fn);
     aktuelleListe = liste;
     var html = kopfband({
       kicker: "Eigene Auswahl",
@@ -2029,7 +2284,7 @@
       figKey: "merkliste"
     });
     if (!liste.length) return html + '<div class="leer leer-bild"><strong>Die Merkliste ist leer.</strong>Über „Merken“ an einem Eintrag landet er hier.<p><a class="knopf primaer" href="#/schutzrechte">Zu den Schutzrechten</a></p></div>';
-    html += '<div class="ergebnis-leiste"><span class="ergebnis-zahl"><strong>' + liste.length + "</strong> gemerkt</span><div class=\"werkzeug-reihe\">" + exportKnoepfe() + "</div></div>";
+    html += '<div class="ergebnis-leiste"><span class="ergebnis-zahl"><strong>' + liste.length + "</strong> gemerkt</span><div class=\"werkzeug-reihe\">" + sortSteuerung(felder, sw, "merkliste", p, false) + exportKnoepfe() + "</div></div>";
     return html + '<ul class="liste">' + liste.map(function (e) { return karte(e); }).join("") + "</ul>";
   }
   merkliste.titel = function () { return "Merkliste"; };
@@ -2046,6 +2301,7 @@
       ["Prüfung", "Treffer werden thematisch geprüft und als hoch oder mittel relevant eingestuft. Bauthemen ohne Dachbezug werden nicht aufgenommen."],
       ["Familien", "Dokumente derselben Patentfamilie werden zu einem Eintrag zusammengefasst; gezeigt wird der weiteste Stand, also Erteilung vor Anmeldung. Wird eine bereits gezeigte Anmeldung erteilt, wird der Eintrag aktualisiert und als „neu erteilt“ markiert."],
       ["Belege", "Jeder Eintrag beruht auf einer amtlichen Nummer und verlinkt auf Espacenet und das jeweilige amtliche Register. Daten und Fristen stammen aus den amtlichen Daten; Einspruchsfristen werden aus dem Veröffentlichungstag der Erteilung berechnet."],
+      ["Länder", "Für Radar-Einträge mit europäischer oder internationaler Fassung werden jede Woche die INPADOC-Rechtsstandsdaten des EPA ausgewertet: in welchen Ländern eine internationale Anmeldung in die nationale oder regionale Phase eingetreten ist und in welchen nationalen Registern ein erteiltes europäisches Patent steht. Die Ämter melden das teils mit Monaten Verzögerung; die Angaben sind deshalb ein Hinweis, kein vollständiger Rechtsstand."],
       ["Texte", "Die Texte unter „Was ist neu?“ und „Bezug“ sind eigene Zusammenfassungen und ersetzen nicht die Lektüre der Patentschrift."],
       ["Bilder", "Die Materialbilder und Strichzeichnungen in Kopfbändern und Karten sind eigene Symbolbilder. Auf den Detailseiten der Radar-Einträge steht zusätzlich die erste Zeichnung aus der amtlichen Veröffentlichung (EPA: Abbildung der Zusammenfassung oder erste Figur; DPMA: Vorschaubild der ersten Zeichnung) mit Quellenangabe, dazu Anspruch 1 im Wortlaut der Schrift. Im Bestand öffnet ein Link das Vorschaubild beim DPMA."]
     ];
@@ -2085,7 +2341,8 @@
       '<li style="--lf:var(--r-gebrauchsmuster)"><strong>Gebrauchsmuster</strong><span>längstens zehn Jahre nach Ablauf des Anmeldemonats (DE: § 23 GebrMG, Verlängerung nach drei, sechs und acht Jahren; AT ebenfalls zehn Jahre)</span></li>' +
       '<li style="--lf:var(--r-international)"><strong>Internationale Anmeldung</strong><span>selbst kein Schutzrecht. Gezeigt wird, wie lange daraus erteilte Patente längstens liefen: 20 Jahre ab dem internationalen Anmeldetag</span></li>' +
       '<li style="--lf:var(--r-offenlegungen)"><strong>Anmeldung</strong><span>noch kein Schutz. Gezeigt wird, wie lange ein daraus erteiltes Patent längstens liefe. Anmeldungen ohne veröffentlichte Erteilung erscheinen bis zehn Jahre nach dem Anmeldetag; ältere sind in aller Regel zurückgenommen oder zurückgewiesen.</span></li></ul>' +
-      "<p>„Längstens bis“ ist eine Obergrenze. Ein Schutzrecht kann früher enden, etwa wenn Jahresgebühren nicht gezahlt werden, der Inhaber verzichtet, es widerrufen oder für nichtig erklärt wird oder eine Anmeldung zurückgenommen oder zurückgewiesen wird. Diese Rechtsstandsdaten sind ohne Anmeldung beim Amt nicht automatisch abrufbar. Deshalb führt jeder Eintrag direkt zum DPMAregister, zum Europäischen Patentregister, zu PATENTSCOPE oder, bei österreichischen und Schweizer Schutzrechten, zu Espacenet und zur Registersuche des jeweiligen Amts. Ein europäisches Patent wirkt nur in den Staaten, in denen es validiert wurde.</p>" +
+      "<p>„Längstens bis“ ist eine Obergrenze. Ein Schutzrecht kann früher enden, etwa wenn Jahresgebühren nicht gezahlt werden, der Inhaber verzichtet, es widerrufen oder für nichtig erklärt wird oder eine Anmeldung zurückgenommen oder zurückgewiesen wird. Diese Rechtsstandsdaten sind ohne Anmeldung beim Amt nicht automatisch abrufbar. Deshalb führt jeder Eintrag direkt zum DPMAregister, zum Europäischen Patentregister, zu PATENTSCOPE oder, bei österreichischen und Schweizer Schutzrechten, zu Espacenet und zur Registersuche des jeweiligen Amts. Ein europäisches Patent wirkt nur in den Staaten, in denen es validiert wurde; soweit die INPADOC-Daten nationale Einträge melden, nennt die Detailseite des Radar-Eintrags diese Länder.</p>" +
+      "<p>Unter <a href=\"#/anmelder\">Anmelder</a> hat jede Firma eine eigene Seite. Sie zeigt, bei welchen Ämtern die Firma laufende Schutzrechte hat (DE, EP, WO, AT, CH, jeweils mit Zahl und Art), die Themen, die Anmeldejahre, die neuesten Schutzrechte und, für ihre Radar-Einträge, die weiteren Länder laut INPADOC. Das Herkunftsland ist dagegen das Land aus der Anschrift des Anmelders auf der Schrift. Alle Listen lassen sich nach mehreren Feldern sortieren, jeweils auf- oder absteigend; Sortierung und Filter stehen im Link und lassen sich teilen.</p>" +
       '<h2 class="mit-zeichen"><span class="h-zeichen" style="--hz:var(--r-erteilungen)">4</span>Die 18-Monats-Regel</h2>' +
       "<p>Patentanmeldungen werden erst 18 Monate nach dem Prioritätstag veröffentlicht. Was heute im Radar erscheint, wurde also meist eineinhalb Jahre zuvor angemeldet. Jüngere Entwicklungen sind noch nicht sichtbar. Gebrauchsmuster werden dagegen schon mit der Eintragung bekannt gemacht, oft wenige Monate nach der Anmeldung.</p>" +
       zeitstrahl() +
@@ -2235,9 +2492,23 @@
         history.replaceState(null, "", hashMit(r.name, p)); zeichnen(false);
       });
     });
+    main.querySelectorAll("select[data-sortwahl]").forEach(function (s) {
+      s.addEventListener("change", function () {
+        var r = route(), p = r.params;
+        if (s.value === s.getAttribute("data-standard")) p.delete("sort"); else p.set("sort", s.value);
+        p.delete("richtung");
+        history.replaceState(null, "", hashMit(r.name + (r.arg ? "/" + encodeURIComponent(r.arg) : ""), p));
+        zeichnen(false, true);
+      });
+    });
     main.querySelectorAll("[data-sort]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var r = route(); var p = r.params; var k = b.getAttribute("data-sort");
+        var r = route(); var p = r.params; var k = b.getAttribute("data-sort"), jetzt = b.getAttribute("data-richtung");
+        var feld = SORTIERUNG[k];
+        if (jetzt) {
+          var neu = jetzt === "auf" ? "ab" : "auf";
+          if (neu === feld.richtung) p.delete("richtung"); else p.set("richtung", neu);
+        } else p.delete("richtung");
         if (k === "datum") p.delete("sort"); else p.set("sort", k);
         history.replaceState(null, "", hashMit(r.name, p)); zeichnen(false);
       });
@@ -2358,7 +2629,7 @@
       firmenListe().forEach(function (a) { if (alleWoerter(a.such, w)) an.push({ p: namensRang(a.name, q) + Math.min(a.radar, 10) + Math.min(a.bestand / 10, 10), a: a }); });
       an.sort(function (a, b) { return b.p - a.p; }).slice(0, ra.length ? 3 : 6).forEach(function (o) {
         var a = o.a;
-        t.push({ gruppe: "Anmelder", ziel: hashMit(a.radar ? "schutzrechte" : "bestand", new URLSearchParams({ anmelder: a.name })), name: a.name, bild: '<span class="st-icon st-land">' + esc(a.land || "–") + "</span>",
+        t.push({ gruppe: "Anmelder", ziel: firmaLink(a.name), name: a.name, bild: '<span class="st-icon st-land">' + esc(a.land || "–") + "</span>",
           sub: [a.radar ? a.radar + " im Radar" : "", a.bestand ? a.bestand.toLocaleString("de-DE") + " im Bestand" : ""].filter(Boolean).join(", ") + (a.land ? " · " + landName(a.land) : "") });
       });
       ra.sort(function (a, b) { return b.p - a.p || String(b.e.veroeffentlicht).localeCompare(a.e.veroeffentlicht); }).slice(0, 12).forEach(function (o) { t.push(radarTreffer(o.e)); });

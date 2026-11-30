@@ -14,9 +14,13 @@ Die Seite ist statisch: Die Daten liegen als JSON im Ordner `data/`, Suche und F
 - `data/eintraege.json` – gepflegte Einträge, `data/news.json` – Meldungen, `data/berichte.json` – Berichte, `data/meta.json` – Stand und Abdeckung
 - `data/radar.json`, `feed.xml` – werden von `tools/build.py` erzeugt
 - `data/bestand.json` – Bestand: Patentanmeldungen, Patente und Gebrauchsmuster aus DE, EP, AT und CH sowie internationale Anmeldungen (WO) in den Klassen des Suchprofils, dazu alle Schutzrechte von Fachanmeldern (Firmen, die regelmäßig in diesen Klassen anmelden; Thema „Weitere Technik“ außerhalb der Klassen), jeweils solange die längstmögliche Laufzeit noch nicht abgelaufen ist (erzeugt von `tools/build.py --bestand <Datei>` aus dem automatischen Datenabruf). Anmelder und, falls abweichend, Inhaber laut Schrift; verschiedene amtliche Schreibweisen eines Anmelders sind zu Firmen gebündelt (`firmen`, `anmelder_firma`)
-- `data/zeichnungen/` – erste Zeichnung (PNG, verkleinert, Graustufen) und Anspruch 1 der Radar-Einträge aus den amtlichen Veröffentlichungen (EPA-Publikationsserver, DEPATISnet), mit Quellenangabe in `index.json` (erzeugt von `tools/build.py --zeichnungen <Ordner>`)
+- `data/zeichnungen/` – erste Zeichnung (PNG, verkleinert, Graustufen) und Anspruch 1 der Radar-Einträge aus den amtlichen Veröffentlichungen (EPA-Publikationsserver, DEPATISnet), mit Quellenangabe in `index.json` (erzeugt von `tools/build.py --zeichnungen <Ordner>`). Dazu die Länder der Radar-Einträge laut INPADOC-Rechtsstandsdaten des EPA (nationale oder regionale Phase internationaler Anmeldungen, nationale Einträge und Erlöschen nach der Erteilung europäischer Patente); `build.py` übernimmt sie als `laender` in `data/radar.json`. Der Abruf läuft wöchentlich und frischt die Länder alle vier Wochen auf
 - `tools/suchprofil.json` – Patentklassen und Stichwörter der Recherche
 - `tools/firmen.py` – bündelt Schreibweisen eines Anmelders (Rechtsform, Länderzusatz, Groß- und Kleinschreibung) zu einer Firma
+
+Alle Listen (Radar und Rubriken, Tabelle, Bestand, Fristen, News, Merkliste, Anmelder) lassen sich nach mehreren Feldern sortieren, jeweils auf- oder absteigend; Feld und Richtung stehen im Link (`sort`, `richtung=auf|ab`). Einträge ohne Wert im Sortierfeld stehen immer am Ende. Ältere Links mit den früheren Sortierwerten des Bestands bleiben gültig.
+
+Unter `#/anmelder/<Firma>` hat jede Firma eine eigene Seite: Ämter mit laufenden Schutzrechten (DE, EP, WO, AT, CH mit Zahl und Art), Länder der Radar-Einträge laut INPADOC, Themen, Anmeldejahre, Laufzeitenden, neueste Schutzrechte und Radar-Einträge. Die Rangliste filtert nach Herkunftsland (`land`) und Amt (`amt`).
 
 ## Aktualisieren
 
