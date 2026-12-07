@@ -1,5 +1,60 @@
 [
  {
+  "id": "woche-2026-50",
+  "art": "woche",
+  "titel": "Kalenderwoche 50/2026",
+  "zeitraum": {
+   "von": "2026-11-30",
+   "bis": "2026-12-07"
+  },
+  "erstellt": "2026-12-07",
+  "zusammenfassung": "27 neue Einträge, Schwerpunkt Solarbefestigung auf dem Dach (Dachhaken, Abdeckbleche, durchdringungsfreie Trägerfüße) und Absturzsicherung (Anschlagpfosten an Profilschienen, Seilspanner, Geländer an der Attika). Zehn europäische Erteilungen eröffnen neue Einspruchsfristen, die früheste endet am 11. August 2027; dazu kommen Neuheiten zu Flachdachabdichtung, Laubschutz an Rinnenabläufen und Gründächern.",
+  "kurz": "27 neue Einträge",
+  "kennzahlen": {
+   "neu": 27,
+   "erteilungen": 12,
+   "gebrauchsmuster": 1,
+   "fristen_laufend": 127
+  },
+  "themen": {
+   "solar": 9,
+   "sicherheit": 3,
+   "entwaesserung": 1,
+   "zubehoer": 5,
+   "gruendach": 2,
+   "deckung": 6,
+   "werkstoffe": 1
+  },
+  "arten": {
+   "Erteilung": 12,
+   "Gebrauchsmuster": 1,
+   "Offenlegung": 13,
+   "Internationale Anmeldung": 1
+  },
+  "top": [
+   "ep-4023959",
+   "de-202026105879",
+   "de-102025001849"
+  ],
+  "fristen": [
+   "ep-3666989",
+   "ep-4484769",
+   "ep-4382689",
+   "ep-4418532",
+   "ep-4488467",
+   "ep-4290027",
+   "ep-4010546",
+   "ep-3999785",
+   "ep-4524538",
+   "ep-4617446"
+  ],
+  "news": [],
+  "hinweise": [
+   "Zu neun bereits erfassten Dokumenten liegt noch kein verlässlicher Text vor; sie werden nachgetragen, sobald er verfügbar ist.",
+   "In dieser Woche wurden keine Patentnachrichten mit hinreichendem Bezug zu den Kernthemen gefunden."
+  ]
+ },
+ {
   "id": "woche-2026-49",
   "art": "woche",
   "titel": "Kalenderwoche 49/2026",
@@ -41,6 +96,124 @@
   "news": [],
   "hinweise": [
    "Zu zwölf bereits erfassten europäischen Dokumenten liegt noch keine Zusammenfassung vor; sie werden aufgenommen, sobald der Text verfügbar ist."
+  ]
+ },
+ {
+  "id": "monat-2026-11",
+  "art": "monat",
+  "titel": "November 2026",
+  "zeitraum": {
+   "von": "2026-11-01",
+   "bis": "2026-11-30"
+  },
+  "erstellt": "2026-12-07",
+  "zusammenfassung": "Im November kamen 42 Einträge hinzu: 21 Offenlegungen, 14 Erteilungen, 5 Gebrauchsmuster und 2 internationale Anmeldungen. Schwerpunkte waren Solarbefestigungen im Steildach, Dachfenster und Absturzsicherung; 46 Einspruchsfristen enden in den nächsten 90 Tagen.",
+  "kurz": "42 neue Einträge, 46 Fristen in 90 Tagen",
+  "kennzahlen": {
+   "neu": 42,
+   "erteilungen": 14,
+   "gebrauchsmuster": 5,
+   "fristen_laufend": 127
+  },
+  "themen": {
+   "solar": 16,
+   "sicherheit": 5,
+   "zubehoer": 10,
+   "werkstoffe": 2,
+   "entwaesserung": 3,
+   "gruendach": 2,
+   "deckung": 4
+  },
+  "arten": {
+   "Erteilung": 14,
+   "Offenlegung": 21,
+   "Gebrauchsmuster": 5,
+   "Internationale Anmeldung": 2
+  },
+  "top": [
+   "de-102021100385",
+   "de-102025116576",
+   "de-202026105923",
+   "de-102026110894",
+   "de-102025117224"
+  ],
+  "fristen": [
+   "ep-4545725",
+   "ep-4541981",
+   "ep-4511409",
+   "ep-4448891",
+   "ep-4383559",
+   "ep-4603651",
+   "ep-4499932",
+   "ep-3902958",
+   "ep-4523325",
+   "ep-4470370",
+   "ep-4411086",
+   "ep-4575120",
+   "de-102024112829",
+   "ep-4103289",
+   "ep-4519059",
+   "ep-4417759",
+   "ep-3911517",
+   "ep-4499942",
+   "ep-3933138",
+   "ep-4431838",
+   "ep-4413659",
+   "ep-4089024",
+   "de-102024139459",
+   "ep-4397820",
+   "ep-4275274",
+   "ep-4172222",
+   "ep-3310717",
+   "ep-4431837",
+   "ep-4499939",
+   "ep-4279683",
+   "ep-4661285",
+   "ep-4352318",
+   "de-102024116949",
+   "de-102022129609",
+   "ep-4211379",
+   "ep-4571008",
+   "ep-3829864",
+   "ep-4547916",
+   "ep-4624693",
+   "ep-4253684",
+   "ep-3921150",
+   "ep-3690347",
+   "de-102023205121",
+   "ep-4127350",
+   "ep-4584450",
+   "ep-4571009"
+  ],
+  "trends": "Im November war die Solarbefestigung auf dem Dach mit 16 von 42 neuen Einträgen das stärkste Thema, gefolgt von Dachzubehör und Dachsicherheit. Unter den hoch relevanten Schriften dominierten Dachhaken, Ersatzplatten und Montageschienen für das Steildach; 14 Erteilungen eröffneten Einspruchsfristen bis in den Sommer 2027.",
+  "anmelder": [
+   {
+    "name": "VKR Holding A/S",
+    "anzahl": 7
+   },
+   {
+    "name": "SL Rack GmbH",
+    "anzahl": 5
+   },
+   {
+    "name": "ACO Ahlmann SE & Co. KG",
+    "anzahl": 2
+   },
+   {
+    "name": "Bajgar, Armin",
+    "anzahl": 1
+   },
+   {
+    "name": "BayWa AG",
+    "anzahl": 1
+   }
+  ],
+  "news": [
+   "n-20261104-japan-hitzeschutz-dach",
+   "n-20261103-epa-fristverlaengerung-stoerung"
+  ],
+  "hinweise": [
+   "Der Oktober-Bericht umfasst die Erstbefüllung und damit auch ältere Veröffentlichungen aus dem Erfassungszeitraum."
   ]
  },
  {

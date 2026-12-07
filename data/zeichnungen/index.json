@@ -1,4 +1,12 @@
 {
+ "ch-722584": {
+  "dokument": "CH 722584 B1",
+  "abgerufen": "2026-12-07"
+ },
+ "ch-722771": {
+  "dokument": "CH 722771 A2",
+  "abgerufen": "2026-12-07"
+ },
  "de-102006022980": {
   "dokument": "DE 10 2006 022 980 B4",
   "abgerufen": "2026-11-18",
@@ -385,6 +393,36 @@
   "bild_dokument": "DE 10 2025 001 546 B3",
   "anspruch_1": {
    "text": "Trägersystem (1), wobei das Trägersystem (1) mindestens eine erste Photovoltaikeinheit (2) mit mindestens einer Photovoltaikmodulreihe (3, 3a, 3b, 3c, 3d, 3e, 3f) umfasst, wobei die Photovoltaikmodulreihe (3, 3a, 3b, 3c, 3d, 3e, 3f) mindestens ein, vorzugsweise zwei Photovoltaikmodule (4, 4a, 4b, 4c, 4d, 4e, 4f) umfasst, wobei das Trägersystem mindestens zwei Trägerelemente (5, 5a, 5b) umfasst, - wobei die Trägerelemente (5, 5a, 5b) beabstandet zueinander angeordnet sind, - wobei die Trägerelemente (5, 5a, 5b) jeweils mit einem Lagerelement (8a, 8b) zur Lagerung mindestens eines der Photovoltaikmodule (4, 4a, 4b, 4c, 4d, 4e, 4f) verbunden sind, - wobei das jeweilige Lagerelement (8a) des ersten Trägerelements (5, 5a) mindestens einen ersten Lagerabschnitt (13a) zur Lagerung mindestens des ersten Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) aufweist, - wobei das jeweilige Lagerelement (8b) des zweiten Trägerelements (5, 5b) mindestens einen ersten Lagerabschnitt (12a) zur Lagerung mindestens des ersten Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) und/oder einen zweiten Lagerabschnitt (12b) zur Lagerung mindestens des zweiten Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) und/oder eines weiteren Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) aufweist, - wobei das jeweilige Trägerelement (5, 5a, 5b) mit mindestens einem Bodenoberflächenabstützelement (9a, 9b) formschlüssig und/oder kraftschlüssig und/oder stoffschlüssig verbunden ist, - wobei das Bodenoberflächenabstützelement (9a, 9b) zumindest teilweise auf einer Bodenoberfläche (6) und/oder zumindest teilweise in einem Boden (7) angeordnet ist, - wobei das jeweilige Photovoltaikmodul (4, 4a, 4b, 4c, 4d, 4e, 4f) einen Endabschnitt (10) aufweist, der dem zweiten Trägerelement (5, 5b) zugeordnet ist, und einen Stützabschnitt (11) aufweist, der dem ersten Trägerelement (5, 5a) zugeordnet ist, - wobei der Endabschnitt (10) des Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) auf dem Lagerelement (8b), insbesondere auf dem ersten Lagerabschnitt (12a) und/oder dem zweiten Lagerabschnitt (12b) des Lagerelements (8b) des zweiten Trägerelements (5, 5b) aufliegt, - wobei der Stützabschnitt (11) des Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) auf dem Lagerelement (8a), insbesondere auf dem ersten Lagerabschnitt (13a) des Lagerelements (8a) des ersten Trägerelements (5, 5a) aufliegt, wobei der Stützabschnitt (11) unterhalb des Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) angeordnet ist, wobei das erste Lagerelement (8a) des ersten Trägerelements (5, 5a) an dem Stützabschnitt (11) angeordnet ist, wobei der Abstand X von einer Außenkante des Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) zum Stützabschnitt (11) ein Fünftel der Länge L des Photovoltaikmoduls (4, 4a, 4b, 4c, 4d, 4e, 4f) entspricht, dadurch gekennzeichnet , dass wobei die erste Photovoltaikmodulreihe (3, 3a, 3c, 3d) und die zweite Photovoltaikmodulreihe (3, 3b, 3e, 3f) miteinander mechanisch verbunden sind, wobei mindestens ein erstes Trägerelement (5, 5a) der ersten Photovoltaikmodulreihe (3, 3a, 3c, 3d) und ein erstes Trägerelement (5, 5a) der zweiten Photovoltaikmodulreihe (3, 3b, 3e, 3f) mit einem Verbindungselement (14), insbesondere mit einem Querträger miteinander verbunden sind, wobei zwischen dem jeweiligen Photovoltaikmodul (4, 4a, 4c, 4d) und dem als Verbindungselement (14) ausgebildeten Abstützelement ein Spalt (15), insbesondere ein Luftspalt vorgesehen ist, wobei das Verbindungselement (14) die Außenkante des ersten Photovoltaikmoduls (4, 4a, 4c, 4d) und die Außenkante des zweiten Photovoltaikmoduls (4, 4b, 4e, 4f) kontaktiert.",
+   "sprache": "de",
+   "quelle": "DPMA, DEPATISnet"
+  }
+ },
+ "de-102025001826": {
+  "dokument": "DE 10 2025 001 826 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/de-102025001826.png",
+  "b": 278,
+  "h": 400,
+  "quelle": "DPMA, DEPATISnet",
+  "figur": "erste Zeichnung (Vorschaubild)",
+  "bild_dokument": "DE 10 2025 001 826 A1",
+  "anspruch_1": {
+   "text": "Druckentlastungssystem für ein Gebäudedach 4 eines Gebäudes mit einer Druckentlastungsklappe 1, wobei die Druckentlastungsklappe 1 aus einem feststehenden Teil 2, einem beweglichen Teil 3 und einer Auslöseeinheit besteht, dadurch gekennzeichnet , dass, • die Druckentlastungsklappe 1 in eine Hutze 8 eingebaut ist, • eine Seite der Hutze 8 ein Formblech 9 bildet, das derart ausgebildet ist, dass es eine Druckwelle, die durch ein Druckereignis im Innern des Gebäudes entstanden ist, auf die Druckentlastungsklappe 1 umleiten kann, und • die Hutze 8 fest über einer Öffnung 10 im Gebäudedach 4 installiert ist.",
+   "sprache": "de",
+   "quelle": "DPMA, DEPATISnet"
+  }
+ },
+ "de-102025001849": {
+  "dokument": "DE 10 2025 001 849 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/de-102025001849.png",
+  "b": 272,
+  "h": 400,
+  "quelle": "DPMA, DEPATISnet",
+  "figur": "erste Zeichnung (Vorschaubild)",
+  "bild_dokument": "DE 10 2025 001 849 A1",
+  "anspruch_1": {
+   "text": "Haltevorrichtung (1) zur Montage von Solarmodulen auf Dächern, mit einem auf der Dachunterkonstruktion befestigbaren Träger (10) und einem an dem Träger befestigbaren Bügel (50), der sich als Ausleger über die Dachziegel (8) erstreckt und die Solarmodule von den Dachziegeln (8) beabstandet aufnimmt, wobei der Bügel (50) und der Träger (10) kammartig ineinandergreifen und deren jeweilige Position zueinander fixierbar ist, dadurch gekennzeichnet , dass der Bügel (50) dreiteilig ausgebildet ist und aus einem Arm (51), einem Halter (70) und einer Aufnahme (90) besteht, wobei der Arm (51) und der Halter (70) über ein Raster (63, 74) distanzvariabel miteinander verbunden sind und die Aufnahme (90) am freien Ende des Halters (70) lösbar befestigt ist, während die Verbindung zwischen dem Bügel (50) und dem Träger (10) entriegelbar und die Distanz des Bügels (50) gegenüber dem Träger (10) verstellbar ist ohne die Verbindung zu lösen, indem der Bügel (50) Mittel besitzt, die gegenüber dem Träger (10) eine vertikale und orthogonale Verstellung freigeben und eine Parallelverschiebung der kammartigen Verbindung erlaubt.",
    "sprache": "de",
    "quelle": "DPMA, DEPATISnet"
   }
@@ -1170,6 +1208,21 @@
    "quelle": "DPMA, DEPATISnet"
   }
  },
+ "de-202026105879": {
+  "dokument": "DE 20 2026 105 879 U1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/de-202026105879.png",
+  "b": 248,
+  "h": 400,
+  "quelle": "DPMA, DEPATISnet",
+  "figur": "erste Zeichnung (Vorschaubild)",
+  "bild_dokument": "DE 20 2026 105 879 U1",
+  "anspruch_1": {
+   "text": "Befestigungsvorrichtung (1) mit einem Halteteil (3) und einem Basisteil (6), wobei das Basiselementprofile (25) umfassende Basisteil (6) über eine Kopplungsvorrichtung (5) mit dem Halteteil (3) verbindbar ist, dadurch gekennzeichnet , dass die Kopplungsvorrichtung (5) eine Hakenplatte (7) mit zwei zueinander beabstandeten Haken (8) und zwei daran befestigte Klemmelemente (9) mit Klemmhaken (10), die parallel zu den Haken (8) der Hakenplatte (7) ausrichtbar sind, umfasst, das Halteteil (3) durch Schraubverbindungen (16) mit der Hakenplatte (7) sowie den Klemmelementen (9) verbunden und zueinander beabstandete Basiselementprofile (25) des Basisteils (6) zwischen den Haken (8) der Hakenplatte (7) und den Klemmhaken (10) der Klemmelemente (9) fixiert sind.",
+   "sprache": "de",
+   "quelle": "DPMA, DEPATISnet"
+  }
+ },
  "de-202026105923": {
   "dokument": "DE 20 2026 105 923 U1",
   "abgerufen": "2026-11-23",
@@ -1446,6 +1499,33 @@
    "stand": "2026-11-30",
    "dokumente": [
     "EP 3663478 B1"
+   ]
+  }
+ },
+ "ep-3666989": {
+  "dokument": "EP 3666989 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-3666989.png",
+  "b": 760,
+  "h": 894,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 3666989 B1",
+  "anspruch_1": {
+   "text": "Flachdachdämmsystem (10), umfassend eine witterungsbeständige Membran (14), die an einer Dämmplatte aus Mineralwolle befestigt ist, wobei: - die Dämmplatte (13) aus Mineralwolle i) eine Verblendung umfasst, die an ihrer oberen Hauptseite befestigt ist, wobei die Verblendung mindestens 80 % oder die gesamte Oberseite der Dämmplatte aus Mineralwolle bedeckt, und ii) einen Teil (15) eines Klettverschlusssystems umfasst, der an der Verblendung mittels eines Klebstoffes befestigt ist; - die witterungsbeständige Membran (14) den anderen Teil (14b) des Klettverschlusssystems umfasst, der, insbesondere mittels eines Klebstoffes, an ihrer unteren Hauptseite befestigt ist; und die witterungsbeständige Membran (14) an der Dämmplatte (13) aus Mineralwolle mittels des Klettverschlusssystems befestigt ist; wobei die Verblendung einen Vliesschleier (23) umfasst, umfassend einen Füllstoff, insbesondere einen Füllstoff, ausgewählt aus Calciumoxid, Calciumhydroxid, Aluminiumhydroxid, Ton, Talk, Magnesiumsilikat, hydratisiertem Magnesiumsilikat sowie Gemischen davon, der zumindest teilweise Hohlräume zwischen Fasern des Schleiers verschließt.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "DE",
+    "GB",
+    "IE"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 3666989 B1"
    ]
   }
  },
@@ -2087,6 +2167,91 @@
    ]
   }
  },
+ "ep-3999785": {
+  "dokument": "EP 3999785 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-3999785.png",
+  "b": 575,
+  "h": 900,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 3999785 B1",
+  "anspruch_1": {
+   "text": "Stützfuß (100) zum Sichern eines Rahmenelements (300) auf einer Stützoberfläche, umfassend: einen Basisabschnitt (105) mit einer Basisoberfläche (110b) zum Aufliegen auf der Stützoberfläche; einen zentralen Abschnitt (205), der mit dem Basisabschnitt (105) verbunden ist, und einen Kern (200), der ein erstes (210a) und ein zweites (210b) Ende, die einander gegenüberliegen, und eine Längsachse aufweist, die sich zwischen dem ersten (210a) und dem zweiten (210b) Ende erstreckt, und dazu konfiguriert ist, ein Rahmenelement (300) aufzunehmen, wobei der Kern (200) mindestens ein elastisch verformbares Element (220) umfasst, das sich von einem Fuß an dem ersten Ende (210a) zu einem freien distalen Ende in einer Richtung, die im Wesentlichen parallel zu der Längsachse ist, erstreckt und von einer Innenoberfläche (245) des zentralen Abschnitts (205) beabstandet ist, wodurch ein Spalt (255) ausgebildet wird, in den sich das mindestens eine elastisch verformbare Element (220) verformen kann, wobei das mindestens eine elastisch verformbare Element (220) dazu konfiguriert ist, sich in den Spalt (255) und weg von einer zugeordneten gegenüberliegenden Oberfläche durchzubiegen, wobei das mindestens eine elastisch verformbare Element (220) eine erste Oberfläche umfasst, die dazu konfiguriert ist, eine erste Kraft auf eine Außenoberfläche (310) des Rahmenelements (300) zu der zugeordneten gegenüberliegenden Oberfläche hin auszuüben, wenn das Rahmenelement (300) in den Kern (200) eingesetzt wird, und wobei das mindestens eine elastisch verformbare Element (220) dazu konfiguriert ist, das Rahmenelement (300) gegen die gegenüberliegende Oberfläche zu sichern, wenn das Rahmenelement (300) in den Kern (200) eingesetzt ist, dadurch gekennzeichnet, dass der Kern (200) ferner einen zentralen Pfosten (235) umfasst, der sich von dem ersten Ende (210a) zu dem zweiten Ende (210b) hin erstreckt und ein Sicherungsmittel aufweist, um das Rahmenelement (300) an dem Kern (200) zu sichern.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 3999785 B1"
+   ]
+  }
+ },
+ "ep-4010546": {
+  "dokument": "EP 4010546 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4010546.png",
+  "b": 760,
+  "h": 774,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4010546 B1",
+  "anspruch_1": {
+   "text": "Spannschlossvorrichtung zum Spannen einer Sicherheitsleine, wobei die Spannschlossvorrichtung Folgendes umfasst: einen Körper (207), der ein Paar gegenüberliegender Enden aufweist, wobei jedes Ende eine Gewindebohrung aufweist; ein Paar von Verbindern, wobei jeder Verbinder einen Gewindeschaft aufweist, der zur Aufnahme in der Gewindebohrung eines des Paars von gegenüberliegenden Enden des Körpers (207) eingerichtet ist; und einen Griff (211), der mit dem Körper (207) verbunden ist, wobei der Griff (211) zwischen einer eingezogenen Position und einer Betriebsposition bewegbar ist, wobei der Griff (211) in der Betriebsposition so eingerichtet ist, dass er die Drehung des Körpers (207) um eine Längsachse des Körpers (207) ermöglicht, und der Griff um 90 Grad nach außen vorsteht und als an dem Körper (207) des Spannschlosses befestigter Hebel wirkt, um zu ermöglichen, dass der Körper (207) des Spannschlosses um seine Längsachse gedreht werden kann, um entweder die Spannung in der Sicherheitsleine (2) zu erhöhen oder zu verringern, indem die Verbinder zusammengezogen oder auseinandergedrückt werden; und eine Sicherungsanordnung zum Sichern des Griffs (211) in der eingezogenen Position, sodass der Griff (211) nicht vorsteht oder nach außen in die Betriebsposition schwenkt, wobei der Griff (211) integral und schwenkbar an einem Ende des Körper (207) des Spannschlosses durch eine Schwenkverbindung (212) montiert ist, wobei der Körper (207) eine integrale Schwenkbefestigungshalterung für den Griff (211) umfasst, wobei ein Ende des Griffs (211) über die Schwenkverbindung (212) mit der Schwenkbefestigungshalterung verbunden ist und der Griff (211) um 90 Grad zwischen der eingezogenen Position und der Betriebsposition bewegbar ist, --> dadurch gekennzeichnet, dass der Griff durch den Kontakt zwischen der Schwenkbefestigungshalterung des Körpers und dem Griff (211) in der Betriebsposition auf eine Drehung über die Betriebsposition hinaus, d. h. weiter weg von der eingezogenen Position, beschränkt ist, und ein Durchmesser eines ersten des Paars von Verbindern kleiner ist als ein Durchmesser eines zweiten des Paars von Verbindern, wobei der Gewindeschaft (208b) des zweiten des Paars von Verbindern eine längliche axiale Bohrung aufweist, die zur Aufnahme des Gewindeschafts (208a) des ersten des Paars von Verbindern innerhalb der länglichen axialen Bohrung eingerichtet ist.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4023959": {
+  "dokument": "EP 4023959 B2",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4023959.png",
+  "b": 643,
+  "h": 900,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4023959 B2",
+  "anspruch_1": {
+   "text": "System mit einer Dacheindeckung und einer Abdeckvorrichtung (10) zum Abdecken eines Befestigungsbereichs (12) eines Dachs (14), wobei die Dacheindeckung im Befestigungsbereich (12) aufgedeckt ist, und einem Dachhaken (22) zur Befestigung eines Solarpanels oder eines Photovoltaikmoduls, wobei die Abdeckvorrichtung (10) aufweist: eine Metallplatte (28) mit einer Aussparung (30) für den Dachhaken (22), mit einem verformbaren Anpassbereich (38), wobei es sich bei dem Anpassbereich (38) um einen im montierten Zustand unteren Bereich der Metallplatte (28) handelt, und mit einem Abdeckbereich (40), wobei der Abdeckbereich (40) Riffelungen (42) aufweist, die wellenförmige, sägezahnförmige, rechteckförmige und/oder trapezförmige Muster umfassen und auf der Ober- und Unterseite der Metallplatte (28) vorgesehen sind, und eine die Aussparung (30) umschließende Gummimanschette (32).",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "DE",
+    "ES",
+    "IE",
+    "LT"
+   ],
+   "erloschen": [
+    "CY",
+    "CZ",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "MC",
+    "NO",
+    "PL",
+    "RO",
+    "RS",
+    "SK",
+    "SM",
+    "TR"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4023959 B2"
+   ]
+  }
+ },
  "ep-4033174": {
   "dokument": "EP 4033174 B1",
   "abgerufen": "2026-11-18",
@@ -2718,6 +2883,32 @@
    "quelle": "EPA, Europäischer Publikationsserver"
   }
  },
+ "ep-4290027": {
+  "dokument": "EP 4290027 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4290027.png",
+  "b": 626,
+  "h": 900,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4290027 B1",
+  "anspruch_1": {
+   "text": "Verfahren zum Ausbilden einer Dämmplatten-Baueinheit und zum Installieren der Dämmplatten-Baueinheit auf einem Dach, das Folgendes umfasst: (a) das Bereitstellen einer ersten Rolle von Kaschiermaterial, wobei das Kaschiermaterial der ersten Rolle gewebt ist und sowohl in Maschinenrichtung als auch in Querrichtung eine Zugfestigkeit von mehr als 356 N/76 mm (80 lbf/3 in) und ein Gewicht von 20 bis 200 g/m 2 aufweist; (b) das Bereitstellen einer zweiten Rolle von Kaschiermaterial, wobei das Kaschiermaterial der zweiten Rolle gewebt ist und sowohl in Maschinenrichtung als auch in Querrichtung eine Zugfestigkeit von mehr als 356 N/76 mm (80 lbf/3 in) und ein Gewicht von 20 bis 200 g/m 2 aufweist; (c) das Einbringen eines Hartschaums zwischen das Kaschiermaterial der ersten Rolle und das Kaschiermaterial der zweiten Rolle, um eine Dämmplatten-Baueinheit auszubilden, die, wenn sie auf eine Dachkonstruktion aufgeklebt oder mechanisch darauf befestigt wird, ermöglicht, dass die Dachkonstruktion die Hagelwiderstandsklasse für extremen Hagel gemäß FM 4470 (Klasse 1) erreicht; und (d) das Aufkleben oder mechanische Befestigen der Dämmplatten-Baueinheit auf der Dachkonstruktion, so dass die Dachkonstruktion die Hagelwiderstandsklasse für extremen Hagel gemäß FM 4470 (Klasse 1)erreicht.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "DE",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4290027 B1"
+   ]
+  }
+ },
  "ep-4295481": {
   "dokument": "EP 4295481 B1",
   "abgerufen": "2026-11-30",
@@ -2951,6 +3142,32 @@
    "quelle": "EPA, Europäischer Publikationsserver"
   }
  },
+ "ep-4382689": {
+  "dokument": "EP 4382689 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4382689.png",
+  "b": 760,
+  "h": 664,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4382689 B1",
+  "anspruch_1": {
+   "text": "Verfahren zum Behandeln einer Außenfläche eines Dachs (2), wie etwa der Außenfläche einer Dachabdeckung, zur Verbesserung des Brandverhaltens, wobei das Verfahren die folgenden Schritte umfasst: aufbringen einer flexiblen Faserbarriere (3) und einer fließfähigen, beispielsweise in flüssiger Form vorliegenden, flammhemmenden Zusammensetzung auf die Außenfläche des Dachs (2), wie etwa auf die Außenfläche einer Dachabdeckung, wobei die Barriere (3) eine flexible Schicht aus Fasermaterial (22) umfasst, sodass die flexible Schicht aus Fasermaterial (22) mit der flammhemmenden Zusammensetzung imprägniert wird; Verwenden einer Abziehlatte (70) zum Verteilen der flammhemmenden Zusammensetzung; und aushärtenlassen und/oder Trocknenlassen der Zusammensetzung, wobei das Verfahren das Verwenden eines Applikatorwagens (1) zum Aufbringen der flexiblen Faserbarriere (3) und der flammhemmenden Zusammensetzung umfasst, wobei der Applikatorwagen Folgendes umfasst: (a) einen mit Rädern versehenen Rahmen (10), (b) einen Halter (20) an dem Rahmen (10), wobei der Halter (20) zum Halten einer Rolle (21) des flexiblen Fasermaterials (22) dient, (c) eine Abgabevorrichtung an dem Rahmen (10), wobei die Abgabevorrichtung zum Abgeben des flexiblen Fasermaterials (22) von der Rolle (21) auf die Außenfläche des Dachs (2) dient, (d) einen Abgabekopf (30) zum Abgeben der flammhemmenden Zusammensetzung und (e) eine Abziehlatte (70) zum Verteilen der flammhemmenden Zusammensetzung.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "DE",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4382689 B1"
+   ]
+  }
+ },
  "ep-4383559": {
   "dokument": "EP 4383559 B1",
   "abgerufen": "2026-11-18",
@@ -3131,6 +3348,31 @@
    "stand": "2026-11-30",
    "dokumente": [
     "EP 4417759 B1"
+   ]
+  }
+ },
+ "ep-4418532": {
+  "dokument": "EP 4418532 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4418532.png",
+  "b": 760,
+  "h": 788,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4418532 B1",
+  "anspruch_1": {
+   "text": "Aufsteller (1) zur Aufstellung von wenigstens einem Solarmodul (100) auf einem Untergrund, wobei der Aufsteller (1) die folgenden Merkmale umfasst: 1 einen auf einem Untergrund aufstellbaren Aufstellkörper (2), umfassend 1.1.1 einen ersten Befestigungsabschnitt (8) und 1.1.2 einen zweiten Befestigungsabschnitt (9); wobei 1.1.3 der erste Befestigungsabschnitt (8) zur Anordnung einer ersten Kante (101) eines Solarmoduls (100) und 1.1.4 der zweite Befestigungsabschnitt (9) zur Anordnung einer zweiten Kante (102), der ersten Kante (101) gegenüberliegenden Kante des Solarmoduls (100) ausgebildet ist; 1.2 erste Befestigungsmittel (10), durch die die erste Kante (101) des Solarmoduls (100) am ersten Befestigungsabschnitt (8) befestigbar ist; und 1.3 zweite Befestigungsmittel (12), durch die die zweite Kante (102) des Solarmoduls (100) am zweiten Befestigungsabschnitt (9) befestigbar ist; 1.4 wobei die zweiten Befestigungsmittel (12) in eine erste Position und in eine zweite Position schwenkbar sind; und wobei 1.5 die zweite Kante (102) des Solarmoduls (100) durch die zweiten Befestigungsmittel (12) nicht am zweiten Befestigungsabschnitt (9) befestigbar ist, wenn die zweiten Befestigungsmittel (12) in die erste Position geschwenkt sind; und wobei 1.6 die zweite Kante (102) des Solarmoduls (100) durch die zweiten Befestigungsmittel am zweiten Befestigungsabschnitt (9) befestigbar ist, wenn die zweiten Befestigungsmittel (12) in die zweite Position geschwenkt sind; --> dadurch gekennzeichnet, dass 1.7 die zweiten Befestigungsmittel in Form wenigstens eines Schwenkverschlusses (12) vorliegen.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4418532 B1"
    ]
   }
  },
@@ -3350,6 +3592,56 @@
    "stand": "2026-11-30",
    "dokumente": [
     "EP 4483020 B1"
+   ]
+  }
+ },
+ "ep-4484769": {
+  "dokument": "EP 4484769 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4484769.png",
+  "b": 548,
+  "h": 900,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4484769 B1",
+  "anspruch_1": {
+   "text": "Dämmstoffanker (1) zum Einschrauben in einen Dämmstoff (7) zum Befestigen eines Anbauteils an dem Dämmstoff (7), wobei der Dämmstoffanker (1) einen Hohlschaft (2) zum Einschrauben einer Schraube, ein Dämmstoffgewinde (8) , das außen an einer Umfangswand (15) des Hohlschafts (2) zum Einschneiden in den Dämmstoff (7) angeordnet ist, und dass der Hohlschaft (2) eine Spitze (3) an seinem vorderen Ende aufweist, die insbesondere derart ausgestaltet ist, dass der Dämmstoffanker (1) ohne Vorbohren in den Dämmstoff (7) einschraubbar ist, wobei der Hohlschaft (2) in der Umfangswand (15) mehrere in einer Längsrichtung des Hohlschafts (2) zueinander versetzte Fenster (16, 17, 18) für einen Austritt einer in den Hohlschaft (2) einbringbaren aushärtenden Masse (19) aufweist, wobei mindestens eines der Fenster (16, 17, 18) unmittelbar an eine Gewindeflanke (13, 14) des Dämmstoffgewindes (8) an einem Übergang von dem Dämmstoffgewinde (8) zur Umfangswand (15) des Hohlschafts (2) angrenzt, dadurch gekennzeichnet, dass der Dämmstoffanker (1) die Fenster (16, 17, 18) ausschließlich in einer vorderen Hälfte einer Länge des Hohlschafts (2) aufweist.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4484769 B1"
+   ]
+  }
+ },
+ "ep-4488467": {
+  "dokument": "EP 4488467 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4488467.png",
+  "b": 691,
+  "h": 900,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4488467 B1",
+  "anspruch_1": {
+   "text": "Trägereinheit (100) zum Montieren einer Struktur an einer nach oben gerichteten Oberfläche, umfassend: - ein Basiselement (2), umfassend eine Basisplatte (22), die eine erste Oberfläche (4), die nach unten in Richtung einer Trägeroberfläche gerichtet ist, und eine zweite Oberfläche (24), die mindestens teilweise nach oben gerichtet ist, aufweist, wobei das Basiselement (2) entweder ein Befestigungselement (18) umfasst oder an diesem fixiert/befestigt ist, - eine Schicht (6) aus einem thermoplastischen Material, die eine erste Oberfläche (8) und eine gegenüberliegende zweite Oberfläche (10) aufweist, und wobei mindestens eine Oberfläche (8, 10) der Schicht (6) aus thermoplastischem Material mit mindestens einer Oberfläche (4, 24) des Basiselements (2) in Kontakt steht, wobei die Trägereinheit (100) ferner ein elektrisches Heizelement (12) umfasst, wobei das elektrische Heizelement (12) an und in Kontakt mit der ersten (8) oder zweiten (10) Oberfläche der Schicht (6) aus thermoplastischem Material angeordnet ist und konfiguriert ist, um das thermoplastische Material zu schmelzen.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4488467 B1"
    ]
   }
  },
@@ -3648,6 +3940,31 @@
    "text": "Modulträger für Photovoltaikmodule, mit stangenförmigen Verbindungsprofilen (2; 4), dadurch gekennzeichnet, dass der Modulträger Basisplatten (3) umfasst, auf denen Stützen (5; 6) zum Tragen der Photovoltaikmodule (10) befestigt sind, und die Basisplatten (3) mittels den stangenförmigen Verbindungsprofilen (4) untereinander verbindbar sind, die Basisplatten (3) jeweils eine Längsverbinder-Aufnahme (3.1) aufweisen, in die eines der Verbindungsprofile (4) in einer durch die Längsverbinder-Aufnahme vorgegebenen ersten Steckrichtung (Ry) steckbar ist, die Längsverbinder-Aufnahme (3.1) eine Ausbuchtung (3.2) aufweist, die quer zur ersten Steckrichtung (Ry) angeordnet ist, und --> ein Abschnitt (4.1) des in der Längsverbinder-Aufnahme (3.1) steckenden Verbindungsprofils (4) aufgrund einer plastischen Verformung in die Ausbuchtung (3.2) ragt und mit dieser einen Formschluss bildet.",
    "sprache": "de",
    "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4524538": {
+  "dokument": "EP 4524538 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4524538.png",
+  "b": 567,
+  "h": 900,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4524538 B1",
+  "anspruch_1": {
+   "text": "Verfahren zum Detektieren eines Lecks in einem Dach (100), wobei das Dach ein im Wesentlichen horizontales Dachträgerdeck (1) mit einer auf die obere Oberfläche aufgebrachten wasserundurchlässigen Membran (4) umfasst, wobei das Verfahren umfasst: Bereitstellen einer Leiteranordnung (9) zur Anordnung auf dem Dach (100) oberhalb der Membran (4); Bewegen der Leiteranordnung (9) über das Dach (100) zu verschiedenen Stellen darauf; Bereitstellen einer Rückleiteranordnung (8) zur elektrischen Verbindung mit dem Trägerdeck; wobei zumindest eine Komponente des Trägerdecks leitfähig ist; gekennzeichnet durch die Schritte: Verwenden eines Signalgenerators (10, 15), um ein Wechselstromsignal in die leitfähige Komponente (8) des Trägerdecks einzuspeisen, sodass sich das Wechselstromsignal durch einen geerdeten Wasserpfad zur Unterseite der Membran (4) in einem Feuchtigkeitsbereich ausbreitet und durch kapazitive Kopplung an die Leiteranordnung (9) übertragen wird; Detektieren von Kapazitätsänderungen zwischen einem durch die Leiteranordnung (9) definierten ersten Leiter und der leitfähigen Komponente (8) des Trägerdecks, die durch das Vorhandensein der Feuchtigkeit verursacht werden; und Bereitstellen einer Ausgangsanzeige für das Vorhandensein von Feuchtigkeit, die das Leck anzeigt, als Reaktion auf die Kapazitätsänderungen.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4524538 B1"
+   ]
   }
  },
  "ep-4541981": {
@@ -4095,6 +4412,31 @@
    "dokumente": [
     "EP 4609503 B1",
     "WO 2024/089517 A1"
+   ]
+  }
+ },
+ "ep-4617446": {
+  "dokument": "EP 4617446 B1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4617446.png",
+  "b": 745,
+  "h": 900,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "erste Zeichnung",
+  "bild_dokument": "EP 4617446 B1",
+  "anspruch_1": {
+   "text": "Modulares Gründachsystem mit Tauwassersammlung, wobei das Dachsystem separate Module umfasst, wobei jedes Modul Folgendes umfasst: eine wasserdichte obere Schicht (1) umfassend eine Vielzahl von Durchgangslöchern (8), eine Zwischenabsorptionsschicht (2), die sich an der Unterseite der wasserdichten oberen Schicht (1) befindet; und eine untere wasserdichte Schicht (3), die sich an der Unterseite der Zwischenabsorptionsschicht (2) befindet, dadurch gekennzeichnet, dass jedes Modul eine Form aufweist, die Täler und Kämme umfasst, um überschüssiges Wasser durch die Neigung entlang der Täler abzuleiten, und dass das während der Verwendung auf der wasserdichten oberen Schicht (1) abgeschiedene Tauwasser durch die Löcher (8) der oberen Schicht (1) zur Zwischenabsorptionsschicht (2) hin gefiltert wird, wobei das Wasser in der zweiten Absorptionsschicht (2) zwischen der wasserdichten oberen Schicht (1) und der wasserdichten unteren Schicht (3) zurückgehalten wird; und wobei die Zwischenabsorptionsschicht (2) dazu konfiguriert ist, als Anzuchtsubstrat für die Begrünung zu dienen.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  },
+  "laender": {
+   "national": [
+    "CH",
+    "GB"
+   ],
+   "stand": "2026-12-07",
+   "dokumente": [
+    "EP 4617446 B1"
    ]
   }
  },
@@ -6104,6 +6446,123 @@
    "quelle": "EPA, Europäischer Publikationsserver"
   }
  },
+ "ep-4842795": {
+  "dokument": "EP 4842795 A1",
+  "abgerufen": "2026-12-07"
+ },
+ "ep-4843139": {
+  "dokument": "EP 4843139 A1",
+  "abgerufen": "2026-12-07"
+ },
+ "ep-4844154": {
+  "dokument": "EP 4844154 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4844154.png",
+  "b": 760,
+  "h": 414,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "Abbildung der Zusammenfassung",
+  "bild_dokument": "EP 4844154 A1",
+  "anspruch_1": {
+   "text": "Bausatz für einen Brüstungsaufbau (1) an einem Gebäude (2), wobei der Bausatz zumindest Folgendes umfasst: - zumindest ein Brüstungselement (3a, 3b) in Form einer zementgebundenen Platte, wobei das Brüstungselement (3a, 3b) eine Ausnehmung (5) an einer dem Gebäude (2) zugewandten Vorderseite (3') des Brüstungselements (3a, 3b) zur zumindest teilweisen Aufnahme zumindest eines Stehers (4) aufweist, - zumindest einen Steher (4) zur Anbindung des Brüstungselements (3a, 3b) an einem Unterbau (2a) eines Gebäudes (2), wobei der Steher (4) einen rechteckigen Profilquerschnitt aufweist, - zumindest eine von dem rechteckigen Profilquerschnitt des Stehers (4) abstehende Verbreiterung (4a1, 4a2) zur Verschraubung mit dem Brüstungselement (3a, 3b), dadurch gekennzeichnet, dass der Bausatz weiters - zumindest eine metallische Abdeckung (6) zur Abdeckung der Oberkante des Brüstungselements aufweist, wobei die Abdeckung (6) hierzu ein L-Profil aufweist, wobei sich ein Schenkel (6a) des L-Profil horizontal über die Oberkante erstreckt, und der andere Schenkel (6b) sich abwärts entlang des Brüstungselements (3a, 3b) erstreckt, wobei der Steher (4) an seinem unteren Ende (4') zumindest eine Öffnung (4b) zur Aufnahme einer Schraube (7) aufweist, mit der der Steher (4) an den Unterbau (2a) des Gebäudes (2) befestigbar ist, und wobei das Brüstungselement (3a, 3b) an hierzu korrespondierender Stelle eine Bohrung (8) aufweist, über die die Schraube (7) ausgehend von einer von dem Gebäude (2) abgewandten Rückseite (3\") des Brüstungselements (3a, 3b) in die korrespondierende Öffnung (4b) eines in dem Brüstungselement (3a, 3b) aufgenommenen Stehers (4) zur Verschraubung mit dem Unterbau (2a) eingesetzt werden kann.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4845023": {
+  "dokument": "EP 4845023 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4845023.png",
+  "b": 760,
+  "h": 776,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "Abbildung der Zusammenfassung",
+  "bild_dokument": "EP 4845023 A1",
+  "anspruch_1": {
+   "text": "A mounting system for a solar panel, the mounting system comprising: a base configured to be coupled to a support structure; a solar panel interface configured to be coupled to the solar panel; a bracket including a first portion coupled to the base and a second portion coupled to the solar panel interface, wherein a gap is defined between the first portion and the second portion of the bracket; and a fastener configured to extend at least partially across the gap to facilitate at least partially securing a roofing component within the gap.",
+   "sprache": "en",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4845024": {
+  "dokument": "EP 4845024 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4845024.png",
+  "b": 760,
+  "h": 569,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "Abbildung der Zusammenfassung",
+  "bild_dokument": "EP 4845024 A1",
+  "anspruch_1": {
+   "text": "A solar panel interlock assembly comprising: a main body including: a wall; a first engagement feature extending away from the wall and configured to engage with a first solar panel; and a second engagement feature extending away from the wall and configured to engage with a second solar panel; and a bonding strip supported by the main body, the bonding strip configured to electrically couple with the first solar panel and the second solar panel to electrically couple the first solar panel with the second solar panel, wherein the solar panel interlock assembly is configured to mechanically and electrically couple with the first solar panel and the second solar panel without use of an external tool.",
+   "sprache": "en",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4846006": {
+  "dokument": "EP 4846006 A1",
+  "abgerufen": "2026-12-07"
+ },
+ "ep-4847438": {
+  "dokument": "EP 4847438 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4847438.png",
+  "b": 760,
+  "h": 849,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "Abbildung der Zusammenfassung",
+  "bild_dokument": "EP 4847438 A1",
+  "anspruch_1": {
+   "text": "Vorrichtung (1) zum Greifen von elastischen Bahnen, welche ein mit mindestens einem Befestigungsmittel (10) versehenes Greifteil (11) umfasst, welches ein Aufnahmeprofil (110) für eine Bahn und ein Klemmprofil (111) zum Einklemmen der Bahn an dem Aufnahmeprofil (110) aufweist, wobei das Klemmprofil (111) und das Aufnahmeprofil (110) derart gelenkig miteinander verbunden sind, dass das Klemmprofil (111) und das Aufnahmeprofil (110) gegeneinander bewegt werden können, um eine auf dem Aufnahmeprofil (110) aufgenommene Bahn greifen zu können, dadurch gekennzeichnet, dass das Klemmprofil (111) an seiner Wirkseite (111.1) ein Klemmteil (1110) umfasst, welches mit dem Aufnahmeprofil (110) in gegeneinander bewegter Klemmposition des Klemmprofils (111) und des Aufnahmeprofils (110) in Wirkkontakt steht, und das Befestigungsmittel (10) an der der Wirkseite (111.1) gegenüberliegenden Befestigungsseite (111.2) des Klemmteils (1110) angeordnet oder ausgebildet ist, wobei das Klemmteil zwischen Wirkseite (111.1) und Befestigungsseite (111.2) gelenkig mit dem Aufnahmeprofil (110) verbunden ist.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4847712": {
+  "dokument": "EP 4847712 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4847712.png",
+  "b": 760,
+  "h": 368,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "Abbildung der Zusammenfassung",
+  "bild_dokument": "EP 4847712 A1",
+  "anspruch_1": {
+   "text": "Befestigungselement (1) eines Befestigungssystems für ein Geländer an einer Attika oder Mauerkrone, welches Befestigungselement (1) einen ersten Schenkel (2) aufweist, welcher zur Auflage an der oberen Fläche der Attika oder Mauerkrone bestimmt ist und einen zweiten Schenkel (3) aufweist, welcher vom ersten Schenkel (2) abragt, wobei der erste Schenkel (2) gegenüberliegend zu einer unteren Basis (12), mit welcher er bestimmungsgemäß auf der oberen Fläche der Attika oder Mauerkrone aufliegt, einen Auflagebereich (7) für ein Abdeckelement (19) aufweist, wobei der Auflagebereich (7) um einen Winkel von zumindest 2 Grad gegenüber der Basis (12) geneigt vorliegt, dadurch gekennzeichnet, dass das Befestigungselement (1) einen Basiswinkel (102) umfasst, welcher die Basis (12) des ersten Schenkels (2) und den zweiten Schenkel (3) bildet und ein Formteil (101) umfasst, welches an der Basis (12) befestigt ist und welches den Auflagebereich (7) und beidseits vom Auflagebereich (7) in Richtung der Basis (12) verlaufende Seitenwände (4) aufweist.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4847713": {
+  "dokument": "EP 4847713 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4847713.png",
+  "b": 760,
+  "h": 370,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "Abbildung der Zusammenfassung",
+  "bild_dokument": "EP 4847713 A1",
+  "anspruch_1": {
+   "text": "Bitumen-Oberbahn (1) zum flammenlosen Flächenverschweissen auf einen bituminösen Untergrund (2) mittels flammenloser Wärmequelle, wobei die Bitumen-Oberbahn (1) eine untere (1a) und eine obere (1b) Bitumenschicht umfasst, wobei zwischen der unteren (1a) und oberen (1b) Bitumenschicht mindestens ein Vlies (3) angeordnet ist, dadurch gekennzeichnet, dass die untere Bitumenschicht (1a) der Bitumen-Oberbahn (1) i) 40 bis 70 Gew.-%, bevorzugt 45-69 Gew.-%, insbesondere 50 bis 68 Gew.-%, Bitumen, ii) 2 bis 15 Gew.-%, bevorzugt 3 bis 12 Gew.-%, insbesondere 4 bis 10 Gew.-%, mindestens ein von Bitumen unterschiedliches organisches Polymer, iii) 10 bis 37 Gew.-%, bevorzugt 12 bis 34 Gew.-%, insbesondere 15 bis 30 Gew.-%, mindestens ein Füllstoff, iv) 2 bis 10 Gew.-%, bevorzugt 3 bis 9 Gew.-%, insbesondere 3 bis 8 Gew.-%, mindestens ein Harz, und v) 0 bis 15 Gew.-% bevorzugt 0 bis 10 Gew.-%, insbesondere 0 bis 8 Gew.-%, mindestens eine weitere Komponente umfasst, wobei die Summe der Komponenten i) bis v) 100 Gew.-% ergibt, und - die Zusammensetzung der oberen (1b) und unteren (1a) Bitumenschicht gleich oder verschieden ist.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
+ "ep-4848578": {
+  "dokument": "EP 4848578 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/ep-4848578.png",
+  "b": 760,
+  "h": 503,
+  "quelle": "EPA, Europäischer Publikationsserver",
+  "figur": "Abbildung der Zusammenfassung",
+  "bild_dokument": "EP 4848578 A1",
+  "anspruch_1": {
+   "text": "Adapterelement (1) zur Montage eines Solarelements (2) an einer Aufstellfläche (3), insbesondere an einer Dachfläche (3a), aufweisend: eine Unterseite (4) zur Verbindung mit der Aufstellfläche (3), welche eine Verbindungsschicht (5) zur stoffschlüssigen Verbindung mit der Aufstellfläche (3) aufweist; und eine Oberseite (6) zur Verbindung mit dem Solarelement (2) oder einer Halterung (10) für das Solarelement (2), welche ein Rückhalteelement (7) mit eine Aufnahmeöffnung (8) aufweist, durch welche ein Verbindungselement (9) des Solarelements (2) oder der Halterung (10) für das Solarelement (2) in das Rückhalteelement (7) aufnehmbar ist, dadurch gekennzeichnet, dass die Aufnahmeöffnung (8) durch zumindest ein Rückhalteteil, insbesondere eine Rückhalteklammer (12), des Rückhalteelements (7) begrenzt ist und das Rückhalteelement (7) dazu eingerichtet ist, in einem verbundenen Zustand mit dem Verbindungselement (9) ein Lösen des Verbindungselements (9) durch die Aufnahmeöffnung (8) in zumindest eine vertikale Richtung (V) zu blockieren und eine Bewegung des Verbindungselements (9) in zumindest eine horizontale Richtung (H1, H2) innerhalb des Rückhalteelements (7) zu ermöglichen.",
+   "sprache": "de",
+   "quelle": "EPA, Europäischer Publikationsserver"
+  }
+ },
  "wo-2026095857": {
   "dokument": "WO 2026/095857 A1",
   "abgerufen": "2026-11-18",
@@ -6309,5 +6768,15 @@
   "quelle": "DPMA, DEPATISnet",
   "figur": "erste Zeichnung (Vorschaubild)",
   "bild_dokument": "WO 2026/229454 A1"
+ },
+ "wo-2026232222": {
+  "dokument": "WO 2026/232222 A1",
+  "abgerufen": "2026-12-07",
+  "datei": "data/zeichnungen/wo-2026232222.png",
+  "b": 325,
+  "h": 400,
+  "quelle": "DPMA, DEPATISnet",
+  "figur": "erste Zeichnung (Vorschaubild)",
+  "bild_dokument": "WO 2026/232222 A1"
  }
 }

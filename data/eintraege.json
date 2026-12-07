@@ -262,6 +262,11 @@
     "nummer": "DE 10 2025 117 356 A1",
     "art": "Offenlegung",
     "datum": "2026-11-12"
+   },
+   {
+    "nummer": "WO 2026/233610 A1",
+    "art": "Internationale Anmeldung",
+    "datum": "2026-11-12"
    }
   ],
   "anmelder": [
@@ -6953,7 +6958,13 @@
   ],
   "aufgenommen": "2026-10-30",
   "quelle": "DEPATISnet",
-  "familie": []
+  "familie": [
+   {
+    "nummer": "WO 2026/233514 A1",
+    "art": "Internationale Anmeldung",
+    "datum": "2026-11-12"
+   }
+  ]
  },
  {
   "id": "ep-4756312",
@@ -11561,7 +11572,13 @@
   "bezug": "Betrifft Dachfenster und ihren Einbau im geneigten Dach.",
   "amt": "EP",
   "nummer": "EP 3000948 B1",
-  "familie": [],
+  "familie": [
+   {
+    "nummer": "EP 4847731 A2",
+    "art": "Offenlegung",
+    "datum": "2026-12-02"
+   }
+  ],
   "anmelder": [
    "VKR Holding A/S"
   ],
@@ -11627,6 +11644,973 @@
    "E04G21/3238"
   ],
   "aufgenommen": "2026-11-30",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4023959",
+  "titel": "Abdeckblech mit Gummimanschette für Dachhaken von Solaranlagen",
+  "titel_original": "ABDECKVORRICHTUNG",
+  "was_neu": "Statt einen Dachziegel für den Dachhaken aufwendig zu bearbeiten, wird der Befestigungsbereich mit einer Metallplatte abgedeckt, die eine Aussparung für den Dachhaken samt umschließender Gummimanschette hat. Der untere Rand der Platte lässt sich an die darunterliegende Eindeckung anformen, die Abdeckfläche ist beidseitig geriffelt. So soll die Durchführung dicht bleiben und Ziegelbruch durch aufliegende Dachhaken vermieden werden. Die Schrift ist die nach einem Einspruch geänderte Fassung des Patents.",
+  "bezug": "Betrifft Ersatz- und Abdeckplatten für Solar-Dachhaken im Steildach.",
+  "amt": "EP",
+  "nummer": "EP 4023959 B2",
+  "familie": [],
+  "anmelder": [
+   "SL Rack GmbH"
+  ],
+  "anmelder_original": [
+   "SL RACK GMBH"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-11-11",
+  "angemeldet": "2021-12-20",
+  "prioritaet": "2021-01-05",
+  "anmeldenummer": "21216131",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 80,
+  "klassen": [
+   "E04D13/1473",
+   "E04D13/1476",
+   "F24S25/613",
+   "H02S20/23",
+   "H02S30/00"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4010546",
+  "titel": "Spannschloss mit einklappbarem Hebel für Sicherungsseile",
+  "titel_original": "TURNBUCKLE DEVICE",
+  "was_neu": "Das Spannschloss dient zum Nachspannen horizontaler Sicherungsseile, an denen sich Personen bei Arbeiten in der Höhe einhängen. Zwei Gewindeanschlüsse mit Ösen werden durch Drehen eines Mittelkörpers zusammengezogen; dafür ist ein Hebel im Körper eingeklappt verstaut und wird zum Spannen herausgeschwenkt. Damit entfällt separates Werkzeug, das vergessen werden könnte, und eine ineinandergreifende Gewindeführung hält das Bauteil kurz und leicht.",
+  "bezug": "Betrifft Seilsicherungssysteme zur Absturzsicherung.",
+  "amt": "EP",
+  "nummer": "EP 4010546 B1",
+  "familie": [],
+  "anmelder": [
+   "MSA Technology LLC"
+  ],
+  "anmelder_original": [
+   "MSA TECHNOLOGY LLC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2020-08-05",
+  "prioritaet": "2019-08-07",
+  "anmeldenummer": "20763985",
+  "thema": "sicherheit",
+  "relevanz": "hoch",
+  "punkte": 62,
+  "klassen": [
+   "A62B35/0043",
+   "E04G21/3276",
+   "F16B7/06"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2021023777"
+   }
+  ]
+ },
+ {
+  "id": "de-202026105879",
+  "titel": "Dachhaken mit Hakenplatte und Klemmhaken für Basisprofile",
+  "titel_original": "Befestigungsvorrichtung und Dachhakensystem mit der Befestigungsvorrichtung",
+  "was_neu": "Der Dachhaken besteht aus einem Halteteil für die Solarmontage und einem Basisteil aus mehreren Profilen. Verbunden werden beide über eine Hakenplatte mit zwei Haken und zwei verschraubten Klemmelementen, deren Klemmhaken parallel zu den Haken ausgerichtet werden. Die Basisprofile werden zwischen Haken und Klemmhaken eingespannt, was eine einfache, verstellbare Verbindung ergibt.",
+  "bezug": "Betrifft Dachhaken für Solaranlagen auf Steildächern.",
+  "amt": "DE",
+  "nummer": "DE 20 2026 105 879 U1",
+  "familie": [],
+  "anmelder": [
+   "CONTECTA GmbH"
+  ],
+  "anmelder_original": [
+   "CONTECTA GmbH, 55481, Kirchberg"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-12-03",
+  "angemeldet": "2026-09-18",
+  "anmeldenummer": "202026105879",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 70,
+  "klassen": [
+   "E04D13/18",
+   "F24S25/613"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "de-102025001849",
+  "titel": "Verstellbarer dreiteiliger Solardachhaken mit Rasterverbindung",
+  "titel_original": "Haltevorrichtung zur Montage von Solarmodulen",
+  "was_neu": "Ein auf der Dachunterkonstruktion befestigter Träger und ein Bügel, der über die Ziegel hinausragt und die Solarmodule trägt, greifen kammartig ineinander. Der Bügel ist dreiteilig aus Arm, Halter und Aufnahme aufgebaut; Arm und Halter sind über ein Raster in der Länge einstellbar. Die Lage des Bügels zum Träger lässt sich vertikal und quer verstellen, ohne die Verbindung zu lösen.",
+  "bezug": "Betrifft Dachhaken für Solarmodule auf Ziegeldächern.",
+  "amt": "DE",
+  "nummer": "DE 10 2025 001 849 A1",
+  "familie": [],
+  "anmelder": [
+   "Rensburg, Markus"
+  ],
+  "anmelder_original": [
+   "Rensburg, Markus, 58093, Hagen"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-12-03",
+  "angemeldet": "2025-05-30",
+  "anmeldenummer": "102025001849",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 64,
+  "klassen": [
+   "E04D13/18",
+   "F24S25/613",
+   "H02S20/23"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4848578",
+  "titel": "Aufklebbares Adapterelement mit Halteklammer für Solarmontage",
+  "titel_original": "ADAPTERELEMENT",
+  "was_neu": "Das Adapterelement wird mit einer Klebe- bzw. Verbindungsschicht stoffschlüssig auf die Dachfläche aufgebracht, ohne die Abdichtung zu durchdringen. Oben sitzt ein Rückhalteelement mit Klammer, in das ein Verbindungsteil des Solarmoduls oder seiner Halterung eingeschoben wird. Es hält das Teil gegen Abheben, lässt aber eine waagerechte Bewegung zu, etwa zum Ausgleich von Wärmedehnung.",
+  "bezug": "Betrifft durchdringungsfreie Solarbefestigungen auf Dachflächen.",
+  "amt": "EP",
+  "nummer": "EP 4848578 A1",
+  "familie": [],
+  "anmelder": [
+   "Büsscher & Hoffmann GmbH"
+  ],
+  "anmelder_original": [
+   "BUESSCHER & HOFFMANN GMBH"
+  ],
+  "anmelder_land": [
+   "AT"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2025-05-28",
+  "anmeldenummer": "25179394",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 55,
+  "klassen": [
+   "F24S2025/6003",
+   "F24S2025/601",
+   "F24S25/11",
+   "F24S25/61",
+   "F24S25/63",
+   "H02S20/23"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4418532",
+  "titel": "Aufsteller für Solarmodule mit schwenkbarer Kantenbefestigung",
+  "titel_original": "AUFSTELLER ZUR AUFSTELLUNG VON WENIGSTENS EINEM SOLARMODUL AUF EINEM UNTERGRUND, VERFAHREN ZUR ANORDNUNG VON WENIGSTENS EINEM SOLARMODUL AN EINEM SOLCHEN AUFSTELLER",
+  "was_neu": "Der Aufsteller hat zwei Befestigungsabschnitte für gegenüberliegende Kanten eines Solarmoduls. Die Befestigung der zweiten Kante ist schwenkbar: In einer Stellung lässt sich das Modul frei einlegen, in der anderen wird es festgehalten. Das soll das Einsetzen der Module vereinfachen.",
+  "bezug": "Betrifft Aufständerungen für Solarmodule, etwa auf Flachdächern.",
+  "amt": "EP",
+  "nummer": "EP 4418532 B1",
+  "familie": [],
+  "anmelder": [
+   "GPI Beteiligungs GmbH"
+  ],
+  "anmelder_original": [
+   "GPI BETEILIGUNGS GMBH"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2023-02-16",
+  "anmeldenummer": "23157071",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 52,
+  "klassen": [
+   "H02S20/24"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true
+ },
+ {
+  "id": "ep-4488467",
+  "titel": "Durchdringungsfreier Trägerfuß, der per Heizelement auf die Dachbahn geschmolzen wird",
+  "titel_original": "A SUPPORT UNIT AND A METHOD FOR FASTENING A STRUCTURE",
+  "was_neu": "Die Trägereinheit für Aufbauten wie Solargestelle besteht aus einer Grundplatte, einer Schicht aus thermoplastischem Material und einem eingebetteten elektrischen Heizelement. Beim Einschalten schmilzt der Kunststoff und verbindet den Fuß mit der Dachoberfläche, etwa einer Bitumenbahn. So wird der Träger ohne Durchbohren der Dachhaut befestigt.",
+  "bezug": "Betrifft die Befestigung von Solar- und anderen Dachaufbauten ohne Dachdurchdringung.",
+  "amt": "EP",
+  "nummer": "EP 4488467 B1",
+  "familie": [],
+  "anmelder": [
+   "Spider Feet ApS"
+  ],
+  "anmelder_original": [
+   "SPIDER FEET APS"
+  ],
+  "anmelder_land": [
+   "DK"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2024-06-26",
+  "prioritaet": "2023-07-03",
+  "anmeldenummer": "24184584",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 50,
+  "klassen": [
+   "E04D13/1407",
+   "E04D5/14",
+   "E04D5/147",
+   "F24S25/00",
+   "F24S25/60",
+   "F24S25/61"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true
+ },
+ {
+  "id": "ch-722771",
+  "titel": "Energieabsorbierender Anschlagpfosten für Profilschienen auf dem Dach",
+  "titel_original": "Anschlagvorrichtung zur Sicherung gegen Absturz",
+  "was_neu": "Der Anschlagpunkt wird an einer vorhandenen Profilschiene der Dachunterkonstruktion befestigt, etwa einer Montageschiene. Ein zweiteiliger Pfosten mit Anschlagöse verformt sich im Sturzfall und nimmt so einen Teil der Energie auf. Ein in den offenen Schienenquerschnitt eingesetzter Montageverbinder leitet die verbleibende Kraft in die Schiene ein.",
+  "bezug": "Betrifft Anschlagpunkte zur Absturzsicherung auf Dächern.",
+  "amt": "CH",
+  "nummer": "CH 722771 A2",
+  "familie": [],
+  "anmelder": [
+   "Meissner Sicherheitstechnik GmbH"
+  ],
+  "anmelder_original": [
+   "MEISSNER SICHERHEITSTECHNIK GMBH"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-11-13",
+  "angemeldet": "2026-04-27",
+  "prioritaet": "2025-04-29",
+  "anmeldenummer": "5992026",
+  "thema": "sicherheit",
+  "relevanz": "hoch",
+  "punkte": 55,
+  "klassen": [
+   "E04G21/3214",
+   "E04G21/3276",
+   "E04G21/329"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4843139",
+  "titel": "Werkzeuglos verrastbares Photovoltaik-Gestell für Flachdächer",
+  "titel_original": "SYSTEM FOR FASTENING PHOTOVOLTAIC SYSTEMS WITHOUT USING TOOLS",
+  "was_neu": "Parallele Metallprofile laufen quer zu den Modulreihen und tragen verschiebbare Unterteile, die sich in ihrer Lage festsetzen lassen. Darauf sitzen Auflager und neigungsverstellbare Modulstützen, an denen die Modulrahmen befestigt werden. Alle Teile werden über integrierte Schnappverbindungen ohne Werkzeug zusammengefügt.",
+  "bezug": "Betrifft Montagesysteme für Photovoltaik auf Flachdächern.",
+  "amt": "EP",
+  "nummer": "EP 4843139 A1",
+  "familie": [],
+  "anmelder": [
+   "Contact Italia S.r.l."
+  ],
+  "anmelder_original": [
+   "CONTACT ITALIA S R L"
+  ],
+  "anmelder_land": [
+   "IT"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2024-11-18",
+  "prioritaet": "2024-01-16",
+  "anmeldenummer": "24821547",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 45,
+  "klassen": [
+   "F24S25/35",
+   "F24S25/61",
+   "F24S25/632",
+   "F24S25/636",
+   "F24S25/65",
+   "F24S25/70"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2025153859"
+   }
+  ]
+ },
+ {
+  "id": "ep-4845023",
+  "titel": "Solarhalterung mit Spalt zum Einklemmen eines Dachelements",
+  "titel_original": "SOLAR PANEL MOUNTING SYSTEM",
+  "was_neu": "Die Halterung besteht aus einer Basis am Tragwerk, einer Aufnahme für das Solarmodul und einem Winkel dazwischen. Zwischen den beiden Winkelteilen bleibt ein Spalt, in den ein Dachelement wie eine Eindeckplatte eingelegt und mit einem durchgreifenden Befestiger gesichert wird. Damit verbindet die Halterung Modulbefestigung und Dacheindeckung.",
+  "bezug": "Betrifft Solarbefestigungen auf geneigten Dächern.",
+  "amt": "EP",
+  "nummer": "EP 4845023 A1",
+  "familie": [],
+  "anmelder": [
+   "Tesla Inc."
+  ],
+  "anmelder_original": [
+   "TESLA INC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2026-05-20",
+  "prioritaet": "2025-05-21",
+  "anmeldenummer": "26179919",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 45,
+  "klassen": [
+   "H02S20/23"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4845024",
+  "titel": "Werkzeuglose Verriegelung zwischen Solar-Dachpaneelen mit Potenzialausgleich",
+  "titel_original": "INTERLOCK FOR ROOFING PANEL ASSEMBLY",
+  "was_neu": "Ein Verbindungsteil mit Wand und zwei Eingriffselementen hält zwei benachbarte Solarpaneele mechanisch zusammen. Ein eingesetzter leitfähiger Streifen verbindet die Paneele zugleich elektrisch. Montiert wird ohne Werkzeug.",
+  "bezug": "Betrifft dachintegrierte Photovoltaik und Steckverbindungen für Dachaufbauten.",
+  "amt": "EP",
+  "nummer": "EP 4845024 A1",
+  "familie": [],
+  "anmelder": [
+   "Tesla Inc."
+  ],
+  "anmelder_original": [
+   "TESLA INC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2026-05-22",
+  "prioritaet": "2025-05-22",
+  "anmeldenummer": "26180483",
+  "thema": "solar",
+  "relevanz": "hoch",
+  "punkte": 35,
+  "klassen": [
+   "F24S20/67",
+   "F24S2025/014",
+   "F24S2025/021",
+   "F24S2025/022",
+   "F24S25/20",
+   "F24S25/61"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4847712",
+  "titel": "Geländerbefestigung auf der Attika mit geneigter Auflage für die Abdeckung",
+  "titel_original": "BEFESTIGUNGSELEMENT UND BEFESTIGUNGSSYSTEM",
+  "was_neu": "Ein Befestigungswinkel für Geländer liegt auf der Attika oder Mauerkrone auf und ragt mit einem zweiten Schenkel ab. Auf dem Basiswinkel sitzt ein Formteil mit leicht geneigter Auflage und Seitenwänden, auf dem die Mauerabdeckung liegt. So lässt sich das Geländer befestigen, ohne die Abdeckung undicht zu machen, und das Wasser läuft weiter ab.",
+  "bezug": "Betrifft Absturzsicherungen und Abdeckungen an Attiken und Flachdachbrüstungen.",
+  "amt": "EP",
+  "nummer": "EP 4847712 A1",
+  "familie": [],
+  "anmelder": [
+   "Traxler Manfred"
+  ],
+  "anmelder_original": [
+   "TRAXLER MANFRED"
+  ],
+  "anmelder_land": [
+   "AT"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2026-05-18",
+  "prioritaet": "2025-05-26",
+  "anmeldenummer": "26179141",
+  "thema": "sicherheit",
+  "relevanz": "hoch",
+  "punkte": 40,
+  "klassen": [
+   "E04D13/15",
+   "E04D3/405",
+   "E04F11/18",
+   "E04F11/1812",
+   "E04F11/1846",
+   "E04F11/1848"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "wo-2026232222",
+  "titel": "Laubsieb für den Rinnenablauf, passend zum Rinnenquerschnitt",
+  "titel_original": "TROUGH DRAIN DEBRIS STRAINER, CUSTOMIZATION, AND METHOD OF USE",
+  "was_neu": "Ein Sieb aus drei Wänden wird in die Dachrinne vor den Ablauf gesetzt und verhindert, dass Laub und Schmutz den Ablauf verstopfen. Die Wandkanten folgen der Innenkontur des jeweiligen Rinnenprofils, sodass das Sieb satt anliegt. Beschrieben werden auch die Anpassung an verschiedene Rinnenformen und die Herstellung.",
+  "bezug": "Betrifft Laubschutz für Dachrinnen und Fallrohranschlüsse.",
+  "amt": "WO",
+  "nummer": "WO 2026/232222 A1",
+  "familie": [],
+  "anmelder": [
+   "Legacy Innovations Group Inc."
+  ],
+  "anmelder_original": [
+   "LEGACY INNOVATIONS GROUP INC"
+  ],
+  "anmelder_land": [
+   "CA"
+  ],
+  "veroeffentlicht": "2026-11-12",
+  "angemeldet": "2026-04-20",
+  "prioritaet": "2025-05-05",
+  "anmeldenummer": "2026050579",
+  "thema": "entwaesserung",
+  "relevanz": "hoch",
+  "punkte": 30,
+  "klassen": [
+   "E04D13/04",
+   "E04D13/076"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4842795",
+  "titel": "Drainagekörper mit gerippter Kegelsäule für Rigolen",
+  "titel_original": "DRAINAGE BODY UNIT",
+  "was_neu": "Die Einheit für unterirdische Rigolen zum Sammeln von Regenwasser besteht aus einer Grundplatte mit einer senkrechten, kegelförmigen Säule mit gewellter Wand. Innenliegende Rippen erhöhen die Tragfähigkeit. Die Körper lassen sich zu einem Speicher- und Versickerungsraum zusammensetzen.",
+  "bezug": "Betrifft Regenwasserbewirtschaftung und Versickerung.",
+  "amt": "EP",
+  "nummer": "EP 4842795 A1",
+  "familie": [],
+  "anmelder": [
+   "ACO Ahlmann SE & Co. KG"
+  ],
+  "anmelder_original": [
+   "ACO AHLMANN SE & CO KG"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2025-01-13",
+  "prioritaet": "2024-01-16",
+  "anmeldenummer": "25711842",
+  "thema": "gruendach",
+  "relevanz": "mittel",
+  "punkte": 20,
+  "klassen": [
+   "E03F1/005"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2025178686"
+   }
+  ]
+ },
+ {
+  "id": "ep-4484769",
+  "titel": "Dämmstoffanker mit Austrittsfenstern für Injektionsmasse",
+  "titel_original": "DÄMMSTOFFANKER, VERFAHREN UND BEFESTIGUNGSANORDNUNG MIT DEM DÄMMSTOFFANKER",
+  "was_neu": "Der Anker wird ohne Vorbohren in eine Dämmschicht geschraubt und dient zum Befestigen von Anbauteilen. Sein Hohlschaft hat außen ein Dämmstoffgewinde und nur in der vorderen Hälfte mehrere Fenster, durch die eine aushärtende Masse austritt. Ein Fenster liegt direkt an der Gewindeflanke, damit die Masse den Anker gut im Dämmstoff verankert.",
+  "bezug": "Betrifft Befestigungen in gedämmten Gebäudehüllen.",
+  "amt": "EP",
+  "nummer": "EP 4484769 B1",
+  "familie": [],
+  "anmelder": [
+   "fischerwerke GmbH & Co. KG"
+  ],
+  "anmelder_original": [
+   "FISCHERWERKE GMBH & CO KG"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-11-18",
+  "angemeldet": "2024-06-03",
+  "prioritaet": "2023-06-28",
+  "anmeldenummer": "24179457",
+  "thema": "zubehoer",
+  "relevanz": "mittel",
+  "punkte": 22,
+  "klassen": [
+   "F16B13/002",
+   "F16B13/141"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true
+ },
+ {
+  "id": "ep-3999785",
+  "titel": "Standfuß mit federnder Klemmaufnahme für Rahmenprofile",
+  "titel_original": "SUPPORT FOOT",
+  "was_neu": "Der Standfuß trägt Rahmenprofile von Aufbauten auf einer Fläche wie einem Flachdach. Im Kern sitzen federnde Zungen, die beim Einschieben des Profils in einen Spalt ausweichen und es gegen die Gegenfläche drücken. So wird das Profil ohne zusätzliche Befestiger gehalten.",
+  "bezug": "Betrifft Auflager für Dachaufbauten auf Flachdächern.",
+  "amt": "EP",
+  "nummer": "EP 3999785 B1",
+  "familie": [],
+  "anmelder": [
+   "Big Foot Systems Ltd"
+  ],
+  "anmelder_original": [
+   "BIG FOOT SYSTEMS LTD"
+  ],
+  "anmelder_land": [
+   "GB"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2020-07-10",
+  "prioritaet": "2019-07-19",
+  "anmeldenummer": "20743749",
+  "thema": "zubehoer",
+  "relevanz": "mittel",
+  "punkte": 20,
+  "klassen": [
+   "E04D13/14",
+   "E04H12/2238",
+   "E04H12/2261",
+   "E04H12/2269"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2021014123"
+   }
+  ]
+ },
+ {
+  "id": "ep-4847713",
+  "titel": "Bitumen-Oberlagsbahn zum flammenlosen Verschweißen",
+  "titel_original": "BITUMEN-OBERBAHN ZUM FLAMMENLOSEN FLÄCHENVERSCHWEISSEN",
+  "was_neu": "Die Oberlagsbahn besteht aus zwei Bitumenschichten mit Vlies dazwischen. Die untere Schicht ist so aus Bitumen, Polymer, Füllstoff und Harz zusammengesetzt, dass sie mit einer flammenlosen Wärmequelle vollflächig auf den bituminösen Untergrund geschweißt werden kann. Das vermeidet offene Flammen auf dem Dach.",
+  "bezug": "Betrifft bituminöse Dachabdichtungen.",
+  "amt": "EP",
+  "nummer": "EP 4847713 A1",
+  "familie": [],
+  "anmelder": [
+   "Swisspor Management AG"
+  ],
+  "anmelder_original": [
+   "SWISSPOR MAN AG"
+  ],
+  "anmelder_land": [
+   "CH"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2025-05-28",
+  "anmeldenummer": "25179422",
+  "thema": "deckung",
+  "relevanz": "mittel",
+  "punkte": 18,
+  "klassen": [
+   "E04D15/04",
+   "E04D5/02",
+   "E04D5/08",
+   "E04D5/10",
+   "E04D5/12",
+   "E04D5/149"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4524538",
+  "titel": "Kapazitive Leckortung in Flachdachabdichtungen",
+  "titel_original": "DETECTING AND LOCATING LEAKS IN LOW SLOPE ROOFS",
+  "was_neu": "Ein Wechselstromsignal wird in die leitfähige Tragschale des Daches eingespeist und erreicht über feuchte Stellen die Unterseite der Dachbahn. Eine über das Dach bewegte Leiteranordnung erfasst kapazitiv die Änderung und zeigt so die Lage eines Lecks an.",
+  "bezug": "Betrifft die Prüfung von Flachdachabdichtungen.",
+  "amt": "EP",
+  "nummer": "EP 4524538 B1",
+  "familie": [],
+  "anmelder": [
+   "Detec Systems LLC"
+  ],
+  "anmelder_original": [
+   "DETEC SYSTEMS LLC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2023-10-11",
+  "prioritaet": "2023-09-15",
+  "anmeldenummer": "23203047",
+  "thema": "zubehoer",
+  "relevanz": "mittel",
+  "punkte": 16,
+  "klassen": [
+   "E04D13/006"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true
+ },
+ {
+  "id": "ep-3666989",
+  "titel": "Flachdachdämmung aus Mineralwolle mit Klettverbindung zur Dachbahn",
+  "titel_original": "MINERAL WOOL INSULATION",
+  "was_neu": "Die Abdichtungsbahn wird über einen Klettverschluss auf der Mineralwolle-Dämmplatte befestigt: ein Teil ist auf die Kaschierung der Platte geklebt, der andere auf die Bahnunterseite. Die Kaschierung ist ein Vlies mit Füllstoff, der die Faserzwischenräume teilweise schließt.",
+  "bezug": "Betrifft Dämmung und Abdichtung von Flachdächern.",
+  "amt": "EP",
+  "nummer": "EP 3666989 B1",
+  "familie": [],
+  "anmelder": [
+   "Knauf Insulation"
+  ],
+  "anmelder_original": [
+   "KNAUF INSULATION SRL"
+  ],
+  "anmelder_land": [
+   "BE"
+  ],
+  "veroeffentlicht": "2026-11-11",
+  "angemeldet": "2019-12-16",
+  "prioritaet": "2018-12-14",
+  "anmeldenummer": "19216433",
+  "thema": "deckung",
+  "relevanz": "mittel",
+  "punkte": 16,
+  "klassen": [
+   "E04D11/02",
+   "E04D3/351",
+   "E04D5/143",
+   "E04D5/144",
+   "E04D5/147"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true
+ },
+ {
+  "id": "ep-4617446",
+  "titel": "Modulares Gründach mit Taugewinnung",
+  "titel_original": "MODULAR VEGETATION COVER SYSTEM WITH DEW HARVESTING",
+  "was_neu": "Die Gründachmodule haben eine gelochte wasserdichte Oberschicht, eine saugfähige Mittelschicht als Pflanzsubstrat und eine wasserdichte Unterschicht. Tau auf der Oberfläche sickert durch die Löcher in die Mittelschicht und wird dort gespeichert, überschüssiges Wasser läuft über Kehlen und Grate ab.",
+  "bezug": "Betrifft Gründächer und Regenwassernutzung.",
+  "amt": "EP",
+  "nummer": "EP 4617446 B1",
+  "familie": [],
+  "anmelder": [
+   "Singulargreen S.L."
+  ],
+  "anmelder_original": [
+   "SINGULARGREEN S L"
+  ],
+  "anmelder_land": [
+   "ES"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2024-03-15",
+  "anmeldenummer": "24382280",
+  "thema": "gruendach",
+  "relevanz": "mittel",
+  "punkte": 15,
+  "klassen": [
+   "E04D1/30",
+   "E04D11/002",
+   "E04D13/00",
+   "E04D13/0404",
+   "E04D13/1693",
+   "E04D2001/308"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true
+ },
+ {
+  "id": "ep-4382689",
+  "titel": "Brandschutzbeschichtung von Dachbahnen mit Applikationswagen",
+  "titel_original": "A METHOD FOR TREATING AN EXTERNAL SURFACE OF A ROOF",
+  "was_neu": "Auf die Dachoberfläche wird ein Faservlies ausgerollt und mit einer flüssigen Brandschutzmasse getränkt, die anschließend aushärtet. Ein fahrbarer Wagen trägt die Vliesrolle, gibt die Masse ab und verteilt sie mit einer Abziehleiste.",
+  "bezug": "Betrifft den Brandschutz von Dachabdichtungen.",
+  "amt": "EP",
+  "nummer": "EP 4382689 B1",
+  "familie": [],
+  "anmelder": [
+   "Kingspan Holdings (IRL) Ltd."
+  ],
+  "anmelder_original": [
+   "KINGSPAN HOLDINGS IRL LTD"
+  ],
+  "anmelder_land": [
+   "IE"
+  ],
+  "veroeffentlicht": "2026-11-18",
+  "angemeldet": "2022-12-08",
+  "anmeldenummer": "22212330",
+  "thema": "deckung",
+  "relevanz": "mittel",
+  "punkte": 14,
+  "klassen": [
+   "E04D11/02",
+   "E04D15/06",
+   "E04D15/07",
+   "E04D7/00"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true
+ },
+ {
+  "id": "ep-4290027",
+  "titel": "Dämmplatte mit gewebten Deckschichten",
+  "titel_original": "INSULATION BOARD WITH IMPROVED PERFORMANCE",
+  "was_neu": "Eine Schaumdämmplatte erhält oben und unten Deckschichten aus Gewebe statt der üblichen Papier- oder Vlieskaschierung. Die Gewebe können beschichtet und mit Vliesen kombiniert sein und werden über eine Verbindungsschicht zusammengehalten.",
+  "bezug": "Betrifft Dämmplatten für Flachdächer.",
+  "amt": "EP",
+  "nummer": "EP 4290027 B1",
+  "familie": [],
+  "anmelder": [
+   "Carlisle Construction Materials LLC"
+  ],
+  "anmelder_original": [
+   "CARLISLE CONSTRUCTION MAT LLC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2019-10-14",
+  "prioritaet": "2018-10-23",
+  "anmeldenummer": "23206786",
+  "thema": "deckung",
+  "relevanz": "mittel",
+  "punkte": 14,
+  "klassen": [
+   "E04B1/80",
+   "E04B1/90",
+   "E04B2001/742",
+   "E04B7/22",
+   "E04D1/28"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": true,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2020086318"
+   }
+  ]
+ },
+ {
+  "id": "ch-722584",
+  "titel": "Schienengeführtes Verschweißen konfektionierter EPDM-Dachplanen",
+  "titel_original": "Verfahren zur Herstellung von konfektionierten Planen zur Abdichtung von Dachflächen",
+  "was_neu": "Zur Vorfertigung großer EPDM-Planen werden zwei Bahnen überlappend ausgelegt und von einem Schweißgerät auf einem schienengeführten Laufwagen verbunden. Eine schräg gestellte Rolle hebt die obere Bahn an der Einlaufseite an. Das soll gleichmäßige Nähte unabhängig von Wetter und Bedienperson ergeben.",
+  "bezug": "Betrifft die Fertigung von Dachabdichtungsbahnen.",
+  "amt": "CH",
+  "nummer": "CH 722584 B1",
+  "familie": [],
+  "anmelder": [
+   "Contec AG"
+  ],
+  "anmelder_original": [
+   "CONTEC AG"
+  ],
+  "anmelder_land": [
+   "CH"
+  ],
+  "veroeffentlicht": "2026-11-13",
+  "angemeldet": "2026-06-26",
+  "anmeldenummer": "8842026",
+  "thema": "deckung",
+  "relevanz": "mittel",
+  "punkte": 14,
+  "klassen": [
+   "E04D15/04",
+   "E04D15/06",
+   "E04D5/06"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4844154",
+  "titel": "Bausatz für Brüstungen aus Zementplatten mit Metallabdeckung",
+  "titel_original": "BAUSATZ FÜR EINEN BRÜSTUNGSAUFBAU AN EINEM GEBÄUDE",
+  "was_neu": "Brüstungselemente aus zementgebundenen Platten werden an rechteckigen Stehern befestigt, die in eine Ausnehmung der Platte greifen und seitliche Laschen zum Verschrauben haben. Eine L-förmige Metallabdeckung schützt die Oberkante.",
+  "bezug": "Betrifft Brüstungen und Abdeckungen an Gebäuden.",
+  "amt": "EP",
+  "nummer": "EP 4844154 A1",
+  "familie": [],
+  "anmelder": [
+   "Hilscher Sebastian"
+  ],
+  "anmelder_original": [
+   "HILSCHER SEBASTIAN"
+  ],
+  "anmelder_land": [
+   "AT"
+  ],
+  "veroeffentlicht": "2026-11-25",
+  "angemeldet": "2026-04-23",
+  "prioritaet": "2025-05-23",
+  "anmeldenummer": "26174131",
+  "thema": "zubehoer",
+  "relevanz": "mittel",
+  "punkte": 12,
+  "klassen": [
+   "E04B1/41",
+   "E04F11/18",
+   "E04F11/181",
+   "E04F11/1812",
+   "E04F11/1851",
+   "E04F2011/1831"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4847438",
+  "titel": "Greifer zum Abtransport alter Dachbahnen",
+  "titel_original": "VORRICHTUNG ZUM GREIFEN VON ELASTISCHEN BAHNEN",
+  "was_neu": "Beim Rückbau von Dachbahnen wird die Bahn zwischen einem Aufnahme- und einem gelenkig verbundenen Klemmprofil eingeklemmt. Die Aufhängung sitzt so, dass das Gewicht der Bahn die Klemmung verstärkt. Damit lassen sich ganze Bahnen etwa per Kran abheben, statt sie zu zerschneiden.",
+  "bezug": "Betrifft Dachsanierung und den Rückbau von Abdichtungen.",
+  "amt": "EP",
+  "nummer": "EP 4847438 A1",
+  "familie": [],
+  "anmelder": [
+   "Koerner Ludger"
+  ],
+  "anmelder_original": [
+   "KOERNER LUDGER"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2026-05-12",
+  "prioritaet": "2025-05-23",
+  "anmeldenummer": "26178124",
+  "thema": "deckung",
+  "relevanz": "mittel",
+  "punkte": 12,
+  "klassen": [
+   "E04D15/003",
+   "E04D15/04",
+   "E04D15/06",
+   "E04G23/08"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false
+ },
+ {
+  "id": "ep-4846006",
+  "titel": "Bitumen-Dachbeschichtung mit besserer Wiederverwertbarkeit",
+  "titel_original": "ASPHALT ROOF COATING COMPOSITION HAVING IMPROVED RECYCABILITY",
+  "was_neu": "Die Dachbeschichtung beruht auf nicht oxidiertem Straßenbaubitumen, dem ein Erweichungspunkt-Modifikator, ein schlagzähes Polymer und ein Alterungsschutz zugesetzt werden. Sie lässt sich bei niedrigeren Temperaturen verarbeiten, altert langsamer und kann später im Straßenasphalt wiederverwertet werden.",
+  "bezug": "Betrifft Werkstoffe für bituminöse Dachbeschichtungen.",
+  "amt": "EP",
+  "nummer": "EP 4846006 A1",
+  "familie": [],
+  "anmelder": [
+   "Crafco Inc."
+  ],
+  "anmelder_original": [
+   "CRAFCO INC"
+  ],
+  "anmelder_land": [
+   "US"
+  ],
+  "veroeffentlicht": "2026-12-02",
+  "angemeldet": "2025-01-25",
+  "prioritaet": "2024-01-26",
+  "anmeldenummer": "25745844",
+  "thema": "werkstoffe",
+  "relevanz": "mittel",
+  "punkte": 12,
+  "klassen": [
+   "C09D195/00",
+   "C09D5/00",
+   "C09D7/61",
+   "C09D7/65"
+  ],
+  "aufgenommen": "2026-12-07",
+  "quelle": "DEPATISnet",
+  "neu_erteilt": false,
+  "links_extra": [
+   {
+    "label": "PATENTSCOPE (internationale Anmeldung)",
+    "url": "https://patentscope.wipo.int/search/de/detail.jsf?docId=WO2025160499"
+   }
+  ]
+ },
+ {
+  "id": "de-102025001826",
+  "titel": "Druckentlastungshaube auf dem Dach mit Strömungsleitblech",
+  "titel_original": "System zur Druckentlastung über das Dach eines Gebäudes",
+  "was_neu": "Eine Haube auf dem Dach nimmt eine Druckentlastungsklappe auf, die bei einer Explosion im Gebäude öffnet. Ein Formblech lenkt die Druckwelle auf den unteren Teil der beweglichen Klappe. Dadurch spricht sie schneller an und ihre Lagerung wird weniger belastet.",
+  "bezug": "Betrifft Dachaufbauten zur Druckentlastung von Gebäuden.",
+  "amt": "DE",
+  "nummer": "DE 10 2025 001 826 A1",
+  "familie": [],
+  "anmelder": [
+   "Kahlfelt, Sven"
+  ],
+  "anmelder_original": [
+   "Kahlfelt, Sven, 93089, Aufhausen"
+  ],
+  "anmelder_land": [
+   "DE"
+  ],
+  "veroeffentlicht": "2026-12-03",
+  "angemeldet": "2025-05-28",
+  "anmeldenummer": "102025001826",
+  "thema": "zubehoer",
+  "relevanz": "mittel",
+  "punkte": 10,
+  "klassen": [
+   "E04B1/98",
+   "E04D13/143"
+  ],
+  "aufgenommen": "2026-12-07",
   "quelle": "DEPATISnet",
   "neu_erteilt": false
  }
